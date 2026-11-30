@@ -1,5 +1,21 @@
 "use server";
 
+import { headers } from "next/headers";
+import {
+  createSurveyCampaign as createSurveyCampaignApi,
+  generateSurveySummary as generateSurveySummaryApi,
+  getSurveyCampaignDetails as getSurveyCampaignDetailsApi,
+  listSurveyCampaigns as listSurveyCampaignsApi,
+  listSurveyResponses as listSurveyResponsesApi,
+  retrySurveyMediaTranscription as retrySurveyMediaTranscriptionApi,
+  submitPublicSurveyResponse as submitPublicSurveyResponseApi,
+  updateSurveyCampaign as updateSurveyCampaignApi,
+  updateSurveyMediaTranscript as updateSurveyMediaTranscriptApi,
+  updateSurveySummary as updateSurveySummaryApi,
+  type PublicSubmitSurveyPayload,
+  type SurveyCampaignStatus,
+  type SurveySummaryStatus,
+} from "@/apis/pre-training-survey";
 import {
   getRevenueAdDetail as getRevenueAdDetailApi,
   getRevenueAds as getRevenueAdsApi,
@@ -915,4 +931,79 @@ export async function deleteInvoice(id: number) {
 
 export async function submitTrilogySurvey(payload: TrilogySurveyPayload) {
   return submitTrilogySurveyApi(payload);
+}
+
+export async function submitPublicSurveyResponse(
+  payload: Omit<PublicSubmitSurveyPayload, "client_ip">
+) {
+  const reqHeaders = await headers();
+  const forwarded = reqHeaders.get("x-forwarded-for");
+  const client_ip =
+    forwarded?.split(",")[0]?.trim() || reqHeaders.get("x-real-ip")?.trim() || undefined;
+  return submitPublicSurveyResponseApi({ ...payload, client_ip });
+}
+
+export async function listSurveyCampaigns(options: {
+  keyword?: string;
+  status?: SurveyCampaignStatus;
+  page?: number;
+  page_size?: number;
+} = {}) {
+  return listSurveyCampaignsApi(options);
+}
+
+export async function createSurveyCampaign(payload: {
+  client_name: string;
+  pic_name: string;
+  training_date: string;
+  deadline?: string;
+  expected_participants: number;
+  deal_id?: number;
+}) {
+  return createSurveyCampaignApi(payload);
+}
+
+export async function getSurveyCampaignDetails(id: number) {
+  return getSurveyCampaignDetailsApi(id);
+}
+
+export async function updateSurveyCampaign(payload: {
+  id: number;
+  client_name?: string;
+  pic_name?: string;
+  training_date?: string;
+  deadline?: string;
+  expected_participants?: number;
+  status?: SurveyCampaignStatus;
+  client_ok_at?: string | null;
+}) {
+  return updateSurveyCampaignApi(payload);
+}
+
+export async function listSurveyResponses(campaign_id: number) {
+  return listSurveyResponsesApi(campaign_id);
+}
+
+export async function updateSurveyMediaTranscript(payload: { id: number; transcript: string }) {
+  return updateSurveyMediaTranscriptApi(payload);
+}
+
+export async function retrySurveyMediaTranscription(id: number) {
+  return retrySurveyMediaTranscriptionApi(id);
+}
+
+export async function generateSurveySummary(payload: {
+  campaign_id: number;
+  module_library?: string;
+}) {
+  return generateSurveySummaryApi(payload);
+}
+
+export async function updateSurveySummary(payload: {
+  id: number;
+  edited_client_md?: string | null;
+  edited_trainer_md?: string | null;
+  status?: SurveySummaryStatus;
+}) {
+  return updateSurveySummaryApi(payload);
 }
