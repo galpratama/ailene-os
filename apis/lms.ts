@@ -628,6 +628,7 @@ export type LmsChapterTask = {
   order_index: number;
   status: LmsContentStatus;
   step_count: number;
+  stat?: { submission_count: number; on_review_count: number; approved_count: number; rejected_count: number };
   created_at: string;
   updated_at: string;
 };
@@ -690,9 +691,35 @@ export async function deleteLmsChapterTask(payload: {
 export type LmsChapterTaskSubmission = {
   id: number;
   status: "on_review" | "approved" | "rejected";
-  student: { access_id: string };
-  task: { id: number; chapter: { id: number } };
+  proof_url: string;
+  note: string | null;
+  review_comment: string | null;
+  submitted_at: string;
+  reviewed_at: string | null;
+  reviewer: { role: string; access_id: string | null; full_name: string | null } | null;
+  student: { access_id: string; full_name: string; avatar: string | null; group: { id: number; name: string } };
+  task: { id: number; name: string; chapter: { id: number; name: string } };
+  tool: Pick<LmsTool, "id" | "name" | "image_url">;
 };
+
+export type LmsTaskSubmissionFilters = {
+  project_id: string;
+  chapter_id?: number;
+  task_id?: number;
+  group_id?: number;
+  status?: LmsChapterTaskSubmission["status"];
+  keyword?: string;
+  page?: number;
+  page_size?: number;
+};
+
+export async function listLmsTaskSubmissions(payload: LmsTaskSubmissionFilters): Promise<ApiEnvelope<ApiList<LmsChapterTaskSubmission>>> {
+  return callLmsV2("chapter-task-submissions", payload);
+}
+
+export async function reviewLmsTaskSubmission(payload: { submission_id: number; decision: "approve" | "reject"; comment: string | null }): Promise<ApiEnvelope<LmsChapterTaskSubmission>> {
+  return callLmsV2("chapter-task-submissions/review", payload);
+}
 
 export async function listAllLmsChapterTaskSubmissions(payload: {
   project_id: string;

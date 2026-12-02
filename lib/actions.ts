@@ -89,6 +89,7 @@ import {
   type WarehouseAnalyticsPayload,
 } from "@/apis/analytics";
 import { loginWithGoogle as loginWithGoogleApi } from "@/apis/auth";
+import { listLmsDemoDaySubmissions as listLmsDemoDaySubmissionsApi, type LmsDemoDayFilters } from "@/apis/lms-demo-day";
 import {
   getLmsWorkflowDetails as getLmsWorkflowDetailsApi,
   listLmsWorkflowSubmissions as listLmsWorkflowSubmissionsApi,
@@ -122,6 +123,9 @@ import {
   updateLmsChapterTask as updateLmsChapterTaskApi,
   deleteLmsChapterTask as deleteLmsChapterTaskApi,
   listAllLmsChapterTaskSubmissions as listAllLmsChapterTaskSubmissionsApi,
+  listLmsTaskSubmissions as listLmsTaskSubmissionsApi,
+  reviewLmsTaskSubmission as reviewLmsTaskSubmissionApi,
+  type LmsTaskSubmissionFilters,
   type LmsContentKind,
   type LmsProjectContentKind,
   type LmsContentTarget,
@@ -729,6 +733,10 @@ export async function createLmsChapterTask(payload: LmsChapterTaskPayload & { ch
 export async function updateLmsChapterTask(payload: LmsChapterTaskPayload & { task_id: number; chapter_id: number }) { return updateLmsChapterTaskApi(payload); }
 export async function deleteLmsChapterTask(payload: { project_id: string; task_id: number }) { return deleteLmsChapterTaskApi(payload); }
 export async function listAllLmsChapterTaskSubmissions(payload: { project_id: string; chapter_id: number }) { return listAllLmsChapterTaskSubmissionsApi(payload); }
+
+export async function listLmsTaskSubmissions(payload: LmsTaskSubmissionFilters) { return listLmsTaskSubmissionsApi(payload); }
+export async function reviewLmsTaskSubmission(payload: { submission_id: number; decision: "approve" | "reject"; comment: string | null }) { return reviewLmsTaskSubmissionApi(payload); }
+export async function listLmsDemoDaySubmissions(payload: LmsDemoDayFilters) { return listLmsDemoDaySubmissionsApi(payload); }
 
 export async function updateLmsGroup(payload: {
   project_id: string;

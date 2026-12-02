@@ -9,10 +9,11 @@ export default async function Page({
   searchParams,
 }: {
   params: Promise<{ project_id: string }>;
-  searchParams: Promise<{ tab?: string }>;
+  searchParams: Promise<{ tab?: string; task_id?: string; view?: string }>;
 }) {
   const { project_id: projectId } = await params;
-  const { tab } = await searchParams;
+  const { tab, task_id, view } = await searchParams;
+  const taskId = task_id && /^\d+$/.test(task_id) && Number.isSafeInteger(Number(task_id)) && Number(task_id) > 0 ? Number(task_id) : null;
   const sessionToken = (await getSessionToken()) ?? "";
 
   const [project, groups, members] = await Promise.all([
@@ -37,7 +38,9 @@ export default async function Page({
       groups={groups.data ?? []}
       members={members.data ?? []}
       loadError={failed ? (failed.message ?? "Failed to load project.") : null}
-      initialTab={tab === "materials" || tab === "video" || tab === "test" || tab === "task" ? tab : "session"}
+      initialTab={tab === "materials" || tab === "video" || tab === "test" || tab === "task" || tab === "workflow" || tab === "demo-day" ? tab : "session"}
+      initialTaskId={taskId}
+      initialTaskView={view === "submissions" ? "submissions" : "tasks"}
     />
   );
 }

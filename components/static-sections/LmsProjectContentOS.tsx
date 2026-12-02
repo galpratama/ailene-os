@@ -1,6 +1,6 @@
 "use client";
 
-import type { LmsChapterTask, LmsChapterTaskDetail, LmsContent, LmsProjectContentEntry, LmsProjectContentKind } from "@/apis/lms";
+import type { LmsChapterTask, LmsChapterTaskDetail, LmsContent, LmsGroupEntry, LmsProjectContentEntry, LmsProjectContentKind } from "@/apis/lms";
 import AppButton from "@/components/buttons/AppButton";
 import FileTypeIconOS, { fileTypeFromUrl } from "@/components/elements/FileTypeIconOS";
 import { lmsChapterLabel } from "@/components/fields/LmsChapterPickerOS";
@@ -8,6 +8,8 @@ import LmsChapterTaskFormOS from "@/components/forms/LmsChapterTaskFormOS";
 import LmsMaterialFormOS from "@/components/forms/LmsMaterialFormOS";
 import LmsVideoFormOS from "@/components/forms/LmsVideoFormOS";
 import LmsContentStatusLabel from "@/components/labels/LmsContentStatusLabel";
+import Label from "@/components/labels/Label";
+import LmsTaskSubmissionsOS from "@/components/static-sections/LmsTaskSubmissionsOS";
 import { getLmsChapterTask, listLmsChapterSessions, listLmsProjectContents, listLmsProjectTasks, listLmsTools } from "@/lib/actions";
 import { requireApiData } from "@/lib/api-result";
 import { showErrorToast } from "@/lib/toast";
@@ -64,7 +66,7 @@ function ContentCard({ entry, kind, onEdit }: { entry: LmsProjectContentEntry; k
   );
 }
 
-function TaskCard({ task, chapterSortOrder, onEdit, disabled }: { task: LmsChapterTask; chapterSortOrder?: number; onEdit: () => void; disabled: boolean }) {
+function TaskCard({ task, chapterSortOrder, onEdit, onSubmissions, disabled }: { task: LmsChapterTask; chapterSortOrder?: number; onEdit: () => void; onSubmissions: () => void; disabled: boolean }) {
   return (
     <li className="flex min-w-0 items-start gap-3 rounded-xl border border-line bg-gray-50 p-4 dark:bg-zinc-800/50">
       <Image src={task.tool.image_url} alt="" width={56} height={56} className="size-14 shrink-0 rounded-lg border border-line bg-card-bg object-contain" />
@@ -77,19 +79,23 @@ function TaskCard({ task, chapterSortOrder, onEdit, disabled }: { task: LmsChapt
               <span>{task.step_count} steps</span>
               {task.status === "inactive" && <LmsContentStatusLabel status={task.status} />}
             </div>
+            {task.stat && <div className="flex flex-wrap gap-1.5"><Label variant="gray">{task.stat.submission_count} submitted</Label>{task.stat.on_review_count > 0 && <Label variant="kuning">{task.stat.on_review_count} needs review</Label>}</div>}
           </div>
           <AppButton variant="secondary" size="iconSm" title={`Edit ${task.name}`} aria-label={`Edit ${task.name}`} disabled={disabled} onClick={onEdit}><Pencil size={13} /></AppButton>
         </div>
+        <AppButton variant="outline" size="sm" className="mt-3" onClick={onSubmissions}>View submissions</AppButton>
       </div>
     </li>
   );
 }
 
-export default function LmsProjectContentOS({ projectId, sessionToken, kind }: { projectId: string; sessionToken: string; kind: TabKind }) {
+export default function LmsProjectContentOS({ projectId, sessionToken, kind, groups, initialTaskId = null, initialTaskView = "tasks" }: { projectId: string; sessionToken: string; kind: TabKind; groups: LmsGroupEntry[]; initialTaskId?: number | null; initialTaskView?: "tasks" | "submissions" }) {
   const client = useQueryClient();
   const router = useRouter();
   const [selectedContent, setSelectedContent] = useState<SelectedContent | null>(null);
   const [selectedTask, setSelectedTask] = useState<SelectedTask | null>(null);
+  const [taskView, setTaskView] = useState(initialTaskView);
+  const [reviewTaskId, setReviewTaskId] = useState(initialTaskId);
   const chapters = useQuery({
     queryKey: ["lms-chapter-sessions", projectId],
     queryFn: async () => requireApiData(await listLmsChapterSessions(projectId)),
@@ -143,6 +149,10 @@ export default function LmsProjectContentOS({ projectId, sessionToken, kind }: {
 
   return (
     <>
+      {kind === "task" && <div className="flex w-fit gap-1 rounded-lg border border-line bg-card-bg p-1" aria-label="Task view">
+        {(["tasks", "submissions"] as const).map((view) => <button key={view} type="button" aria-pressed={taskView === view} onClick={() => setTaskView(view)} className={`rounded-lg px-3 py-2 text-xs font-semibold ${taskView === view ? "bg-gray-100 text-gray-900 dark:bg-zinc-700 dark:text-zinc-100" : "text-gray-500 dark:text-zinc-400"}`}>{view === "tasks" ? "Tasks" : "Submissions"}</button>)}
+      </div>}
+      {kind === "task" && taskView === "submissions" ? <LmsTaskSubmissionsOS key={reviewTaskId ?? "all"} projectId={projectId} sessionToken={sessionToken} groups={groups} taskId={reviewTaskId} onClearTask={() => setReviewTaskId(null)} /> : <>
       <section className="overflow-hidden rounded-2xl border border-line bg-card-bg">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line-soft px-4 py-4 sm:px-5">
           <div>
@@ -167,11 +177,12 @@ export default function LmsProjectContentOS({ projectId, sessionToken, kind }: {
         ) : (
           <ul className="grid gap-3 p-4 lg:grid-cols-2 sm:p-5">
             {kind === "task"
-              ? (contents.data as LmsChapterTask[]).map((task) => <TaskCard key={task.id} task={task} chapterSortOrder={chapterSortOrders.get(task.chapter.id)} disabled={taskDetails.isPending} onEdit={() => taskDetails.mutate(task.id)} />)
+              ? (contents.data as LmsChapterTask[]).map((task) => <TaskCard key={task.id} task={task} chapterSortOrder={chapterSortOrders.get(task.chapter.id)} disabled={taskDetails.isPending} onEdit={() => taskDetails.mutate(task.id)} onSubmissions={() => { setReviewTaskId(task.id); setTaskView("submissions"); }} />)
               : (contents.data as LmsProjectContentEntry[]).map((entry) => <ContentCard key={`${entry.chapter.id}-${entry.content.kind}-${entry.content.id}`} entry={entry} kind={kind} onEdit={() => editContent(entry)} />)}
           </ul>
         )}
       </section>
+      </>}
       {kind === "material" && selectedContent && <LmsMaterialFormOS projectId={projectId} chapterId={selectedContent.chapterId} chapters={chapterEntries} material={selectedContent.content} onClose={() => setSelectedContent(null)} onSaved={saved} />}
       {kind === "video" && selectedContent && <LmsVideoFormOS projectId={projectId} chapterId={selectedContent.chapterId} chapters={chapterEntries} video={selectedContent.content} onClose={() => setSelectedContent(null)} onSaved={saved} />}
       {kind === "task" && selectedTask && <LmsChapterTaskFormOS projectId={projectId} chapterId={selectedTask.chapterId} chapters={chapterEntries} task={selectedTask.task} tools={tools.data ?? []} onClose={() => setSelectedTask(null)} onSaved={saved} />}

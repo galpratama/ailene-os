@@ -158,7 +158,7 @@ export default function LmsChapterTasksOS({
             return (
               <li
                 key={task.id}
-                className="flex items-center gap-3 rounded-xl border border-line bg-gray-50 p-3 dark:bg-zinc-800/50"
+                className="flex flex-wrap items-start gap-3 rounded-xl border border-line bg-gray-50 p-3 dark:bg-zinc-800/50 sm:flex-nowrap"
               >
                 <Image
                   src={task.tool.image_url}
@@ -207,6 +207,8 @@ export default function LmsChapterTasksOS({
                     </div>
                   </div>
                 </div>
+                <div className="flex w-full shrink-0 gap-2 sm:w-auto sm:flex-col">
+                <AppButton href={`/lms/${projectId}?tab=task&view=submissions&task_id=${task.id}`} variant="outline" size="sm">View submissions</AppButton>
                 <AppButton
                   type="button"
                   variant="outline"
@@ -221,6 +223,7 @@ export default function LmsChapterTasksOS({
                   )}
                   Edit
                 </AppButton>
+                </div>
               </li>
             );
           })}

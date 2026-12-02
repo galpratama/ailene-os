@@ -10,6 +10,7 @@ import LmsProjectFormOS from "@/components/forms/LmsProjectFormOS";
 import AlertConfirmationOS from "@/components/modals/AlertConfirmationOS";
 import LmsChapterSessionsOS from "@/components/static-sections/LmsChapterSessionsOS";
 import LmsProjectContentOS from "@/components/static-sections/LmsProjectContentOS";
+import LmsDemoDaySubmissionsOS from "@/components/static-sections/LmsDemoDaySubmissionsOS";
 import LmsWorkflowSubmissionsOS from "@/components/static-sections/LmsWorkflowSubmissionsOS";
 import { deleteLmsGroup } from "@/lib/actions";
 import { isSuccessStatus } from "@/lib/status_code";
@@ -20,7 +21,7 @@ import { useState, useTransition } from "react";
 import { toast } from "sonner";
 
 type SheetState<T> = { open: false } | { open: true; entry: T | null };
-type ProjectTab = "session" | "materials" | "video" | "test" | "task" | "workflow";
+type ProjectTab = "session" | "materials" | "video" | "test" | "task" | "workflow" | "demo-day";
 const projectTabs: { id: ProjectTab; label: string }[] = [
   { id: "session", label: "Session" },
   { id: "materials", label: "Materials" },
@@ -28,6 +29,7 @@ const projectTabs: { id: ProjectTab; label: string }[] = [
   { id: "test", label: "Test" },
   { id: "task", label: "Task" },
   { id: "workflow", label: "Workflow" },
+  { id: "demo-day", label: "Demo Day" },
 ];
 
 function formatDate(value: string | null) {
@@ -66,6 +68,8 @@ export default function LmsAdminProjectDetailOS({
   members,
   loadError,
   initialTab = "session",
+  initialTaskId = null,
+  initialTaskView = "tasks",
 }: {
   projectId: string;
   sessionToken: string;
@@ -74,6 +78,8 @@ export default function LmsAdminProjectDetailOS({
   members: LmsMemberEntry[];
   loadError: string | null;
   initialTab?: ProjectTab;
+  initialTaskId?: number | null;
+  initialTaskView?: "tasks" | "submissions";
 }) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
@@ -163,17 +169,22 @@ export default function LmsAdminProjectDetailOS({
         ))}
       </nav>
 
-      {activeTab !== "session" && activeTab !== "workflow" && (
+      {activeTab !== "session" && activeTab !== "workflow" && activeTab !== "demo-day" && (
         <LmsProjectContentOS
           projectId={projectId}
           sessionToken={sessionToken}
           kind={activeTab === "materials" ? "material" : activeTab}
+          groups={groups}
+          initialTaskId={initialTaskId}
+          initialTaskView={initialTaskView}
         />
       )}
 
       {activeTab === "workflow" && (
         <LmsWorkflowSubmissionsOS projectId={projectId} sessionToken={sessionToken} />
       )}
+
+      {activeTab === "demo-day" && <LmsDemoDaySubmissionsOS projectId={projectId} sessionToken={sessionToken} groups={groups} />}
 
       {activeTab === "session" && <div className={`grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_19rem] ${isPending ? "opacity-70" : ""}`}>
           <main className="flex min-w-0 flex-col gap-5">
