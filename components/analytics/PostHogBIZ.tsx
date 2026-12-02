@@ -1,6 +1,6 @@
 "use client";
 
-import { readHomeVariantCookie } from "@/lib/biz-experiment";
+import { CURRENT_HOME_VARIANT } from "@/lib/biz-experiment";
 import { runAfterLoadIdle } from "@/lib/idle";
 import { useEffect } from "react";
 
@@ -21,9 +21,8 @@ export default function PostHogBIZ() {
           capture_heatmaps: true,
           person_profiles: "identified_only",
         });
-        // Every event carries the home A/B bucket so funnels can be split by variant.
-        const homeVariant = readHomeVariantCookie();
-        if (homeVariant) posthog.register({ home_variant: homeVariant });
+        // The rollout is complete; stale experiment cookies must not label new visits as Home A.
+        posthog.register({ home_variant: CURRENT_HOME_VARIANT });
       });
     });
   }, [apiKey, apiHost]);

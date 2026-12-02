@@ -1,0 +1,171 @@
+"use client";
+
+import type { InboundLeadPayload } from "@/apis/sales";
+import AppButton from "@/components/buttons/AppButton";
+import { createInboundLead } from "@/lib/actions";
+import { requireApiSuccess } from "@/lib/api-result";
+import { readAttribution } from "@/lib/attribution";
+import { companySizes, serviceInterests, triggerMoments, V2_PRESELECT_EVENT, V2_TEXT_LINK, type V2Preselect } from "@/lib/biz-home-v2";
+import { trackFormLead, trackWhatsAppLead } from "@/lib/conversion";
+import { siteProfile, WHATSAPP_URL } from "@/lib/site";
+import { showErrorToast } from "@/lib/toast";
+import { IconBrandWhatsapp, IconLoader2 } from "@tabler/icons-react";
+import { useMutation } from "@tanstack/react-query";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+
+type Contact = { name: string; company: string; email: string; phone: string; role: string };
+type Needs = { moment: string; interest: string; size: string };
+
+const contactFields: {
+  key: keyof Contact; label: string; type?: string; autoComplete: string; placeholder?: string;
+  required?: boolean; wide?: boolean; error: string; valid: (value: string) => boolean;
+}[] = [
+  { key: "name", label: "Nama lengkap", autoComplete: "name", placeholder: "Contoh: Rina Pratama", required: true, error: "Tulis nama Anda.", valid: (v) => v.length >= 2 },
+  { key: "company", label: "Nama perusahaan", autoComplete: "organization", placeholder: "Contoh: PT Maju Bersama", required: true, error: "Tulis nama perusahaan.", valid: (v) => v.length >= 2 },
+  { key: "email", label: "Email kantor", type: "email", autoComplete: "email", required: true, placeholder: "nama@perusahaan.co.id", error: "Periksa format email, contoh nama@perusahaan.co.id.", valid: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) },
+  { key: "phone", label: "Nomor WhatsApp", type: "tel", autoComplete: "tel", required: true, placeholder: "0812xxxxxxxx", error: "Tulis nomor WhatsApp yang aktif, minimal 9 digit.", valid: (v) => /^\+?[\d\s().-]+$/.test(v) && v.replace(/\D/g, "").length >= 9 },
+  { key: "role", label: "Jabatan", autoComplete: "organization-title", placeholder: "Contoh: Head of HC", wide: true, error: "", valid: () => true },
+];
+
+const needFields: { key: keyof Needs; label: string; noteLabel: string; options: readonly { value: string; label: string }[]; wide?: boolean }[] = [
+  { key: "moment", label: "Apa yang ingin Anda selesaikan?", noteLabel: "Pendorong", options: triggerMoments, wide: true },
+  { key: "interest", label: "Layanan yang diminati", noteLabel: "Layanan", options: serviceInterests },
+  { key: "size", label: "Jumlah karyawan", noteLabel: "Jumlah karyawan", options: companySizes },
+];
+
+const inputClass = "min-h-12 w-full min-w-0 rounded-lg border border-v2-rule bg-white px-3.5 text-base text-v2-ink outline-none placeholder:text-v2-ink-3/80 hover:border-v2-ink-3 focus:border-v2-forest focus:ring-3 focus:ring-v2-green/22 aria-invalid:border-v2-red aria-invalid:ring-3 aria-invalid:ring-v2-red/12";
+const labelClass = "mb-1.5 block text-sm font-bold";
+
+function toPayload(needs: Needs, contact: Contact): InboundLeadPayload {
+  const note = needFields.flatMap((field) => {
+    const option = field.options.find((option) => option.value === needs[field.key]);
+    return option ? [`${field.noteLabel}: ${option.label}`] : [];
+  }).join("\n");
+  return {
+    company_name: contact.company.trim(),
+    contact: {
+      full_name: contact.name.trim(), email: contact.email.trim(), phone: contact.phone.trim(),
+      job_title: contact.role.trim() || null,
+    },
+    // Optional context remains readable in the pipeline's first history entry.
+    note: note || null,
+    attribution: readAttribution(),
+  };
+}
+
+export default function ConsultationFormBIZ() {
+  const [contact, setContact] = useState<Contact>({ name: "", company: "", email: "", phone: "", role: "" });
+  const [needs, setNeeds] = useState<Needs>({ moment: "", interest: "", size: "" });
+  const [errors, setErrors] = useState<Record<string, boolean>>({});
+  const formRef = useRef<HTMLFormElement>(null);
+  const doneRef = useRef<HTMLDivElement>(null);
+  const submittingRef = useRef(false);
+  const mutation = useMutation({
+    mutationFn: async (payload: InboundLeadPayload) => requireApiSuccess(await createInboundLead(payload)),
+    retry: false,
+    onSuccess: () => trackFormLead({ placement: "lead_form" }),
+    onError: () => showErrorToast("Formulir belum terkirim. Coba lagi atau hubungi kami lewat WhatsApp."),
+  });
+
+  useEffect(() => {
+    const apply = (event: Event) => {
+      const { moment, interest } = (event as CustomEvent<V2Preselect>).detail;
+      setNeeds((current) => ({ ...current, ...(moment ? { moment } : {}), ...(interest ? { interest } : {}) }));
+    };
+    window.addEventListener(V2_PRESELECT_EVENT, apply);
+    return () => window.removeEventListener(V2_PRESELECT_EVENT, apply);
+  }, []);
+
+  useEffect(() => {
+    if (mutation.isSuccess) {
+      doneRef.current?.focus({ preventScroll: true });
+      doneRef.current?.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+  }, [mutation.isSuccess]);
+
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (submittingRef.current || mutation.isSuccess) return;
+    const next = Object.fromEntries(contactFields.map((field) => [field.key, !field.valid(contact[field.key].trim())]));
+    setErrors(next);
+    const firstBad = contactFields.find((field) => next[field.key]);
+    if (firstBad) {
+      formRef.current?.querySelector<HTMLElement>(`#v2-${firstBad.key}`)?.focus();
+      return;
+    }
+    submittingRef.current = true;
+    try {
+      await mutation.mutateAsync(toPayload(needs, contact));
+    } catch {
+      // The mutation displays an error and preserves all fields for a retry.
+    } finally {
+      submittingRef.current = false;
+    }
+  };
+
+  if (mutation.isSuccess) {
+    const firstName = contact.name.trim().split(/\s+/)[0];
+    const whatsappAfter = `${WHATSAPP_URL}?text=${encodeURIComponent("Halo Ailene, saya baru mengisi formulir konsultasi.")}`;
+    return (
+      <div ref={doneRef} tabIndex={-1} role="status" className="scroll-mt-24 outline-none">
+        <span className="mb-4 inline-flex items-center rounded-full bg-v2-lime px-3 py-1 text-xs font-extrabold text-v2-forest">Terkirim</span>
+        <h3 className="font-jakarta text-3xl font-extrabold tracking-[-0.035em]">Terima kasih, {firstName}.</h3>
+        <p className="mt-3 text-v2-ink-2">AI Adoption Consultant kami akan menghubungi Anda lewat WhatsApp untuk memilih waktu konsultasi.</p>
+        <a href={whatsappAfter} target="_blank" rel="noopener noreferrer" onClick={() => trackWhatsAppLead({ placement: "lead_form" })} className={`${V2_TEXT_LINK} mt-5 inline-flex items-center gap-2`}>
+          <IconBrandWhatsapp size={20} className="shrink-0" aria-hidden="true" />
+          Ingin lebih cepat? Kirim WhatsApp sekarang
+        </a>
+      </div>
+    );
+  }
+
+  return (
+    <form ref={formRef} noValidate onSubmit={submit} aria-label="Formulir konsultasi" aria-busy={mutation.isPending}>
+      <h3 className="text-2xl font-extrabold tracking-[-0.03em]">Mulai dari kontak Anda.</h3>
+      <p className="mt-2 text-sm text-v2-ink-2">Isi formulir ini sekali. Tim kami akan menghubungi Anda untuk mengatur waktu konsultasi.</p>
+      <fieldset disabled={mutation.isPending} className="mt-6 grid min-w-0 gap-4 sm:grid-cols-2">
+        <legend className="sr-only">Kontak Anda</legend>
+        {contactFields.map((field) => (
+          <div key={field.key} className={`min-w-0 ${field.wide ? "sm:col-span-2" : ""}`}>
+            <label htmlFor={`v2-${field.key}`} className={labelClass}>
+              {field.label}{!field.required && <span className="font-normal text-v2-ink-3"> (opsional)</span>}
+            </label>
+            <input id={`v2-${field.key}`} name={field.key} type={field.type ?? "text"} autoComplete={field.autoComplete} placeholder={field.placeholder} required={field.required}
+              maxLength={field.key === "phone" ? 64 : 255} value={contact[field.key]} aria-invalid={!!errors[field.key]} aria-describedby={errors[field.key] ? `v2-err-${field.key}` : undefined}
+              onChange={(event) => {
+                setContact((current) => ({ ...current, [field.key]: event.target.value }));
+                setErrors((current) => ({ ...current, [field.key]: false }));
+              }} className={inputClass} />
+            {errors[field.key] && <p id={`v2-err-${field.key}`} className="mt-1.5 text-sm font-semibold text-v2-red">{field.error}</p>}
+          </div>
+        ))}
+      </fieldset>
+      <fieldset disabled={mutation.isPending} className="mt-6 min-w-0 border-t border-v2-rule pt-5">
+        <legend className="sr-only">Kebutuhan Anda (opsional)</legend>
+        <p className="mb-4 text-sm text-v2-ink-2">Bantu kami memahami kebutuhan Anda <span className="text-v2-ink-3">(opsional).</span></p>
+        <div className="grid min-w-0 gap-4 sm:grid-cols-2">
+          {needFields.map((field) => (
+            <div key={field.key} className={`min-w-0 ${field.wide ? "sm:col-span-2" : ""}`}>
+              <label htmlFor={`v2-${field.key}`} className={labelClass}>{field.label}</label>
+              <select id={`v2-${field.key}`} name={field.key} value={needs[field.key]} onChange={(event) => setNeeds((current) => ({ ...current, [field.key]: event.target.value }))} className={`${inputClass} pr-8`}>
+                <option value="">Pilih jika sudah tahu</option>
+                {field.options.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
+              </select>
+            </div>
+          ))}
+        </div>
+      </fieldset>
+      <p className="mt-5 text-xs leading-relaxed text-v2-ink-3">Data Anda hanya kami pakai untuk menghubungi Anda soal konsultasi ini, sesuai UU PDP.</p>
+      {mutation.isError && (
+        <p role="alert" className="mt-4 rounded-lg bg-v2-red-soft px-4 py-3.5 text-sm font-semibold text-v2-red">
+          Formulir belum terkirim. Coba kirim lagi, atau hubungi kami lewat{" "}
+          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" onClick={() => trackWhatsAppLead({ placement: "lead_form" })} className="underline">WhatsApp di {siteProfile.phone}</a>.
+        </p>
+      )}
+      <AppButton type="submit" variant="forestV2" size="cta" disabled={mutation.isPending} aria-busy={mutation.isPending} className="mt-6 w-full">
+        {mutation.isPending && <IconLoader2 size={18} aria-hidden="true" className="animate-spin motion-reduce:animate-none" />}
+        {mutation.isPending ? "Mengirim..." : "Kirim permintaan konsultasi"}
+      </AppButton>
+    </form>
+  );
+}

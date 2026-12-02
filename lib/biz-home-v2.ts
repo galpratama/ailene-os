@@ -21,7 +21,7 @@ export const V2_FORM_ANCHOR = "konsultasi";
 // BIZ page identifiers used for the shared header's active navigation state.
 export type V2Page = "home" | "sprint" | "lms" | "governance" | "articles" | "framework" | "specialist" | "case-study" | "join-trainer";
 
-// Links to "/" stay plain anchors (full load) so the home experiment script runs on arrival.
+// Links to "/" stay plain anchors so the destination section is available on arrival.
 export const v2Services = [
   { name: "Consult", short: "Readiness", hint: "Ailene Readiness: Ailene Score, use case prioritas, kebijakan AI", href: "/#layanan-consult" },
   { name: "Train", short: "Program", hint: "Program dari Komisaris sampai tim, pada pekerjaan nyata", href: "/#layanan-train" },
@@ -86,7 +86,7 @@ export const companySizes = [
 export type TriggerMoment = (typeof triggerMoments)[number]["value"];
 export type ServiceInterest = (typeof serviceInterests)[number]["value"];
 
-// A CTA elsewhere on the page pre-answers the form's first step before scrolling to it.
+// A CTA elsewhere on the page preselects the matching need before scrolling to the form.
 export const V2_PRESELECT_EVENT = "ailene:v2-preselect";
 export type V2Preselect = { moment?: TriggerMoment; interest?: ServiceInterest };
 

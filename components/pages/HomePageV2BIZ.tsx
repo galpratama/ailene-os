@@ -18,7 +18,7 @@ import TrustV2BIZ from "../static-sections/TrustV2BIZ";
 import TwoCompaniesV2BIZ from "../static-sections/TwoCompaniesV2BIZ";
 import WhyFailsV2BIZ from "../static-sections/WhyFailsV2BIZ";
 
-// Variant "b" of the home A/B test ("Make AI stick."); variant "a" is HomePageBIZ.
+// The live BIZ home ("Make AI stick."); HomePageBIZ is retained for reference.
 export default function HomePageV2BIZ() {
   return (
     <ShellV2BIZ page="home">

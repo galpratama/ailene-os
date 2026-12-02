@@ -809,10 +809,12 @@ export async function deleteSignal(id: number) {
 export async function createInboundLead(payload: InboundLeadPayload) {
   const result = await createInboundLeadApi(payload);
   if (isSuccessStatus(result.status)) {
-    return { success: true as const };
+    return { success: true as const, status: result.status };
   }
   return {
     success: false as const,
+    status: result.status,
+    message: "Formulir belum terkirim. Coba lagi atau hubungi kami lewat WhatsApp.",
     duplicateCompany: result.message === "A company with this name already exists.",
   };
 }
