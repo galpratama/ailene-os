@@ -91,7 +91,7 @@ export default function HeaderV2BIZ({ page }: { page: V2Page }) {
     onClose: () => setOpenMenu(null),
   });
 
-  const contactHref = page === "home" || page === "sprint" || page === "lms" || page === "governance"
+  const contactHref = page === "home" || page === "sprint" || page === "lms" || page === "governance" || page === "framework" || page === "specialist"
     ? `#${V2_FORM_ANCHOR}`
     : `/#${V2_FORM_ANCHOR}`;
 

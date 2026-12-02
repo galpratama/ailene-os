@@ -1,41 +1,41 @@
 const levels = [
-  { number: "04", name: "Hasil", question: "Target tim bergerak?", implementation: "Pantau indikator yang disepakati", tone: "bg-biz-lime text-biz-forest", width: "w-[44%]" },
-  { number: "03", name: "Perilaku", question: "AI dipakai di pekerjaan?", implementation: "Cek workflow saat tindak lanjut", tone: "bg-biz-mint text-biz-forest", width: "w-[60%]" },
-  { number: "02", name: "Belajar", question: "Apa yang peserta kuasai?", implementation: "Lihat latihan dan asesmen", tone: "bg-biz-forest-light text-white", width: "w-[78%]" },
-  { number: "01", name: "Reaksi", question: "Sesi terasa relevan?", implementation: "Kumpulkan umpan balik peserta", tone: "bg-white text-biz-forest", width: "w-full" },
-] as const;
+  { number: "04", name: "Hasil", question: "Target tim bergerak?", implementation: "Pantau indikator yang disepakati", tone: "bg-v2-lime text-v2-forest", width: "w-[46%]" },
+  { number: "03", name: "Perilaku", question: "AI dipakai di pekerjaan?", implementation: "Cek workflow saat tindak lanjut", tone: "bg-v2-leaf text-v2-forest", width: "w-[64%]" },
+  { number: "02", name: "Belajar", question: "Apa yang peserta kuasai?", implementation: "Lihat latihan dan asesmen", tone: "bg-v2-green text-v2-on-forest", width: "w-[82%]" },
+  { number: "01", name: "Reaksi", question: "Sesi terasa relevan?", implementation: "Kumpulkan umpan balik peserta", tone: "bg-v2-on-forest text-v2-forest", width: "w-full" },
+];
 
 export default function FrameworkImpactBIZ() {
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-biz-forest-mid p-5 text-white sm:p-8">
-      <div className="relative z-10 flex items-center justify-between gap-3 border-b border-white/15 pb-4">
-        <span className="font-mono text-[11px] tracking-[0.13em] text-biz-lime uppercase">Piramida dampak training</span>
-        <span className="font-mono text-[10px] text-white/50">KIRKPATRICK / 4 LEVEL</span>
-      </div>
-      <div className="relative z-10 grid items-center gap-9 pt-9 lg:grid-cols-[1.2fr_0.8fr] lg:gap-14">
-        <div className="relative flex min-h-97.5 flex-col items-center justify-end gap-1.5 py-4 sm:min-h-107.5">
-          <div aria-hidden="true" className="absolute inset-5 rounded-full border border-white/10" />
-          <div aria-hidden="true" className="absolute inset-15 rounded-full border border-white/10" />
-          {levels.map((level, index) => (
-            <div key={level.number} className={`biz-proof-pyramid-layer relative z-10 flex h-20 shrink-0 items-center justify-center gap-2.5 sm:h-22 ${level.width} ${level.tone}`} style={{ animationDelay: `${index * 0.65}s` }}>
-              <span className="font-mono text-[11px] opacity-65">{level.number}</span>
-              <span className="text-[18px] font-semibold tracking-[-0.04em] sm:text-[22px]">{level.name}</span>
+    <div className="grid items-center gap-10 min-[900px]:grid-cols-2 min-[900px]:gap-18">
+      <figure className="rounded-2xl border border-v2-on-forest/15 bg-v2-forest-mid px-5 py-7 sm:p-9">
+        <div className="mb-8 flex items-center justify-between gap-3 text-xs font-bold text-v2-on-forest/70">
+          <span>Model Kirkpatrick</span><span>4 level evaluasi</span>
+        </div>
+        <div aria-hidden="true" className="flex flex-col items-center gap-2">
+          {levels.map((level) => (
+            <div key={level.number} className={`flex h-18 items-center justify-center gap-2 [clip-path:polygon(9%_0,91%_0,100%_100%,0_100%)] sm:h-22 ${level.width} ${level.tone}`}>
+              <span className="text-xs font-bold opacity-70 tabular-nums">{level.number}</span>
+              <span className="text-lg font-extrabold tracking-[-0.025em] sm:text-xl">{level.name}</span>
             </div>
           ))}
         </div>
-        <div>
-          <p className="max-w-85 text-[24px] leading-[1.08] font-medium tracking-[-0.055em] sm:text-[30px]">Yang kami lihat di tiap level.</p>
-          <ol className="mt-5 grid gap-2.5">
-            {levels.map((level, index) => (
-              <li key={level.number} className="biz-proof-proof-row rounded-xl border border-white/15 bg-white/8 px-4 py-3" style={{ animationDelay: `${index * 0.65}s` }}>
-                <p className="flex items-baseline gap-2.5 text-sm font-medium"><span className="font-mono text-[11px] text-biz-lime">{level.number}</span>{level.name}<span className="ml-auto text-right text-[13px] font-normal text-white/70">{level.question}</span></p>
-                <p className="mt-1.5 pl-6.5 text-[13px] text-biz-lime/85">Di training: {level.implementation}</p>
-              </li>
-            ))}
-          </ol>
-          <p className="mt-5 text-[13px] leading-[1.6] text-white/60">Target hasil disepakati lebih dulu, lalu bukti dikumpulkan sepanjang program.</p>
-        </div>
-      </div>
+        <figcaption className="mt-7 border-t border-v2-on-forest/15 pt-5 text-sm text-v2-on-forest/70">
+          Target hasil disepakati lebih dulu. Bukti dikumpulkan sepanjang program.
+        </figcaption>
+      </figure>
+      <ol aria-label="Yang ditinjau pada tiap level Kirkpatrick" className="border-t border-v2-on-forest/20">
+        {levels.map((level) => (
+          <li key={level.number} className="grid grid-cols-[32px_1fr] gap-4 border-b border-v2-on-forest/20 py-5 sm:py-6">
+            <span className="pt-1 text-sm font-bold text-v2-lime tabular-nums">{level.number}</span>
+            <div>
+              <h3 className="text-xl font-extrabold tracking-[-0.025em]">{level.name}</h3>
+              <p className="mt-1 text-base font-semibold">{level.question}</p>
+              <p className="mt-2 text-sm text-v2-on-forest/70">{level.implementation}.</p>
+            </div>
+          </li>
+        ))}
+      </ol>
     </div>
   );
 }

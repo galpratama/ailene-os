@@ -1,88 +1,112 @@
+import { Check } from "lucide-react";
 import Image from "next/image";
 
 const levels = [
-  { number: "01", name: "AI Literacy", focus: "Pakai dengan aman", evidence: "Validasi output" },
-  { number: "02", name: "Applied AI Practitioner", focus: "Workflow mandiri", evidence: "Hasil praktik" },
-  { number: "03", name: "AI Systems and Decision Leader", focus: "Pimpin penerapan", evidence: "Standar tim" },
+  { name: "AI Literacy", focus: "Pakai dengan aman", evidence: "Validasi output" },
+  { name: "Applied AI Practitioner", focus: "Workflow mandiri", evidence: "Hasil praktik" },
+  { name: "AI Systems and Decision Leader", focus: "Pimpin penerapan", evidence: "Standar tim" },
 ] as const;
 
-function Core() {
+function CapabilityCoreBIZ() {
   return (
-    <div className="biz-proof-core relative z-10 rounded-2xl border border-biz-forest/15 bg-white p-5 shadow-[0_18px_50px_rgba(1,30,22,0.12)] sm:p-7">
-      <div className="flex items-center gap-3">
-        <Image src="/biz/logo-cfte.webp" alt="Logo CFTE" width={52} height={52} className="size-13 rounded-xl object-cover" />
-        <div>
-          <p className="font-mono text-[10px] font-semibold tracking-[0.13em] text-biz-forest-light uppercase">CFTE</p>
-          <p className="text-[13px] font-medium leading-tight text-biz-muted">AI Proficiency Framework</p>
+    <div className="rounded-2xl border border-v2-forest-mid bg-v2-forest p-6 text-v2-on-forest shadow-[0_20px_48px_-28px_var(--v2-forest)] sm:p-7">
+      <div className="flex items-center gap-3.5">
+        <Image src="/biz/logo-cfte.webp" alt="Logo CFTE" width={48} height={48} className="size-12 shrink-0 rounded-xl object-cover" />
+        <div className="min-w-0">
+          <p className="text-sm font-extrabold text-v2-lime">CFTE</p>
+          <p className="mt-0.5 text-xs leading-relaxed text-v2-on-forest/70">AI Proficiency Framework</p>
         </div>
       </div>
-      <p className="mt-7 text-[27px] leading-[1.05] font-medium tracking-[-0.055em] text-biz-forest sm:text-[32px]">Peta kemampuan AI</p>
-      <div className="mt-6 flex flex-wrap gap-1.5 text-[11px] font-medium text-biz-forest">
-        <span className="rounded-full bg-biz-sage px-2.5 py-1">Knowledge</span>
-        <span className="rounded-full bg-biz-sage px-2.5 py-1">Skills</span>
-        <span className="rounded-full bg-biz-sage px-2.5 py-1">Behaviours</span>
-      </div>
+      <h3 className="mt-7 text-3xl leading-tight font-extrabold tracking-[-0.035em]">Peta kemampuan AI</h3>
+      <p className="mt-3 text-sm leading-relaxed text-v2-on-forest/75">Titik awal untuk menyesuaikan latihan dengan peran peserta.</p>
+      <ul aria-label="Tiga dimensi kemampuan" className="mt-6 divide-y divide-v2-on-forest/15 border-y border-v2-on-forest/15">
+        {["Knowledge", "Skills", "Behaviours"].map((dimension) => (
+          <li key={dimension} className="flex items-center gap-2.5 py-2.5 text-sm font-semibold">
+            <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-v2-lime" />
+            {dimension}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
 
-function Branch({ level, index }: { level: (typeof levels)[number]; index: number }) {
+function CapabilityBranchBIZ({ level, index }: { level: (typeof levels)[number]; index: number }) {
   return (
-    <div className={`biz-proof-branch relative z-10 rounded-xl border p-4 shadow-[0_10px_30px_rgba(1,30,22,0.07)] sm:p-5 ${index === 2 ? "border-biz-forest-light bg-biz-lime/35" : "border-biz-line bg-white"}`} style={{ animationDelay: `${index * 0.65}s` }}>
+    <div className={`relative flex h-full min-w-0 flex-col justify-center rounded-xl border p-4.5 sm:p-5 ${
+      index === 2 ? "border-v2-leaf/50 bg-v2-green-soft" : "border-v2-rule bg-white"
+    }`}>
       <div className="flex items-start gap-3">
-        <span className="grid size-8 shrink-0 place-items-center rounded-full bg-biz-forest font-mono text-[10px] text-biz-lime">{level.number}</span>
+        <span className="grid size-9 shrink-0 place-items-center rounded-full bg-v2-forest text-xs font-extrabold text-v2-lime tabular-nums">
+          {String(index + 1).padStart(2, "0")}
+        </span>
         <div className="min-w-0">
-          <p className="text-[15px] leading-tight font-medium tracking-[-0.035em] text-biz-forest sm:text-[17px]">{level.name}</p>
-          <p className="mt-1 text-[13px] text-biz-muted">{level.focus}</p>
+          <p className="text-xs font-bold text-v2-green">{level.focus}</p>
+          <h3 className="mt-1 text-lg leading-tight font-extrabold tracking-[-0.025em] text-v2-ink sm:text-xl">{level.name}</h3>
         </div>
       </div>
-      <div className="mt-3 flex items-center gap-2 border-t border-biz-forest/10 pt-2.5 text-[11px] text-biz-forest-light">
-        <span className="biz-proof-node size-1.5 rounded-full bg-biz-forest-light" style={{ animationDelay: `${index * 0.65}s` }} />
-        Contoh bukti: {level.evidence}
-      </div>
+      <p className="mt-4 flex items-center gap-2 border-t border-v2-forest/10 pt-3 text-xs text-v2-ink-2">
+        <Check size={16} aria-hidden="true" className="shrink-0 text-v2-green" />
+        <span>Contoh bukti: <b className="font-semibold text-v2-forest">{level.evidence}</b></span>
+      </p>
     </div>
+  );
+}
+
+function CapabilityConnectionsBIZ() {
+  return (
+    <svg viewBox="0 0 1000 550" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 hidden size-full lg:block" aria-hidden="true">
+      <g fill="none" stroke="var(--v2-green)" strokeWidth="1.5" strokeOpacity="0.45">
+        <path d="M 375 275 C 475 275, 470 92, 575 92" />
+        <path d="M 375 275 C 475 275, 470 275, 575 275" />
+        <path d="M 375 275 C 475 275, 470 458, 575 458" />
+      </g>
+      <circle cx="375" cy="275" r="6" className="fill-v2-green" />
+      {[92, 275, 458].map((cy) => <circle key={cy} cx="575" cy={cy} r="4" className="fill-v2-green" />)}
+      <g className="motion-reduce:hidden">
+        <circle cx="375" cy="275" r="5" className="biz-proof-route-dot biz-proof-route-top fill-v2-green" />
+        <circle cx="375" cy="275" r="5" className="biz-proof-route-dot biz-proof-route-middle fill-v2-green" />
+        <circle cx="375" cy="275" r="5" className="biz-proof-route-dot biz-proof-route-bottom fill-v2-green" />
+      </g>
+    </svg>
   );
 }
 
 export default function FrameworkCapabilityBIZ() {
   return (
-    <div className="biz-proof-map relative overflow-hidden rounded-2xl border border-biz-line bg-biz-panel p-4 sm:p-6">
-      <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 border-b border-biz-line pb-4">
-        <span className="font-mono text-[11px] tracking-[0.13em] text-biz-forest-light uppercase">Mind map / 3 tingkat kemahiran</span>
-        <span className="font-mono text-[10px] text-biz-muted">10 domain · 3 dimensi</span>
+    <figure aria-label="Alur CFTE dari peta kemampuan AI ke tiga tingkat kemahiran" className="cfte-flow-map overflow-hidden rounded-2xl border border-v2-rule bg-v2-paper-2">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-v2-rule bg-v2-paper-2 px-5 py-4 sm:px-8 sm:py-5">
+        <p className="text-sm font-extrabold text-v2-forest">Dari peta kemampuan ke latihan yang tepat.</p>
+        <p className="text-xs font-semibold text-v2-ink-3">3 dimensi / 3 tingkat kemahiran</p>
       </div>
+      <div className="p-4 sm:p-7">
+        <div className="relative lg:h-137.5">
+          <CapabilityConnectionsBIZ />
+          <div className="relative z-10 mx-auto max-w-96 lg:absolute lg:top-1/2 lg:left-[5%] lg:w-[33%] lg:max-w-none lg:-translate-y-1/2">
+            <CapabilityCoreBIZ />
+          </div>
 
-      <div className="relative mt-5 lg:hidden">
-        <div className="mx-auto max-w-78"><Core /></div>
-        <div className="mx-auto h-7 w-px bg-biz-forest-light/45" aria-hidden="true" />
-        <div className="relative grid gap-2.5 before:absolute before:top-0 before:bottom-0 before:left-4 before:w-px before:bg-biz-forest-light/40">
-          <span className="biz-proof-mobile-traveler pointer-events-none absolute top-0 left-3 h-full w-2" aria-hidden="true"><span className="absolute top-0 left-0 size-2 rounded-full bg-biz-forest-light ring-2 ring-white" /></span>
-          {levels.map((level, index) => (
-            <div key={level.number} className="relative pl-8 before:absolute before:top-9 before:left-4 before:h-px before:w-4 before:bg-biz-forest-light/40">
-              <Branch level={level} index={index} />
-            </div>
-          ))}
+          <div aria-hidden="true" className="relative h-10 lg:hidden">
+            <span className="absolute top-0 left-1/2 h-5 w-px bg-v2-green/40" />
+            <span className="absolute top-5 right-1/2 left-3 h-px bg-v2-green/40" />
+            <span className="absolute top-5 bottom-0 left-3 w-px bg-v2-green/40" />
+          </div>
+
+          <ol aria-label="Tiga tingkat kemahiran AI" className="relative z-10 grid gap-5 lg:absolute lg:inset-y-0 lg:left-[57.5%] lg:w-[39%] lg:grid-rows-3 lg:gap-6 lg:py-3">
+            {levels.map((level, index) => (
+              <li key={level.name} className="relative min-w-0 pl-9 lg:pl-0">
+                <span aria-hidden="true" className={`absolute top-0 left-3 w-px bg-v2-green/40 lg:hidden ${index === levels.length - 1 ? "bottom-1/2" : "-bottom-5"}`} />
+                <span aria-hidden="true" className="absolute top-1/2 left-3 h-px w-6 bg-v2-green/40 lg:hidden" />
+                <span aria-hidden="true" className="absolute top-1/2 left-3 size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-v2-green lg:hidden" />
+                <CapabilityBranchBIZ level={level} index={index} />
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
-
-      <div className="relative mt-4 hidden h-137.5 lg:block">
-        <svg viewBox="0 0 1000 550" preserveAspectRatio="none" className="absolute inset-0 size-full" aria-hidden="true">
-          <path className="biz-proof-path" d="M 375 275 C 475 275, 470 92, 575 92" />
-          <path className="biz-proof-path" d="M 375 275 C 475 275, 470 275, 575 275" />
-          <path className="biz-proof-path" d="M 375 275 C 475 275, 470 458, 575 458" />
-          <circle cx="375" cy="275" r="7" className="fill-biz-forest-light" />
-          {[92, 275, 458].map((cy) => <circle key={cy} cx="575" cy={cy} r="5" className="fill-biz-forest-light" />)}
-          <circle cx="375" cy="275" r="6" strokeWidth="2" className="biz-proof-route-dot biz-proof-route-top fill-biz-forest-light stroke-white" />
-          <circle cx="375" cy="275" r="6" strokeWidth="2" className="biz-proof-route-dot biz-proof-route-middle fill-biz-forest-light stroke-white" />
-          <circle cx="375" cy="275" r="6" strokeWidth="2" className="biz-proof-route-dot biz-proof-route-bottom fill-biz-forest-light stroke-white" />
-        </svg>
-        <div className="absolute top-1/2 left-[5%] w-[33%] -translate-y-1/2"><Core /></div>
-        {levels.map((level, index) => (
-          <div key={level.number} className="absolute left-[57.5%] w-[39%] -translate-y-1/2" style={{ top: `${(92 + index * 183) / 550 * 100}%` }}>
-            <Branch level={level} index={index} />
-          </div>
-        ))}
-      </div>
-    </div>
+      <figcaption className="border-t border-v2-rule bg-white px-5 py-4 text-xs leading-relaxed text-v2-ink-3 sm:px-8">
+        Knowledge, Skills, dan Behaviours menjadi acuan untuk memetakan kemampuan peserta dan menyesuaikan latihan pada tiap tingkat kemahiran.
+      </figcaption>
+    </figure>
   );
 }

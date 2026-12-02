@@ -808,6 +808,11 @@ body {
   background-size: 24px 24px;
 }
 
+.cfte-flow-map {
+  background-image: radial-gradient(var(--v2-rule) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
 .biz-proof-path {
   fill: none;
   stroke: var(--biz-forest-light);
