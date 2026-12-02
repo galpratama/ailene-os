@@ -98,6 +98,8 @@ import {
   createLmsProject as createLmsProjectApi,
   deleteLmsProject as deleteLmsProjectApi,
   getLmsProject as getLmsProjectApi,
+  exportLmsProject as exportLmsProjectApi,
+  type LmsProjectExportPayload,
   listLmsProjects as listLmsProjectsApi,
   updateLmsProject as updateLmsProjectApi,
   listLmsLevels as listLmsLevelsApi,
@@ -683,6 +685,10 @@ export async function getLmsWorkflowDetails(payload: { project_id: string; workf
 
 export async function getLmsProject(projectId: string) {
   return getLmsProjectApi(projectId);
+}
+
+export async function exportLmsProject(payload: LmsProjectExportPayload) {
+  return exportLmsProjectApi(payload);
 }
 
 export async function createLmsProject(payload: CreateLmsProjectPayload) {

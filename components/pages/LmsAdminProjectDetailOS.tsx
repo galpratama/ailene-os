@@ -2,6 +2,7 @@
 
 import type { LmsGroupEntry, LmsMemberEntry, LmsProjectEntry } from "@/apis/lms";
 import AppButton from "@/components/buttons/AppButton";
+import LmsProjectExportButtonOS from "@/components/buttons/LmsProjectExportButtonOS";
 import InfoTooltipOS from "@/components/elements/InfoTooltipOS";
 import TaskAssigneeAvatarOS from "@/components/elements/TaskAssigneeAvatarOS";
 import LmsGroupFormOS from "@/components/forms/LmsGroupFormOS";
@@ -135,9 +136,12 @@ export default function LmsAdminProjectDetailOS({
               </p>
             </div>
           </div>
-          <AppButton variant="white" size="sm" onClick={() => setProjectSheetOpen(true)}>
-            <Pencil size={13} /> Edit project
-          </AppButton>
+          <div className="flex shrink-0 flex-wrap items-center gap-2">
+            <LmsProjectExportButtonOS projectId={projectId} projectName={project.name} sessionToken={sessionToken} />
+            <AppButton variant="white" size="sm" onClick={() => setProjectSheetOpen(true)}>
+              <Pencil size={13} /> Edit project
+            </AppButton>
+          </div>
         </header>
       )}
 

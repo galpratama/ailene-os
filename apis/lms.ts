@@ -120,6 +120,26 @@ export async function getLmsProject(
   return callLmsV2("projects/details", { project_id: projectId });
 }
 
+export type LmsProjectExportDataset =
+  | "all" | "performance" | "tests" | "test_answers" | "members" | "groups" | "chapters" | "sessions" | "chapter_progress"
+  | "pre_assessment" | "pre_assessment_answers" | "pre_assessment_domains"
+  | "material_completions" | "video_completions" | "tasks" | "task_submissions" | "surveys"
+  | "xp_history" | "level_history" | "use_case_submissions" | "guided_sessions"
+  | "workflows" | "workflow_steps" | "workflow_attachments" | "workflow_feedback" | "demo_day" | "coaching";
+
+export type LmsProjectExportPayload = { project_id: string; dataset: LmsProjectExportDataset };
+export type LmsProjectExport = {
+  filename: string;
+  content_type: string;
+  content_base64: string;
+  generated_at: string;
+  files: { filename: string; rows: number }[];
+};
+
+export async function exportLmsProject(payload: LmsProjectExportPayload): Promise<ApiEnvelope<LmsProjectExport>> {
+  return callLmsV2("projects/export", payload);
+}
+
 export async function createLmsProject(
   payload: CreateLmsProjectPayload,
 ): Promise<ApiEnvelope<LmsProjectEntry>> {
