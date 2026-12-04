@@ -16,7 +16,7 @@ import AppTextArea from "@/components/fields/AppTextArea";
 import AlertConfirmationOS from "@/components/modals/AlertConfirmationOS";
 import SheetOS from "@/components/modals/SheetOS";
 import RecordTimelineOS from "@/components/elements/RecordTimelineOS";
-import LeadQuotationsOS from "@/components/static-sections/LeadQuotationsOS";
+import LeadRepositoryOS from "@/components/static-sections/LeadRepositoryOS";
 import { useSession } from "@/contexts/SessionContext";
 import { useIndustryList } from "@/hooks/useIndustryList";
 import { useUserList } from "@/hooks/useUserList";
@@ -94,6 +94,7 @@ export default function EditLeadFormOS({
   const [ownerId, setOwnerId] = useState("");
   const [stageNote, setStageNote] = useState("");
   const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
+  const [tab, setTab] = useState<"details" | "repository">("details");
 
   const pipelineId = pipeline?.id ?? null;
   const companyQuery = useQuery({
@@ -284,6 +285,7 @@ export default function EditLeadFormOS({
 
   function handleSubmit(event: FormEvent) {
     event.preventDefault();
+    if (tab === "repository") return;
     if (isLogoUploading)
       return showErrorToast("Please wait for the logo upload to finish.");
     if (!companyName.trim()) return showErrorToast("Company name is required.");
@@ -328,7 +330,11 @@ export default function EditLeadFormOS({
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col">
+          <div role="tablist" aria-label="Lead" className="flex gap-2 border-b border-line-soft px-6 py-3">
+            {(["details", "repository"] as const).map((value) => <button key={value} type="button" role="tab" aria-selected={tab === value} onClick={() => setTab(value)} className={`rounded-lg px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-claude ${tab === value ? "bg-claude/10 font-semibold text-claude" : "text-gray-500"}`}>{value === "details" ? "Detail Lead" : "Repository"}</button>)}
+          </div>
           <div className="flex flex-1 flex-col gap-4 overflow-y-auto px-6 py-5">
+            {tab === "repository" ? <LeadRepositoryOS key={pipeline.id} pipelineId={pipeline.id} sessionToken={sessionToken} disabled={isLogoUploading || saveMutation.isPending || deleteMutation.isPending} /> : <>
             <div className="flex flex-col gap-3 rounded-xl border border-line-soft bg-gray-50 p-4 dark:bg-zinc-800/50">
               <p className="text-sm font-semibold text-gray-800 dark:text-zinc-200">
                 Company
@@ -517,15 +523,7 @@ export default function EditLeadFormOS({
                 options={ownerOptions}
               />
             )}
-            <LeadQuotationsOS
-              pipelineId={pipeline.id}
-              sessionToken={sessionToken}
-              disabled={
-                isLogoUploading ||
-                saveMutation.isPending ||
-                deleteMutation.isPending
-              }
-            />
+            <AppButton type="button" variant="outline" size="sm" onClick={() => setTab("repository")}>Buka repository & quotation</AppButton>
             <section className="shrink-0 overflow-hidden rounded-xl border border-line">
               <div className="flex min-h-14 items-center border-b border-line-soft px-4 py-3">
                 <h3 className="text-sm font-semibold text-gray-800 dark:text-zinc-200">
@@ -540,9 +538,10 @@ export default function EditLeadFormOS({
                 )}
               </div>
             </section>
+            </>}
           </div>
 
-          <div className="sticky bottom-0 flex gap-3 border-t border-line-soft bg-white px-6 py-4 dark:bg-zinc-900">
+          {tab === "details" ? <div className="sticky bottom-0 flex gap-3 border-t border-line-soft bg-white px-6 py-4 dark:bg-zinc-900">
             <AppButton
               type="button"
               variant="destructive"
@@ -577,7 +576,7 @@ export default function EditLeadFormOS({
               )}
               Save Changes
             </AppButton>
-          </div>
+          </div> : <div className="border-t border-line-soft px-6 py-4"><AppButton type="button" variant="secondary" onClick={handleClose}>Tutup</AppButton></div>}
         </form>
       )}
     </SheetOS>,

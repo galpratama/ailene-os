@@ -131,6 +131,8 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: ["biz.example.com", "*.example.com"],
   experimental: {
     serverActions: {
+      // Private quotation attachments and locked PDFs are limited to 8 MB before base64 encoding.
+      bodySizeLimit: "12mb",
       // Only accept Server Action submissions from the known hosts.
       allowedOrigins: [
         "ailene.id",

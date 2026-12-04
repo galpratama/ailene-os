@@ -1,5 +1,24 @@
 "use server";
 
+import * as quotationEngineApi from "@/apis/quotations";
+import type { ManualQuotationContent } from "@/lib/quotation-engine";
+
+export async function listManualQuotations(options: quotationEngineApi.ManualListOptions = {}) { return quotationEngineApi.listManualQuotations(options); }
+export async function getManualQuotation(id: number) { return quotationEngineApi.getManualQuotation(id); }
+export async function createManualQuotation(payload: { pipeline_id: number; content: ManualQuotationContent }) { return quotationEngineApi.createManualQuotation(payload); }
+export async function updateManualQuotation(payload: quotationEngineApi.ManualVersionPayload & { content: ManualQuotationContent }) { return quotationEngineApi.updateManualQuotation(payload); }
+export async function markManualQuotationSent(payload: quotationEngineApi.ManualVersionPayload & { pdf_base64: string }) { return quotationEngineApi.markManualQuotationSent(payload); }
+export async function reviseManualQuotation(payload: quotationEngineApi.ManualVersionPayload) { return quotationEngineApi.reviseManualQuotation(payload); }
+export async function setManualQuotationOutcome(payload: quotationEngineApi.ManualVersionPayload & { status: "accepted" | "rejected" }) { return quotationEngineApi.setManualQuotationOutcome(payload); }
+export async function getManualQuotationPdf(id: number) { return quotationEngineApi.getManualQuotationPdf(id); }
+export async function listManualQuotationEvents(id: number) { return quotationEngineApi.listManualQuotationEvents(id); }
+export async function listQuotationInputs(options: quotationEngineApi.ManualListOptions & { pipeline_id: number }) { return quotationEngineApi.listQuotationInputs(options); }
+export async function addQuotationInput(payload: quotationEngineApi.AddQuotationInputPayload) { return quotationEngineApi.addQuotationInput(payload); }
+export async function getQuotationInputFile(id: number) { return quotationEngineApi.getQuotationInputFile(id); }
+export async function searchQuotationSurveys(payload: { pipeline_id: number; keyword: string }) { return quotationEngineApi.searchQuotationSurveys(payload); }
+export async function listQuotationCurriculum(options: { keyword?: string; page?: number; page_size?: number } = {}) { return quotationEngineApi.listQuotationCurriculum(options); }
+export async function saveQuotationCurriculum(payload: quotationEngineApi.SaveCurriculumPayload) { return quotationEngineApi.saveQuotationCurriculum(payload); }
+
 import { headers } from "next/headers";
 import {
   createSurveyCampaign as createSurveyCampaignApi,

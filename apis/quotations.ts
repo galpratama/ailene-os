@@ -2,9 +2,20 @@ import "server-only";
 
 import { callApi, type ApiEnvelope, type ApiList } from "./api";
 import { getSessionToken } from "./session";
+import type {
+  CurriculumContent,
+  CurriculumPackage,
+  ManualQuotation,
+  ManualQuotationContent,
+  QuotationDocumentEvent,
+  QuotationInput,
+  RepositoryKind,
+  SurveyInputOption,
+} from "@/lib/quotation-engine";
 
 // "approved" is final: an approved quotation goes to the client right away.
-export type QuotationStatus = "draft" | "manager_review" | "needs_revision" | "approved";
+export type QuotationStatus =
+  "draft" | "manager_review" | "needs_revision" | "approved";
 export type QuotationSourceType = "package" | "custom";
 export type QuotationPackage = "foundation" | "intensive" | "sprint";
 export type QuotationMateriLevel = "std" | "ringan" | "dalam";
@@ -110,7 +121,9 @@ export type QuotationPricingPayload = {
   }[];
 };
 
-export type CreateQuotationPayload = QuotationPricingPayload & { pipeline_id: number };
+export type CreateQuotationPayload = QuotationPricingPayload & {
+  pipeline_id: number;
+};
 export type UpdateQuotationPayload = QuotationPricingPayload & { id: number };
 
 export type DecideQuotationPayload = {
@@ -124,7 +137,7 @@ async function token() {
 }
 
 export async function listQuotations(
-  options: ListQuotationsOptions = {}
+  options: ListQuotationsOptions = {},
 ): Promise<ApiEnvelope<ApiList<QuotationListItem>>> {
   return callApi("/api/v2/quotations", {
     token: await token(),
@@ -133,7 +146,7 @@ export async function listQuotations(
 }
 
 export async function getQuotationDetails(
-  id: number
+  id: number,
 ): Promise<ApiEnvelope<QuotationDetails>> {
   return callApi("/api/v2/quotations/details", {
     token: await token(),
@@ -142,7 +155,7 @@ export async function getQuotationDetails(
 }
 
 export async function createQuotation(
-  payload: CreateQuotationPayload
+  payload: CreateQuotationPayload,
 ): Promise<ApiEnvelope<QuotationDetails>> {
   return callApi("/api/v2/quotations/create", {
     token: await token(),
@@ -151,7 +164,7 @@ export async function createQuotation(
 }
 
 export async function updateQuotation(
-  payload: UpdateQuotationPayload
+  payload: UpdateQuotationPayload,
 ): Promise<ApiEnvelope<QuotationDetails>> {
   return callApi("/api/v2/quotations/update", {
     token: await token(),
@@ -160,7 +173,7 @@ export async function updateQuotation(
 }
 
 export async function submitQuotation(
-  id: number
+  id: number,
 ): Promise<ApiEnvelope<QuotationDetails>> {
   return callApi("/api/v2/quotations/submit", {
     token: await token(),
@@ -169,7 +182,7 @@ export async function submitQuotation(
 }
 
 export async function decideQuotation(
-  payload: DecideQuotationPayload
+  payload: DecideQuotationPayload,
 ): Promise<ApiEnvelope<QuotationDetails>> {
   return callApi("/api/v2/quotations/decide", {
     token: await token(),
@@ -181,5 +194,155 @@ export async function deleteQuotation(id: number): Promise<ApiEnvelope<null>> {
   return callApi("/api/v2/quotations/delete", {
     token: await getSessionToken(),
     body: { id },
+  });
+}
+
+export type ManualListOptions = {
+  pipeline_id?: number;
+  page?: number;
+  page_size?: number;
+};
+export type ManualVersionPayload = { id: number; expected_revision: number };
+export type AddQuotationInputPayload = {
+  pipeline_id: number;
+  kind: RepositoryKind;
+  title: string;
+  body?: string;
+  survey_campaign_id?: number;
+  filename?: string;
+  file_base64?: string;
+};
+export type SaveCurriculumPayload = {
+  id?: number;
+  expected_revision?: number;
+  name: string;
+  content: CurriculumContent;
+};
+export type QuotationFile = {
+  base64: string;
+  mime_type: string;
+  filename?: string;
+};
+
+export async function listManualQuotations(
+  options: ManualListOptions = {},
+): Promise<ApiEnvelope<ApiList<ManualQuotation>>> {
+  return callApi("/api/v2/quotations/manual", {
+    token: await token(),
+    body: options,
+  });
+}
+export async function getManualQuotation(
+  id: number,
+): Promise<ApiEnvelope<ManualQuotation>> {
+  return callApi("/api/v2/quotations/manual/details", {
+    token: await token(),
+    body: { id },
+  });
+}
+export async function createManualQuotation(payload: {
+  pipeline_id: number;
+  content: ManualQuotationContent;
+}): Promise<ApiEnvelope<ManualQuotation>> {
+  return callApi("/api/v2/quotations/manual/create", {
+    token: await token(),
+    body: payload,
+  });
+}
+export async function updateManualQuotation(
+  payload: ManualVersionPayload & { content: ManualQuotationContent },
+): Promise<ApiEnvelope<ManualQuotation>> {
+  return callApi("/api/v2/quotations/manual/update", {
+    token: await token(),
+    body: payload,
+  });
+}
+export async function markManualQuotationSent(
+  payload: ManualVersionPayload & { pdf_base64: string },
+): Promise<ApiEnvelope<ManualQuotation>> {
+  return callApi("/api/v2/quotations/manual/send", {
+    token: await token(),
+    body: payload,
+  });
+}
+export async function reviseManualQuotation(
+  payload: ManualVersionPayload,
+): Promise<ApiEnvelope<ManualQuotation>> {
+  return callApi("/api/v2/quotations/manual/revise", {
+    token: await token(),
+    body: payload,
+  });
+}
+export async function setManualQuotationOutcome(
+  payload: ManualVersionPayload & { status: "accepted" | "rejected" },
+): Promise<ApiEnvelope<ManualQuotation>> {
+  return callApi("/api/v2/quotations/manual/outcome", {
+    token: await token(),
+    body: payload,
+  });
+}
+export async function getManualQuotationPdf(
+  id: number,
+): Promise<ApiEnvelope<QuotationFile>> {
+  return callApi("/api/v2/quotations/manual/pdf", {
+    token: await token(),
+    body: { id },
+  });
+}
+export async function listManualQuotationEvents(
+  id: number,
+): Promise<ApiEnvelope<{ list: QuotationDocumentEvent[] }>> {
+  return callApi("/api/v2/quotations/manual/events", {
+    token: await token(),
+    body: { id },
+  });
+}
+export async function listQuotationInputs(
+  options: ManualListOptions & { pipeline_id: number },
+): Promise<ApiEnvelope<ApiList<QuotationInput>>> {
+  return callApi("/api/v2/quotations/repository", {
+    token: await token(),
+    body: options,
+  });
+}
+export async function addQuotationInput(
+  payload: AddQuotationInputPayload,
+): Promise<ApiEnvelope<QuotationInput>> {
+  return callApi("/api/v2/quotations/repository/add", {
+    token: await token(),
+    body: payload,
+  });
+}
+export async function getQuotationInputFile(
+  id: number,
+): Promise<ApiEnvelope<QuotationFile>> {
+  return callApi("/api/v2/quotations/repository/file", {
+    token: await token(),
+    body: { id },
+  });
+}
+export async function searchQuotationSurveys(payload: {
+  pipeline_id: number;
+  keyword: string;
+}): Promise<ApiEnvelope<{ list: SurveyInputOption[] }>> {
+  return callApi("/api/v2/quotations/repository/surveys", {
+    token: await token(),
+    body: payload,
+  });
+}
+export async function listQuotationCurriculum(
+  options: { keyword?: string; page?: number; page_size?: number } = {},
+): Promise<ApiEnvelope<ApiList<CurriculumPackage>>> {
+  return callApi("/api/v2/quotations/curriculum", {
+    token: await token(),
+    body: options,
+  });
+}
+export async function saveQuotationCurriculum(
+  payload: SaveCurriculumPayload,
+): Promise<ApiEnvelope<CurriculumPackage>> {
+  return callApi("/api/v2/quotations/curriculum/save", {
+    token: await token(),
+    body: payload,
   });
 }
