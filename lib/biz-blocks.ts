@@ -21,6 +21,9 @@ export const BIZ_BLOCKS = [
   "trainer_application",
   "documentation",
   "program_overview",
+  "article_banner_adoption",
+  "article_banner_training",
+  "article_popup",
 ] as const;
 
 export type BizBlock = (typeof BIZ_BLOCKS)[number];

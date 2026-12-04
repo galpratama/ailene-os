@@ -93,6 +93,7 @@
   --biz-stream-violet: #7a2bff;
   --biz-stream-teal: #12d6a0;
   --biz-stream-cyan: #00b4f0;
+  --biz-orbit-ring: rgb(213 244 135 / 0.055);
 
   /* Ailene BIZ home v2 ("Make AI stick."), the A/B challenger to the v8 home */
   --v2-forest: #0f2b1f;
@@ -1647,6 +1648,21 @@ body {
 }
 .article-prose-biz {
   font-family: var(--font-article-body), sans-serif;
+}
+
+.article-adoption-visual {
+  contain: paint;
+}
+
+@keyframes article-popup-enter {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .article-consultation-dialog[open] {
+    animation: article-popup-enter 220ms ease-out both;
+  }
 }
 .article-prose-biz blockquote {
   border-left: 4px solid var(--biz-lime);

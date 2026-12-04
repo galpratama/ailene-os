@@ -1,6 +1,6 @@
 import ConsultationFormBIZ from "@/components/forms/ConsultationFormBIZ";
 import QueryProvider from "@/contexts/QueryProvider";
-import { V2_FORM_ANCHOR, V2_H2, V2_LEAD, V2_SECTION, V2_WRAP } from "@/lib/biz-home-v2";
+import { V2_FORM_ANCHOR, V2_FORM_FIELDS_ANCHOR, V2_H2, V2_LEAD, V2_SECTION, V2_WRAP } from "@/lib/biz-home-v2";
 
 const agenda = [
   ["5 mnt", "Kondisi sekarang", "Alat AI yang sudah dibeli, siapa yang memakai, dan apa yang ditanyakan Direksi."],
@@ -27,7 +27,7 @@ export default function LeadFormV2BIZ() {
             Setelah konsultasi, Anda menerima AI Vision Board: ringkasan satu halaman berisi kondisi AI perusahaan Anda dan langkah pertama yang disarankan.
           </p>
         </div>
-        <div className="min-w-0 rounded-2xl border border-v2-rule bg-white p-5.5 text-v2-ink shadow-[0_24px_48px_-28px_rgb(10_32_22/0.45),0_2px_6px_-2px_rgb(10_32_22/0.12)] sm:p-9">
+        <div id={V2_FORM_FIELDS_ANCHOR} className="min-w-0 scroll-mt-24 rounded-2xl border border-v2-rule bg-white p-5.5 text-v2-ink shadow-[0_24px_48px_-28px_rgb(10_32_22/0.45),0_2px_6px_-2px_rgb(10_32_22/0.12)] sm:p-9">
           <QueryProvider><ConsultationFormBIZ /></QueryProvider>
         </div>
       </div>

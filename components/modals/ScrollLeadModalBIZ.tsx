@@ -3,6 +3,7 @@
 import AppButton from "@/components/buttons/AppButton";
 import { createInboundLead } from "@/lib/actions";
 import { trackFormLead } from "@/lib/conversion";
+import { V2_FORM_ANCHOR, V2_FORM_FIELDS_ANCHOR } from "@/lib/biz-home-v2";
 import InboundLeadFieldsBIZ, {
   toInboundLeadPayload,
 } from "@/components/forms/InboundLeadFieldsBIZ";
@@ -27,12 +28,19 @@ export default function ScrollLeadModalBIZ({
   const [submitState, setSubmitState] = useState<SubmitState>("idle");
 
   useEffect(() => {
+    const isFormDestination = () => [V2_FORM_ANCHOR, V2_FORM_FIELDS_ANCHOR].some((anchor) => window.location.hash === `#${anchor}`);
+    // A visitor arriving at the consultation fields already has an open form.
+    if (isFormDestination()) return;
     const target = document.getElementById(triggerId);
     if (!target) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
+          if (isFormDestination()) {
+            observer.disconnect();
+            return;
+          }
           // Open once the visitor reaches the first high-intent proof section.
           setIsOpen(true);
           observer.disconnect();

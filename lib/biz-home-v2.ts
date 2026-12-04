@@ -17,6 +17,8 @@ export const V2_H3 =
 export const V2_BODY = "max-w-[66ch] text-v2-ink-2";
 
 export const V2_FORM_ANCHOR = "konsultasi";
+// Direct entry to the fields, including on mobile where the agenda comes first.
+export const V2_FORM_FIELDS_ANCHOR = `${V2_FORM_ANCHOR}-form`;
 
 // BIZ page identifiers used for the shared header's active navigation state.
 export type V2Page = "home" | "sprint" | "lms" | "governance" | "articles" | "framework" | "specialist" | "case-study" | "join-trainer";

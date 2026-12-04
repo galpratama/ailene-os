@@ -53,6 +53,8 @@ type AppButtonAsLink = AppButtonBaseProps &
     href: string;
     // Block this CTA lives in; a wa.me href reports a lead, anything else a CTA click.
     trackPlacement?: BizBlock;
+    // Cross-page fragment destinations can need their full server-rendered document.
+    reloadDocument?: boolean;
   };
 
 export type AppButtonProps = AppButtonAsButton | AppButtonAsLink;
@@ -152,7 +154,7 @@ export default function AppButton({
     );
   }
 
-  const { href, trackPlacement, onClick, ...anchorProps } = rest;
+  const { href, trackPlacement, reloadDocument, onClick, ...anchorProps } = rest;
   const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
     if (trackPlacement) {
       if (href.includes("wa.me")) {
@@ -165,7 +167,7 @@ export default function AppButton({
   };
 
   // next/link re-appends a same-page fragment the URL already has (#contact#contact) and never scrolls; a native anchor does.
-  if (href.startsWith("#")) {
+  if (reloadDocument || href.startsWith("#")) {
     return (
       <a href={href} className={finalClasses} onClick={handleClick} {...anchorProps}>
         {children}

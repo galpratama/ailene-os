@@ -5,8 +5,11 @@ import HeroGlowV2BIZ from "@/components/heroes/HeroGlowV2BIZ";
 import PageMargin from "@/components/layouts/PageMargin";
 import FooterHomeBIZ from "@/components/navigations/FooterHomeBIZ";
 import HeaderV2BIZ from "@/components/navigations/HeaderV2BIZ";
+import ArticleConsultationPopupBIZ from "@/components/modals/ArticleConsultationPopupBIZ";
 import ArticleBodyBIZ from "@/components/pages/ArticleBodyBIZ";
+import ArticleBannerBIZ from "@/components/static-sections/ArticleBannerBIZ";
 import { articleURL, formatArticleDate, slugify } from "@/lib/article";
+import { splitArticleForPromotions } from "@/lib/article-promotions";
 import { WHATSAPP_URL } from "@/lib/site";
 import { IconBrandWhatsapp } from "@tabler/icons-react";
 import { ArrowLeft, ArrowUpRight, Clock } from "lucide-react";
@@ -49,6 +52,7 @@ export default function ArticleDetailsPageBIZ({ article, related }: { article: A
     .map((sentence) => sentence.trim().replace(/\.$/, ""))
     .filter(Boolean);
   const toc = article.table_of_contents.filter((entry) => entry.level > 1);
+  const bodySections = splitArticleForPromotions(article.body_content);
 
   return (
     <div className="min-h-screen bg-biz-paper text-biz-ink [&_[id]]:scroll-mt-24">
@@ -69,7 +73,7 @@ export default function ArticleDetailsPageBIZ({ article, related }: { article: A
               <Link href={`/articles?category=${article.category.id}`} className="inline-flex min-h-9 items-center rounded-full border border-biz-line bg-white px-3 text-xs font-semibold text-biz-forest-light transition-colors hover:border-biz-forest-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-biz-forest">
                 {article.category.name}
               </Link>
-              <h1 id={slugify(article.title)} className="mt-5 text-[clamp(2.4rem,5.4vw,5rem)] leading-[0.98] font-medium tracking-[-0.065em] text-balance text-biz-forest">
+              <h1 id={slugify(article.title)} className="mt-5 text-[clamp(1.875rem,3.5vw,3rem)] leading-[1.12] font-medium tracking-[-0.045em] text-balance text-biz-forest">
                 {article.title}
               </h1>
               <p className="mt-6 max-w-180 text-base leading-[1.7] text-biz-copy sm:text-lg">{article.insight}</p>
@@ -83,8 +87,8 @@ export default function ArticleDetailsPageBIZ({ article, related }: { article: A
               </div>
             </div>
 
-            <div className="relative mt-9 aspect-video max-h-145 overflow-hidden rounded-2xl bg-biz-sage sm:mt-12">
-              <Image src={article.image_url} alt={article.title} fill priority sizes="(min-width: 1280px) 1240px, 100vw" className="object-cover" />
+            <div className="relative mt-8 aspect-[2/1] max-w-190 overflow-hidden rounded-2xl bg-biz-sage sm:mt-9">
+              <Image src={article.image_url} alt={article.title} fill priority sizes="(min-width: 800px) 760px, calc(100vw - 40px)" className="object-cover" />
             </div>
           </PageMargin>
         </section>
@@ -100,7 +104,12 @@ export default function ArticleDetailsPageBIZ({ article, related }: { article: A
                   </ul>
                 </section>
               )}
-              <ArticleBodyBIZ content={article.body_content} className={`${articleBodyFont.variable} article-prose article-prose-biz text-[17px] text-biz-copy`} />
+              {bodySections.map((content, index) => (
+                <div key={index}>
+                  {content && <ArticleBodyBIZ content={content} className={`${articleBodyFont.variable} article-prose article-prose-biz text-[17px] text-biz-copy`} />}
+                  {index < 2 && <ArticleBannerBIZ slot={index === 0 ? "adoption" : "training"} />}
+                </div>
+              ))}
               <div className="mt-10 border-t border-biz-line pt-6">
                 <p className="text-sm font-medium text-biz-forest">Bagikan artikel ini</p>
                 <div className="mt-3 flex flex-wrap gap-2">
@@ -162,6 +171,7 @@ export default function ArticleDetailsPageBIZ({ article, related }: { article: A
         </div>
       </main>
       <FooterHomeBIZ isHome={false} />
+      <ArticleConsultationPopupBIZ key={article.id} />
     </div>
   );
 }
