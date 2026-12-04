@@ -2,17 +2,11 @@
 
 import AppButton from "@/components/buttons/AppButton";
 import { MAX_VOICE_DURATION_SEC, type VoiceQuestionId } from "@/lib/pre-training-survey";
-import { SUPABASE_BUCKET, getSupabase } from "@/lib/supabase";
+import type { RecordedVoiceNote } from "@/lib/survey-voice-upload";
 import { Mic, RotateCcw, Square, Trash2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-export type RecordedVoiceNote = {
-  questionId: VoiceQuestionId;
-  blob: Blob;
-  mimeType: string;
-  durationSec: number;
-  previewUrl: string;
-};
+export { uploadSurveyVoiceNote, type RecordedVoiceNote } from "@/lib/survey-voice-upload";
 
 // Detects the best format supported by iPhone Safari (audio/mp4) and Android Chrome (audio/webm).
 function pickSupportedAudioMime(): { mimeType: string; ext: string } {
@@ -36,34 +30,6 @@ function formatSeconds(sec: number): string {
   const m = Math.floor(sec / 60);
   const s = sec % 60;
   return `${m}:${String(s).padStart(2, "0")}`;
-}
-
-export async function uploadSurveyVoiceNote(
-  token: string,
-  note: RecordedVoiceNote
-): Promise<{ audio_url: string; mime_type: string; duration_sec: number }> {
-  const supabase = getSupabase();
-  const isMp4 = note.mimeType.includes("mp4") || note.mimeType.includes("m4a");
-  const ext = isMp4 ? "m4a" : note.mimeType.includes("ogg") ? "ogg" : "webm";
-  const contentType = note.mimeType.split(";")[0] || (isMp4 ? "audio/mp4" : "audio/webm");
-  const prefix = token.slice(0, 12).replace(/[^a-zA-Z0-9_-]/g, "");
-  const fileId = typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
-  const path = `pre-training-survey/${prefix}/${note.questionId}-${fileId}.${ext}`;
-
-  const { error } = await supabase.storage.from(SUPABASE_BUCKET).upload(path, note.blob, {
-    contentType,
-    cacheControl: "3600",
-    upsert: false,
-  });
-  if (error) {
-    throw new Error(`Gagal mengunggah voice note ${note.questionId}: ${error.message}`);
-  }
-  const publicUrl = supabase.storage.from(SUPABASE_BUCKET).getPublicUrl(path).data.publicUrl;
-  return {
-    audio_url: publicUrl,
-    mime_type: contentType,
-    duration_sec: Math.min(Math.max(1, Math.round(note.durationSec)), MAX_VOICE_DURATION_SEC),
-  };
 }
 
 export default function SurveyVoiceRecorderBIZ({

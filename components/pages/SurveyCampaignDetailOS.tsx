@@ -3,7 +3,7 @@
 import type { SurveyResponseItem, SurveyResponseMedia } from "@/apis/pre-training-survey";
 import AppButton from "@/components/buttons/AppButton";
 import Label from "@/components/labels/Label";
-import { downloadSurveySummaryPdf } from "@/components/pdf/SurveySummaryPDF";
+import SurveyReportExportModalOS from "@/components/modals/SurveyReportExportModalOS";
 import {
   generateSurveySummary,
   getSurveyCampaignDetails,
@@ -95,7 +95,8 @@ export default function SurveyCampaignDetailOS({
   const [moduleLibrary, setModuleLibrary] = useState("");
   const [showModuleEditor, setShowModuleEditor] = useState(false);
   const [clientOkDate, setClientOkDate] = useState("");
-  const [exportingPdf, setExportingPdf] = useState(false);
+  const [reportExportOpen, setReportExportOpen] = useState(false);
+  const [reportAudience, setReportAudience] = useState<SummaryAudience>("client");
 
   const detailsQuery = useQuery({
     queryKey: ["surveys", "details", campaignId],
@@ -251,25 +252,9 @@ export default function SurveyCampaignDetailOS({
     URL.revokeObjectURL(url);
   }
 
-  async function handleExportPdf(audience: SummaryAudience) {
-    if (!campaign) return;
-    const markdown = audience === "client" ? clientDraft : trainerDraft;
-    if (!markdown.trim()) return;
-    setExportingPdf(true);
-    try {
-      const slug = campaign.client_name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-      await downloadSurveySummaryPdf({
-        clientName: campaign.client_name,
-        audienceLabel: audience === "client" ? "Client Summary (PIC)" : "Trainer Brief (Internal)",
-        trainingDate: campaign.training_date,
-        markdown,
-        filename: `survey-${slug}-${audience}.pdf`,
-      });
-    } catch (err) {
-      showErrorToast(err, "Gagal mengekspor PDF.");
-    } finally {
-      setExportingPdf(false);
-    }
+  function handleExportPdf(audience: SummaryAudience) {
+    setReportAudience(audience);
+    setReportExportOpen(true);
   }
 
   if (detailsQuery.isLoading) {
@@ -345,6 +330,9 @@ export default function SurveyCampaignDetailOS({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            <AppButton type="button" variant="primary" size="sm" disabled={responsesQuery.isLoading || responsesQuery.isError || responses.length === 0} onClick={() => handleExportPdf("client")}>
+              <FileText size={14} />Export laporan PDF
+            </AppButton>
             <AppButton
               type="button"
               variant="outline"
@@ -723,11 +711,11 @@ export default function SurveyCampaignDetailOS({
                     type="button"
                     variant="outline"
                     size="sm"
-                    disabled={exportingPdf}
+                    disabled={responsesQuery.isLoading || responsesQuery.isError || responses.length === 0}
                     onClick={() => void handleExportPdf(summaryAudience)}
                   >
-                    {exportingPdf ? <Loader2 size={14} className="animate-spin" /> : <FileText size={14} />}
-                    Export PDF
+                    <FileText size={14} />
+                    Export laporan PDF
                   </AppButton>
                   <AppButton
                     type="button"
@@ -778,6 +766,7 @@ export default function SurveyCampaignDetailOS({
           )}
         </div>
       )}
+      {reportExportOpen && <SurveyReportExportModalOS campaign={campaign} responses={responses} summary={latestSummary} initialAudience={reportAudience} onClose={() => setReportExportOpen(false)} />}
     </div>
   );
 }

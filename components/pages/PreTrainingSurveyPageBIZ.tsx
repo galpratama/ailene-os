@@ -144,6 +144,7 @@ export default function PreTrainingSurveyPageBIZ({
   const [consentError, setConsentError] = useState(false);
   const [hasDraft, setHasDraft] = useState(false);
   const [draftLoaded, setDraftLoaded] = useState(false);
+  const [submitProgress, setSubmitProgress] = useState<string | null>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -185,9 +186,11 @@ export default function PreTrainingSurveyPageBIZ({
   const submitMutation = useMutation({
     mutationFn: async () => {
       const uploadedMedia = [];
+      const voiceCount = VOICE_QUESTION_IDS.filter((question) => !!voices[question]).length;
       for (const qid of VOICE_QUESTION_IDS) {
         const note = voices[qid];
         if (!note) continue;
+        setSubmitProgress(`Menyimpan rekaman ${uploadedMedia.length + 1} dari ${voiceCount}...`);
         const uploaded = await uploadSurveyVoiceNote(token, note);
         uploadedMedia.push({ question_id: qid, ...uploaded });
       }
@@ -195,6 +198,7 @@ export default function PreTrainingSurveyPageBIZ({
         ...answers,
         D3: answers.D3.map((u) => u.trim()).filter(Boolean),
       };
+      setSubmitProgress("Menyimpan jawaban dan rekaman...");
       return requireApiData(
         await submitPublicSurveyResponse({
           token,
@@ -205,10 +209,13 @@ export default function PreTrainingSurveyPageBIZ({
       );
     },
     onSuccess: () => {
+      Object.values(voices).forEach((voice) => { if (voice?.previewUrl) URL.revokeObjectURL(voice.previewUrl); });
+      setVoices({});
       writeDraft(token, null);
       setPhase("done");
     },
     onError: (err) => showErrorToast(err, "Gagal mengirim jawaban. Silakan coba lagi."),
+    onSettled: () => setSubmitProgress(null),
   });
 
   function startSurvey() {
@@ -1007,7 +1014,7 @@ export default function PreTrainingSurveyPageBIZ({
             {submitMutation.isPending ? (
               <>
                 <Loader2 size={18} className="animate-spin" />
-                Mengunggah &amp; mengirim...
+                {submitProgress ?? "Mengirim jawaban..."}
               </>
             ) : section === 4 ? (
               "Kirim Jawaban"
