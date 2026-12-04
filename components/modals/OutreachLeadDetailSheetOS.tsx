@@ -158,7 +158,7 @@ function LeadBody({ lead, onDecide }: { lead: OutreachLeadDetails; onDecide: (le
         </Block>
 
         {lead.summary && (
-          <Block title="LinkedIn summary">
+          <Block title="Riset profil & aktivitas">
             <p className="max-h-48 overflow-y-auto whitespace-pre-line text-sm text-gray-600 dark:text-zinc-300">{lead.summary}</p>
           </Block>
         )}

@@ -8,7 +8,7 @@ import { useEffect, useState } from "react";
 
 export type OutreachDecision = "approve" | "reject";
 
-// Approving sends a LinkedIn invite through the agent, so it asks about the note; rejecting asks why.
+// Approval records a review decision; LinkedIn Connect and DM are performed manually.
 export default function OutreachDecisionModalOS({
   decision,
   count,
@@ -59,19 +59,19 @@ export default function OutreachDecisionModalOS({
       >
         <div className="border-b border-line-soft px-5 py-4">
           <h2 id="outreach-decision-title" className="text-base font-bold text-gray-900 dark:text-zinc-100">
-            {approving ? `Approve ${count} ${count === 1 ? "lead" : "leads"} for invitation?` : `Reject ${count} ${count === 1 ? "lead" : "leads"}?`}
+            {approving ? `Approve ${count} ${count === 1 ? "lead" : "leads"} for manual outreach?` : `Reject ${count} ${count === 1 ? "lead" : "leads"}?`}
           </h2>
           <p className="mt-0.5 text-sm text-gray-500 dark:text-zinc-400">
             {approving
-              ? "Agent akan mengirim connection request ke lead yang di-approve pada run berikutnya."
-              : "Lead yang di-reject tidak akan dihubungi agent."}
+              ? "Approval menyimpan hasil review. Buka profil LinkedIn untuk mengirim Connect atau DM secara manual; AI hanya mencari lead dan konteksnya."
+              : "Lead yang di-reject dikeluarkan dari antrean outreach."}
           </p>
         </div>
 
         <div className="flex min-h-0 flex-col gap-3 overflow-y-auto px-5 py-4">
           {approving ? (
             <>
-              <AppSwitch inputId="outreach-with-note" label="Send with an invite note" hint="Off sends a blank connection request." checked={withNote} onChange={setWithNote} />
+              <AppSwitch inputId="outreach-with-note" label="Rencanakan invite dengan catatan" hint="Preferensi untuk outreach manual; tidak mengirim undangan." checked={withNote} onChange={setWithNote} />
               {remainingToday !== null && (
                 <p className={`text-xs ${overQuota ? "text-merah" : "text-gray-500 dark:text-zinc-400"}`}>
                   {remainingToday} of today&apos;s approvals left.{overQuota ? ` Only the first ${remainingToday} will be approved; the rest stay as they are.` : ""}

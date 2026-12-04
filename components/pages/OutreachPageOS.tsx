@@ -203,7 +203,7 @@ export default function OutreachPageOS({ sessionToken }: { sessionToken: string 
 
   return (
     <div className="flex flex-col gap-5 px-4 py-6 sm:px-8">
-      <PageHeaderOS title="LinkedIn Outreach" description="Lead yang ditemukan agent LinkedIn outreach: review dan approve, lalu pantau invite, koneksi, pesan, dan balasan.">
+      <PageHeaderOS title="LinkedIn Outreach" description="AI mencari lead dan menyiapkan konteks riset. Review di sini, lalu kirim Connect atau DM secara manual melalui profil LinkedIn.">
         <div className="w-48">
           <AppSelect
             selectId="outreach-campaign"
@@ -232,21 +232,21 @@ export default function OutreachPageOS({ sessionToken }: { sessionToken: string 
           label="Needs approval"
           isLoading={stats.isLoading}
           value={count(counts.pending_approval ?? 0)}
-          info="Leads the agent found and scored, waiting for a person to approve or reject before any invite is sent."
+          info="Lead dan konteks dari AI atau impor CSV, menunggu review untuk outreach manual. Approval tidak mengirim undangan atau DM."
           lines={[<span key="found">{count(funnel[0])} found in total</span>]}
         />
         <RevenueKpiOS
           label="Approvals today"
           isLoading={stats.isLoading}
           value={quota ? `${count(quota.used)} / ${count(quota.limit)}` : "—"}
-          info="At most this many leads can be approved per Asia/Jakarta day across all campaigns, to keep the LinkedIn account safe."
+          info="Batas review harian lintas campaign dalam Asia/Jakarta. Ini batas approval di OS, bukan pengiriman otomatis ke LinkedIn."
           lines={[<span key="left">{count(remainingToday)} left today · all campaigns</span>]}
         />
         <RevenueKpiOS
           label="In sequence"
           isLoading={stats.isLoading}
           value={count(sumStatuses(counts, inSequenceStatuses))}
-          info="Invited, connected, thanked, messaged, or followed up: leads the agent is still working."
+          info="Lead dengan status invited, connected, thanked, messaged, atau follow-up yang sudah tercatat. AI saat ini menangani pencarian dan riset."
           lines={[<span key="invited">{count(counts.invited ?? 0)} invites awaiting acceptance</span>]}
         />
         <RevenueKpiOS
