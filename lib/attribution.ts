@@ -9,6 +9,21 @@ const GOOGLE_AD_PARAMS = ["gad_source", "gad_campaignid"] as const;
 
 type StoredTouch = LeadAttribution & { expires_at: number };
 
+// Forward campaign context on internal CTAs without copying unrelated article
+// filters or preview parameters. Keep this pure so server-rendered links also
+// work before hydration and when opened in a new tab.
+export function attributionQueryString(params: Record<string, string | string[] | undefined>): string {
+  const query = new URLSearchParams();
+  for (const [key, raw] of Object.entries(params)) {
+    if (!key.startsWith("utm_") && ![...CLICK_ID_PARAMS, ...GOOGLE_AD_PARAMS].some((param) => param === key)) continue;
+    for (const value of Array.isArray(raw) ? raw : [raw]) {
+      if (value?.trim()) query.append(key, value);
+    }
+  }
+  const encoded = query.toString();
+  return encoded ? `?${encoded}` : "";
+}
+
 function hasSignal(touch: LeadAttribution): boolean {
   return [...CAMPAIGN_PARAMS, ...CLICK_ID_PARAMS, ...GOOGLE_AD_PARAMS, "referrer" as const].some((key) => Boolean(touch[key]));
 }

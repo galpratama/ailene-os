@@ -1,10 +1,9 @@
 import AppButton from "@/components/buttons/AppButton";
 import { plusJakarta } from "@/lib/biz-fonts";
-import { V2_FORM_FIELDS_ANCHOR } from "@/lib/biz-home-v2";
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 
-export default function ArticleBannerBIZ({ slot }: { slot: "adoption" | "training" }) {
+export default function ArticleBannerBIZ({ slot, href }: { slot: "adoption" | "training"; href: string }) {
   const isTraining = slot === "training";
 
   return (
@@ -16,7 +15,7 @@ export default function ArticleBannerBIZ({ slot }: { slot: "adoption" | "trainin
       style={{ backgroundImage: "radial-gradient(ellipse at 88% 12%, color-mix(in srgb, var(--v2-leaf) 23%, transparent), transparent 58%), radial-gradient(ellipse at 66% 100%, color-mix(in srgb, var(--v2-green) 12%, transparent), transparent 62%), linear-gradient(115deg, var(--v2-paper-2), var(--v2-hero-top))" }}
     >
       <AppButton
-        href={`/#${V2_FORM_FIELDS_ANCHOR}`}
+        href={href}
         reloadDocument
         trackPlacement={isTraining ? "article_banner_training" : "article_banner_adoption"}
         variant="bare"

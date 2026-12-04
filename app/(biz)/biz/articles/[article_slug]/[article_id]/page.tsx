@@ -2,6 +2,7 @@ import { getPublishedArticle, listPublishedArticles } from "@/apis/articles";
 import ArticleDetailsPageBIZ from "@/components/pages/ArticleDetailsPageBIZ";
 import JsonLd from "@/components/seo/JsonLd";
 import { articlePath } from "@/lib/article";
+import { attributionQueryString } from "@/lib/attribution";
 import { siteProfile } from "@/lib/site";
 import { isSuccessStatus } from "@/lib/status_code";
 import { articlePageGraph } from "@/lib/structured-data";
@@ -11,6 +12,7 @@ import { cache } from "react";
 
 interface ArticlePageProps {
   params: Promise<{ article_slug: string; article_id: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }
 
 // Shared by generateMetadata and the page so one request makes one API call.
@@ -57,14 +59,15 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
   };
 }
 
-export default async function Page({ params }: ArticlePageProps) {
+export default async function Page({ params, searchParams }: ArticlePageProps) {
   const { article_slug, article_id } = await params;
+  const query = await searchParams;
   const article = await loadArticle(article_id);
   if (!article) notFound();
 
   // The id is authoritative; a stale or mistyped slug is corrected to the canonical URL.
   if (article_slug !== article.slug_url) {
-    permanentRedirect(articlePath(article.slug_url, article.id));
+    permanentRedirect(`${articlePath(article.slug_url, article.id)}${attributionQueryString(query)}`);
   }
 
   const related = await listPublishedArticles({ page: 1, page_size: 4 });
@@ -73,7 +76,7 @@ export default async function Page({ params }: ArticlePageProps) {
   return (
     <>
       <JsonLd graph={articlePageGraph(article)} />
-      <ArticleDetailsPageBIZ article={article} related={others} />
+      <ArticleDetailsPageBIZ article={article} related={others} searchParams={query} />
     </>
   );
 }

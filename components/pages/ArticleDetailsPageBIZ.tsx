@@ -10,6 +10,8 @@ import ArticleBodyBIZ from "@/components/pages/ArticleBodyBIZ";
 import ArticleBannerBIZ from "@/components/static-sections/ArticleBannerBIZ";
 import { articleURL, formatArticleDate, slugify } from "@/lib/article";
 import { splitArticleForPromotions } from "@/lib/article-promotions";
+import { attributionQueryString } from "@/lib/attribution";
+import { V2_FORM_FIELDS_ANCHOR } from "@/lib/biz-home-v2";
 import { WHATSAPP_URL } from "@/lib/site";
 import { IconBrandWhatsapp } from "@tabler/icons-react";
 import { ArrowLeft, ArrowUpRight, Clock } from "lucide-react";
@@ -45,7 +47,7 @@ function AuthorAvatar({ name, avatar }: { name: string; avatar: string | null })
   );
 }
 
-export default function ArticleDetailsPageBIZ({ article, related }: { article: ArticleData; related: ArticleListItem[] }) {
+export default function ArticleDetailsPageBIZ({ article, related, searchParams = {} }: { article: ArticleData; related: ArticleListItem[]; searchParams?: Record<string, string | string[] | undefined> }) {
   const url = articleURL(article.slug_url, article.id);
   const summary = article.insight
     .split(/\.\s+/)
@@ -53,6 +55,7 @@ export default function ArticleDetailsPageBIZ({ article, related }: { article: A
     .filter(Boolean);
   const toc = article.table_of_contents.filter((entry) => entry.level > 1);
   const bodySections = splitArticleForPromotions(article.body_content);
+  const consultationHref = `/${attributionQueryString(searchParams)}#${V2_FORM_FIELDS_ANCHOR}`;
 
   return (
     <div className="min-h-screen bg-biz-paper text-biz-ink [&_[id]]:scroll-mt-24">
@@ -107,7 +110,7 @@ export default function ArticleDetailsPageBIZ({ article, related }: { article: A
               {bodySections.map((content, index) => (
                 <div key={index}>
                   {content && <ArticleBodyBIZ content={content} className={`${articleBodyFont.variable} article-prose article-prose-biz text-[17px] text-biz-copy`} />}
-                  {index < 2 && <ArticleBannerBIZ slot={index === 0 ? "adoption" : "training"} />}
+                  {index < 2 && <ArticleBannerBIZ slot={index === 0 ? "adoption" : "training"} href={consultationHref} />}
                 </div>
               ))}
               <div className="mt-10 border-t border-biz-line pt-6">
