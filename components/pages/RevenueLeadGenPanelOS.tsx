@@ -12,6 +12,7 @@ import RevenueErrorOS from "@/components/elements/RevenueErrorOS";
 import AdVerdictLabelOS from "@/components/labels/AdVerdictLabelOS";
 import RevenueAdDetailSheetOS from "@/components/modals/RevenueAdDetailSheetOS";
 import type { RevenueTabProps } from "@/components/pages/RevenueEngineOS";
+import RevenueGoogleAdsOS from "@/components/static-sections/RevenueGoogleAdsOS";
 import { useWarehouseAnalytics } from "@/hooks/useAnalyticsDashboard";
 import { useRevenue } from "@/hooks/useRevenue";
 import { getRevenueAds, getRevenueLeadFlow, getRevenueSources, getRevenueWeeklySources } from "@/lib/actions";
@@ -163,6 +164,8 @@ export default function RevenueLeadGenPanelOS({ period, periodLabel, enabled }: 
         onClose={() => setSelectedAd(null)}
       />
 
+      <RevenueGoogleAdsOS period={period} periodLabel={periodLabel} enabled={enabled} />
+
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
         <RevenueCardOS
           title="Weekly leads by source"
@@ -214,7 +217,7 @@ export default function RevenueLeadGenPanelOS({ period, periodLabel, enabled }: 
         isEmpty={channels.length === 0}
       >
         <AnalyticsDataTableOS columns={scorecardColumns} rows={channels} rowKey={(row) => `${row.group}-${row.lead_channel}`} />
-        <p className="mt-3 text-xs text-gray-500 dark:text-zinc-400">Google Ads spend and outbound team time are not priced yet.</p>
+        <p className="mt-3 text-xs text-gray-500 dark:text-zinc-400">Outbound team time is not priced yet.</p>
       </RevenueCardOS>
     </>
   );

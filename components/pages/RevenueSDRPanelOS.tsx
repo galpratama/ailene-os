@@ -11,7 +11,7 @@ import { useRevenue } from "@/hooks/useRevenue";
 import { getRevenueCampaigns, getRevenueSDR } from "@/lib/actions";
 import { channelLabel, count, money, percent, periodCaption } from "@/lib/revenue";
 
-const sourceLabels: Record<RevenueCampaignRow["source"], string> = { meta_ad: "Meta", utm: "UTM", none: "No campaign" };
+const sourceLabels: Record<RevenueCampaignRow["source"], string> = { meta_ad: "Meta", google_ad: "Google", utm: "UTM", none: "No campaign" };
 
 const campaignColumns: AnalyticsColumn<RevenueCampaignRow>[] = [
   { key: "campaign", label: "Campaign", value: (row) => (row.campaign ? `${sourceLabels[row.source]}: ${row.campaign}` : `No campaign: ${channelLabel(row.lead_channel)}`) },

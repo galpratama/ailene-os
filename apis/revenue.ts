@@ -24,11 +24,14 @@ export type RevenueOverview = {
   leads: CountChange;
   // Invoice payments whose paid_date falls in the period.
   cash_collected: CountChange;
-  paid_cost_per_sql: { spend_idr: number | null; sqls: number; value_idr: number | null; channels: string[] };
+  // The combined spend and value are null unless every platform's spend was read.
+  paid_cost_per_sql: { spend_idr: number | null; sqls: number; value_idr: number | null; channels: string[]; platforms: RevenuePaidPlatform[] };
   monthly: { month: string; partial: boolean; leads: number; sqls: number; closings: number; revenue_closed: number }[];
   insights: { code: string; severity: string; value: number }[];
   data_gaps: RevenueGap[];
 };
+
+export type RevenuePaidPlatform = { channel: string; spend_idr: number | null; sqls: number; value_idr: number | null };
 
 export type RevenueFunnelStep = {
   step: "lead" | "sql" | "meeting" | "quotation" | "won";
@@ -141,7 +144,7 @@ export type RevenueLeadFlow = {
 
 export type RevenueCampaignRow = {
   key: string;
-  source: "meta_ad" | "utm" | "none";
+  source: "meta_ad" | "google_ad" | "utm" | "none";
   campaign: string | null;
   campaign_id: string | null;
   lead_channel: string | null;
@@ -157,6 +160,40 @@ export type RevenueCampaigns = {
   period: ReportPeriod;
   list: RevenueCampaignRow[];
   metapaging: Metapaging;
+  data_gaps: RevenueGap[];
+};
+
+export type RevenueGoogleAdsMetrics = {
+  spend_idr: number;
+  impressions: number;
+  clicks: number;
+  ctr: number | null;
+  cpc_idr: number | null;
+  // Google's own conversion count, separate from OS leads.
+  platform_conversions: number;
+  leads: number;
+  sqls: number;
+  meetings: number;
+  won: number;
+  lead_to_sql_rate: number | null;
+  cost_per_lead_idr: number | null;
+  cost_per_sql_idr: number | null;
+};
+
+// A null campaign_id holds Google Ads leads whose campaign ID was not stored.
+export type RevenueGoogleAdsCampaign = RevenueGoogleAdsMetrics & {
+  campaign_id: string | null;
+  campaign: string | null;
+  status: string | null;
+  campaign_type: string | null;
+};
+
+export type RevenueGoogleAds = {
+  period: ReportPeriod;
+  current: RevenueGoogleAdsMetrics & { active_days: number };
+  previous: RevenueGoogleAdsMetrics & { active_days: number };
+  campaigns: RevenueGoogleAdsCampaign[];
+  daily: (RevenueGoogleAdsMetrics & { date: string })[];
   data_gaps: RevenueGap[];
 };
 
@@ -415,6 +452,10 @@ export async function getRevenueAds(payload: RevenuePeriodPayload) {
 
 export async function getRevenueAdDetail(payload: RevenuePeriodPayload & { ad_id: string }) {
   return post<RevenueAdDetail>("ads/detail", payload);
+}
+
+export async function getRevenueGoogleAds(payload: RevenuePeriodPayload) {
+  return post<RevenueGoogleAds>("google-ads", payload);
 }
 
 export async function getRevenueSDR(payload: RevenuePeriodPayload) {

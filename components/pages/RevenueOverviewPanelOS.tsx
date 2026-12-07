@@ -10,7 +10,7 @@ import PendingLabelOS from "@/components/labels/PendingLabelOS";
 import type { RevenueTabProps } from "@/components/pages/RevenueEngineOS";
 import { useRevenue } from "@/hooks/useRevenue";
 import { getRevenueFunnel, getRevenueOverview, getRevenuePlan } from "@/lib/actions";
-import { count, money, percent, periodCaption } from "@/lib/revenue";
+import { channelLabel, count, money, percent, periodCaption } from "@/lib/revenue";
 import { TriangleAlert } from "lucide-react";
 
 const stepLabels: Record<string, string> = { lead: "Lead", sql: "SQL", meeting: "Meeting", quotation: "Quotation", won: "Won" };
@@ -120,12 +120,13 @@ export default function RevenueOverviewPanelOS({ period, periodLabel, enabled }:
         <RevenueKpiOS
           label="Paid cost per SQL"
           value={money(data?.paid_cost_per_sql.value_idr)}
-          lines={[
-            `${count(data?.paid_cost_per_sql.sqls)} SQLs from Meta Ads`,
-            data?.paid_cost_per_sql.spend_idr === null ? "Spend: warehouse unavailable" : `from ${money(data?.paid_cost_per_sql.spend_idr)} Meta spend`,
-            <>Google Ads spend <PendingLabelOS /></>,
-          ]}
-          info="Meta Ads spend from the warehouse divided by SQLs whose channel is Meta Ads."
+          lines={(data?.paid_cost_per_sql.platforms ?? []).map(
+            (platform) =>
+              `${channelLabel(platform.channel)}: ${platform.spend_idr === null ? "spend unavailable" : money(platform.spend_idr)} · ${count(platform.sqls)} SQL${
+                platform.value_idr === null ? "" : ` · ${money(platform.value_idr)}/SQL`
+              }`,
+          )}
+          info="Meta Ads and Google Ads spend from the warehouse divided by SQLs whose channel is Meta Ads or Google Ads. The total stays empty while either platform's spend cannot be read."
           isLoading={loading}
         />
         <RevenueKpiOS
