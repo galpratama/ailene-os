@@ -309,7 +309,8 @@ export default function LmsChapterTaskFormOS({
                     onChange={(imageUrl) =>
                       updateStep(step.key, { image_url: imageUrl })
                     }
-                    folderPath={`chapter-tasks/steps/${projectId}/${selectedChapterId ?? chapterId}`}
+                    folder="chapter-tasks/steps"
+                    subpath={`${projectId}/${selectedChapterId ?? chapterId}`}
                     maxBytes={10 * 1024 * 1024}
                     maxSizeLabel="10 MB"
                     aspectRatio="16/9"

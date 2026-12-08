@@ -2,7 +2,7 @@
 
 import AppButton from "@/components/buttons/AppButton";
 import { fieldLabelClass } from "@/lib/field-styles";
-import { SUPABASE_BUCKET, getSupabase } from "@/lib/supabase";
+import { uploadToStorage, type StorageFolder } from "@/lib/storage-upload";
 import { showErrorToast } from "@/lib/toast";
 import { compressImage, type ImageCompressionOptions } from "@/lib/image-compression";
 import { ImagePlus, Loader2, Trash2, X } from "lucide-react";
@@ -18,8 +18,9 @@ interface AppImageUploadProps {
   required?: boolean;
   value: string;
   onChange: (url: string) => void;
-  // Folder inside the bucket, e.g. "articles".
-  folderPath: string;
+  folder: StorageFolder;
+  // "{projectId}/{chapterId}" for the LMS folders.
+  subpath?: string;
   maxBytes: number;
   maxSizeLabel: string;
   // CSS aspect-ratio value, e.g. "16/9".
@@ -32,14 +33,15 @@ interface AppImageUploadProps {
   onBusyChange?: (busy: boolean) => void;
 }
 
-// Optionally compresses images, uploads to Supabase Storage, and returns the public URL.
+// Optionally compresses images, uploads to R2 through a presigned URL, and returns the CDN URL.
 export default function AppImageUpload({
   inputId,
   label,
   required,
   value,
   onChange,
-  folderPath,
+  folder,
+  subpath,
   maxBytes,
   maxSizeLabel,
   aspectRatio,
@@ -79,17 +81,10 @@ export default function AppImageUpload({
       const uploadFile = compression ? await compressImage(file, compression) : file;
       if (operation !== operationRef.current) return;
       setIsCompressing(false);
-      const supabase = getSupabase();
-      const outputExtension = uploadFile.name.split(".").pop()?.toLowerCase();
-      const path = `${folderPath}/${crypto.randomUUID()}.${outputExtension}`;
-      const { error: uploadError } = await supabase.storage
-        .from(SUPABASE_BUCKET)
-        .upload(path, uploadFile, { contentType: uploadFile.type, cacheControl: "3600", upsert: false });
+      const outputExtension = uploadFile.name.split(".").pop()?.toLowerCase() ?? extension;
+      const url = await uploadToStorage(uploadFile, { folder, subpath, extension: outputExtension });
       if (operation !== operationRef.current) return;
-      if (uploadError) {
-        return showErrorToast(`Upload failed: ${uploadError.message}`);
-      }
-      onChange(supabase.storage.from(SUPABASE_BUCKET).getPublicUrl(path).data.publicUrl);
+      onChange(url);
     } catch (e) {
       if (operation === operationRef.current) showErrorToast(e, "Upload failed.");
     } finally {

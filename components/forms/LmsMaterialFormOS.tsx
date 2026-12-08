@@ -156,7 +156,8 @@ export default function LmsMaterialFormOS({
               inputId="lms-material-file"
               label="PDF document (optional)"
               value={values.file_url ?? ""}
-              folderPath={`lms/materials/${projectId}/${values.chapter_id}`}
+              folder="lms/materials"
+              subpath={`${projectId}/${values.chapter_id}`}
               maxBytes={25 * 1024 * 1024}
               maxSizeLabel="25 MB"
               disabled={busy || !values.chapter_id}

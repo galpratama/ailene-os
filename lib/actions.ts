@@ -2,6 +2,7 @@
 
 import * as quotationEngineApi from "@/apis/quotations";
 import type { ManualQuotationContent } from "@/lib/quotation-engine";
+import { createUploadUrl as createUploadUrlApi, type CreateUploadUrlPayload } from "@/apis/storage";
 
 export async function listManualQuotations(options: quotationEngineApi.ManualListOptions = {}) { return quotationEngineApi.listManualQuotations(options); }
 export async function getManualQuotation(id: number) { return quotationEngineApi.getManualQuotation(id); }
@@ -27,11 +28,13 @@ import {
   listSurveyCampaigns as listSurveyCampaignsApi,
   listSurveyResponses as listSurveyResponsesApi,
   retrySurveyMediaTranscription as retrySurveyMediaTranscriptionApi,
+  createPublicSurveyVoiceUploadUrl as createPublicSurveyVoiceUploadUrlApi,
   submitPublicSurveyResponse as submitPublicSurveyResponseApi,
   updateSurveyCampaign as updateSurveyCampaignApi,
   updateSurveyMediaTranscript as updateSurveyMediaTranscriptApi,
   updateSurveySummary as updateSurveySummaryApi,
   type PublicSubmitSurveyPayload,
+  type PublicVoiceUploadPayload,
   type SurveyCampaignStatus,
   type SurveySummaryStatus,
 } from "@/apis/pre-training-survey";
@@ -973,14 +976,26 @@ export async function submitTrilogySurvey(payload: TrilogySurveyPayload) {
   return submitTrilogySurveyApi(payload);
 }
 
+async function requestClientIp() {
+  const reqHeaders = await headers();
+  const forwarded = reqHeaders.get("x-forwarded-for");
+  return forwarded?.split(",")[0]?.trim() || reqHeaders.get("x-real-ip")?.trim() || undefined;
+}
+
 export async function submitPublicSurveyResponse(
   payload: Omit<PublicSubmitSurveyPayload, "client_ip">
 ) {
-  const reqHeaders = await headers();
-  const forwarded = reqHeaders.get("x-forwarded-for");
-  const client_ip =
-    forwarded?.split(",")[0]?.trim() || reqHeaders.get("x-real-ip")?.trim() || undefined;
-  return submitPublicSurveyResponseApi({ ...payload, client_ip });
+  return submitPublicSurveyResponseApi({ ...payload, client_ip: await requestClientIp() });
+}
+
+export async function createPublicSurveyVoiceUploadUrl(
+  payload: Omit<PublicVoiceUploadPayload, "client_ip">
+) {
+  return createPublicSurveyVoiceUploadUrlApi({ ...payload, client_ip: await requestClientIp() });
+}
+
+export async function createStorageUploadUrl(payload: CreateUploadUrlPayload) {
+  return createUploadUrlApi(payload);
 }
 
 export async function listSurveyCampaigns(options: {

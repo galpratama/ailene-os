@@ -220,7 +220,7 @@ export default function ArticleEditorPageOS({
               required
               value={imageUrl}
               onChange={setImageUrl}
-              folderPath="articles"
+              folder="articles"
               maxBytes={COVER_MAX_BYTES}
               maxSizeLabel="500 KB"
               aspectRatio="16/9"

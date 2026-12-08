@@ -1,22 +1,18 @@
 import { MAX_VOICE_DURATION_SEC, VOICE_QUESTION_IDS, type VoiceQuestionId } from "@/lib/pre-training-survey";
+import type { UploadTarget } from "@/lib/storage-upload";
 
 export type RecordedVoiceNote = { questionId: VoiceQuestionId; blob: Blob; mimeType: string; durationSec: number; previewUrl: string };
 export type UploadedSurveyVoice = { audio_url: string; mime_type: string; duration_sec: number };
-type StorageError = { message: string; statusCode?: string | number };
+type VoiceUploadRequest = { token: string; question_id: VoiceQuestionId; object_id: string; content_type: string; size: number };
 type AudioStorage = {
-  upload: (path: string, blob: Blob, options: { contentType: string; cacheControl: string; upsert: boolean }) => Promise<{ error: StorageError | null }>;
-  download: (path: string) => Promise<{ data: Blob | null; error: StorageError | null }>;
-  publicUrl: (path: string) => string;
+  // Asks the API for a presigned R2 PUT; the server derives the key from the token, question and object id.
+  createTarget: (request: VoiceUploadRequest) => Promise<UploadTarget>;
+  put: (target: UploadTarget, blob: Blob) => Promise<string>;
 };
 const MAX_AUDIO_BYTES = 20 * 1024 * 1024;
 const FORMATS: Record<string, string> = { "audio/webm": "webm", "audio/mp4": "m4a", "audio/m4a": "m4a", "audio/x-m4a": "m4a", "audio/ogg": "ogg" };
 
-async function sha256(value: ArrayBuffer) {
-  return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", value)), (byte) => byte.toString(16).padStart(2, "0")).join("");
-}
-
-// Keep the same object identity across retries; a failed response must not upload
-// four new copies of recordings that were already stored successfully.
+// Reuse one object ID across retries so R2 overwrites the same key instead of storing copies.
 export function createSurveyVoiceUploader(storageFactory: () => Promise<AudioStorage>) {
   const notes = new WeakMap<Blob, Map<string, { id: string; pending?: Promise<UploadedSurveyVoice> }>>();
   return function upload(token: string, note: RecordedVoiceNote): Promise<UploadedSurveyVoice> {
@@ -33,19 +29,14 @@ export function createSurveyVoiceUploader(storageFactory: () => Promise<AudioSto
     if (entry.pending) return entry.pending;
     const objectId = entry.id;
     const pending = (async () => {
-      const digest = await sha256(new TextEncoder().encode(token).buffer);
-      const path = `pre-training-survey/${digest.slice(0, 24)}/${note.questionId}-${objectId}.${FORMATS[mime]}`;
       const storage = await storageFactory();
-      const { error } = await storage.upload(path, note.blob, { contentType, cacheControl: "3600", upsert: false });
-      if (error) {
-        if (String(error.statusCode) !== "409") throw new Error(`Gagal menyimpan rekaman ${note.questionId}: ${error.message}`);
-        // The upload may have committed before the network response was lost.
-        const existing = await storage.download(path);
-        if (existing.error || !existing.data || existing.data.size !== note.blob.size || await sha256(await existing.data.arrayBuffer()) !== await sha256(await note.blob.arrayBuffer())) {
-          throw new Error("Rekaman di storage belum dapat diverifikasi. Coba kirim lagi.");
-        }
+      const target = await storage.createTarget({ token, question_id: note.questionId, object_id: objectId, content_type: contentType, size: note.blob.size });
+      try {
+        await storage.put(target, note.blob);
+      } catch (error) {
+        throw new Error(`Gagal menyimpan rekaman ${note.questionId}: ${error instanceof Error ? error.message : String(error)}`);
       }
-      return { audio_url: storage.publicUrl(path), mime_type: contentType, duration_sec: Math.round(note.durationSec) || 1 };
+      return { audio_url: target.public_url, mime_type: contentType, duration_sec: Math.round(note.durationSec) || 1 };
     })();
     entry.pending = pending;
     pending.catch(() => { if (entry?.pending === pending) entry.pending = undefined; });
@@ -54,7 +45,6 @@ export function createSurveyVoiceUploader(storageFactory: () => Promise<AudioSto
 }
 
 export const uploadSurveyVoiceNote = createSurveyVoiceUploader(async () => {
-  const { getSupabase, SUPABASE_BUCKET } = await import("@/lib/supabase");
-  const bucket = getSupabase().storage.from(SUPABASE_BUCKET);
-  return { upload: (path, blob, options) => bucket.upload(path, blob, options), download: (path) => bucket.download(path), publicUrl: (path) => bucket.getPublicUrl(path).data.publicUrl };
+  const [{ createPublicSurveyVoiceUploadUrl }, { requireApiData }, { putToStorage }] = await Promise.all([import("@/lib/actions"), import("@/lib/api-result"), import("@/lib/storage-upload")]);
+  return { createTarget: async (request) => requireApiData(await createPublicSurveyVoiceUploadUrl(request)), put: putToStorage };
 });

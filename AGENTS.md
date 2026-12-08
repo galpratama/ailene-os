@@ -15,6 +15,7 @@ These are project-specific conventions. Follow them exactly — don't fall back 
 - Enum values are the API's lowercase `snake_case` spellings (`manager_review`, `closed_won`). Don't reintroduce uppercase variants.
 - List endpoints cap `page_size` at 100; when a view needs every row, walk the pages (see `hooks/useTaskList.ts`). Pickers search the API by keyword instead of loading every row.
 - The leads kanban opens with one `POST /api/v2/pipelines/board` call that seeds every column's first chunk; a column scrolled to its end asks the same endpoint for its next chunk with an `after` cursor, and a card move refetches only the two touched columns (`components/pages/LeadsKanbanBoardOS.tsx`). Don't go back to one `/pipelines` call per column.
+- File uploads go to Cloudflare R2, never Supabase (retired): the browser asks the Go API for a presigned PUT (`POST /api/v2/storage/upload-url` via `uploadToStorage()` in `lib/storage-upload.ts`; the public survey uses `/api/v2/surveys/public/voice-upload-url`), PUTs the bytes itself, and stores the returned `public_url` (`https://cdn.sevenpreneur.com/ailene/...`). The API picks the key and allows only its folder list (`ailene-os-apis/docs/api/storage.md`); add a folder there before using it here. Static shared assets are referenced at `https://cdn.sevenpreneur.com/<file>`.
 - Errors from user actions surface through `showErrorToast()` (`lib/toast.ts`); field-level validation stays inline under its field.
 
 ## Auth / session

@@ -29,7 +29,7 @@ export function fileTypeFromUrl(url: string | null) {
 
 // The same PDF artwork Sevenpreneur uses for learning materials.
 const PDF_ICON_URL =
-  "https://tskubmriuclmbcfmaiur.supabase.co/storage/v1/object/public/sevenpreneur/pdf-icon.webp";
+  "https://cdn.sevenpreneur.com/pdf-icon.webp";
 
 // A folded-corner document with its type tag, in the label colors of that file type.
 export default function FileTypeIconOS({ type, compact = false }: { type: string; compact?: boolean }) {

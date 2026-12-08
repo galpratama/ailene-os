@@ -3,7 +3,7 @@
 import AppButton from "@/components/buttons/AppButton";
 import { fieldLabelClass } from "@/lib/field-styles";
 import { compressPdf } from "@/lib/pdf-compression";
-import { SUPABASE_BUCKET, getSupabase } from "@/lib/supabase";
+import { uploadToStorage, type StorageFolder } from "@/lib/storage-upload";
 import { showErrorToast } from "@/lib/toast";
 import { FileText, Loader2, Trash2, Upload } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -24,7 +24,8 @@ export default function AppPdfUpload({
   label,
   value,
   onChange,
-  folderPath,
+  folder,
+  subpath,
   maxBytes,
   maxSizeLabel,
   disabled = false,
@@ -34,7 +35,8 @@ export default function AppPdfUpload({
   label: string;
   value: string;
   onChange: (url: string) => void;
-  folderPath: string;
+  folder: StorageFolder;
+  subpath?: string;
   maxBytes: number;
   maxSizeLabel: string;
   disabled?: boolean;
@@ -78,23 +80,16 @@ export default function AppPdfUpload({
       if (operation !== operationRef.current) return;
       setStage("uploading");
 
-      const supabase = getSupabase();
-      const path = `${folderPath}/${crypto.randomUUID()}.pdf`;
-      const { error } = await supabase.storage
-        .from(SUPABASE_BUCKET)
-        .upload(path, uploadFile, {
-          cacheControl: "3600",
-          contentType: PDF_MIME_TYPE,
-          upsert: false,
-        });
+      const url = await uploadToStorage(uploadFile, {
+        folder,
+        subpath,
+        extension: "pdf",
+        contentType: PDF_MIME_TYPE,
+      });
       if (operation !== operationRef.current) return;
-      if (error) return showErrorToast(`Upload failed: ${error.message}`);
 
       setUploadedSize(uploadFile.size);
-      onChange(
-        supabase.storage.from(SUPABASE_BUCKET).getPublicUrl(path).data
-          .publicUrl,
-      );
+      onChange(url);
     } catch (error) {
       if (operation === operationRef.current) {
         showErrorToast(

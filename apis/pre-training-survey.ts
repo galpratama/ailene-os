@@ -3,6 +3,7 @@ import "server-only";
 import type { PreTrainingSurveyAnswers, VoiceQuestionId } from "@/lib/pre-training-survey";
 import { callApi, clientSecret, type ApiEnvelope, type ApiList } from "./api";
 import { getSessionToken } from "./session";
+import type { UploadTarget } from "./storage";
 
 export type SurveyCampaignStatus = "open" | "closed";
 export type SurveyTranscriptStatus = "pending" | "transcribing" | "completed" | "failed" | "manual_required";
@@ -110,6 +111,22 @@ export type PublicSubmitSurveyPayload = {
 // Public BIZ endpoints use CLIENT_SECRET (participants have no login).
 export async function getPublicSurveyCampaign(token: string): Promise<ApiEnvelope<PublicSurveyCampaign>> {
   return callApi("/api/v2/surveys/public/campaign", { token: clientSecret(), body: { token } });
+}
+
+export type PublicVoiceUploadPayload = {
+  token: string;
+  question_id: VoiceQuestionId;
+  object_id: string;
+  content_type: string;
+  size: number;
+  client_ip?: string;
+};
+
+// Presigned R2 PUT for one recording; a retry with the same object_id targets the same object.
+export async function createPublicSurveyVoiceUploadUrl(
+  payload: PublicVoiceUploadPayload
+): Promise<ApiEnvelope<UploadTarget>> {
+  return callApi("/api/v2/surveys/public/voice-upload-url", { token: clientSecret(), body: payload });
 }
 
 export async function submitPublicSurveyResponse(

@@ -25,7 +25,7 @@ export default function CompanyLogoUploadOS({
       onChange={onChange}
       onBusyChange={onBusyChange}
       disabled={disabled}
-      folderPath="companies/logos"
+      folder="companies/logos"
       maxBytes={10 * 1024 * 1024}
       maxSizeLabel="10 MB"
       aspectRatio="1/1"
