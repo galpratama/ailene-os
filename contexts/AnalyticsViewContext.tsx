@@ -22,3 +22,7 @@ export function useAnalyticsView() {
   if (!view) throw new Error("useAnalyticsView must be used inside AnalyticsViewProvider");
   return view;
 }
+
+export function useOptionalAnalyticsView() {
+  return useContext(AnalyticsViewContext);
+}

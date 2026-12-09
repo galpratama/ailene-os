@@ -1,5 +1,20 @@
 "use server";
 
+import * as whatsappApi from "@/apis/whatsapp";
+
+export async function getWhatsAppSession() { return whatsappApi.getWhatsAppSession(); }
+export async function listWhatsAppConversations(tenantId: string, page = 1, search = "") { return whatsappApi.listWhatsAppConversations(tenantId, page, search); }
+export async function listWhatsAppChats(conversationId: string, page = 1) { return whatsappApi.listWhatsAppChats(conversationId, page); }
+export async function markWhatsAppRead(conversationId: string) { return whatsappApi.markWhatsAppRead(conversationId); }
+export async function sendWhatsAppMessage(conversationId: string, message: string, replyToId?: string) { return whatsappApi.sendWhatsAppMessage(conversationId, message, replyToId); }
+export async function getWhatsAppLead(conversationId: string) { return whatsappApi.getWhatsAppLead(conversationId); }
+export async function changeWhatsAppMode(conversationId: string, mode: whatsappApi.WhatsAppLead["mode"]) { return whatsappApi.changeWhatsAppMode(conversationId, mode); }
+export async function updateWhatsAppLead(conversationId: string, changes: { stage_id?: string | null; note?: string | null }) { return whatsappApi.updateWhatsAppLead(conversationId, changes); }
+export async function listWhatsAppLeadStages(tenantId: string, page = 1) { return whatsappApi.listWhatsAppLeadStages(tenantId, page); }
+export async function getWhatsAppSummary(range: whatsappApi.WhatsAppRange) { return whatsappApi.getWhatsAppSummary(range); }
+export async function getWhatsAppVolume(range: whatsappApi.WhatsAppRange) { return whatsappApi.getWhatsAppVolume(range); }
+export async function getWhatsAppUnanswered(range: whatsappApi.WhatsAppRange, page = 1) { return whatsappApi.getWhatsAppUnanswered(range, page); }
+
 import * as quotationEngineApi from "@/apis/quotations";
 import type { ManualQuotationContent } from "@/lib/quotation-engine";
 import { createUploadUrl as createUploadUrlApi, type CreateUploadUrlPayload } from "@/apis/storage";

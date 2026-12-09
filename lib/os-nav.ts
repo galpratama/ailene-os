@@ -18,6 +18,7 @@ import {
   Send,
   TrendingUp,
   Globe2,
+  MessageCircle,
   Users,
 } from "lucide-react";
 
@@ -40,6 +41,8 @@ export const osMainNav: OSNavItem[] = [
   { href: "/", label: "Home", icon: LayoutGrid, exact: true, segment: "B2B" },
   { href: "/tasks", label: "Tasks", icon: SquareCheckBig, segment: "B2B" },
   { href: "/tracking", label: "Tracking", icon: ChartNoAxesCombined, segment: "B2C" },
+  { href: "/whatsapp/analytics", label: "Analytics", icon: ChartNoAxesCombined, segment: "B2B", group: "WhatsApp" },
+  { href: "/whatsapp/chat", label: "Chat", icon: MessageCircle, segment: "B2B", group: "WhatsApp" },
   {
     href: "/signals",
     label: "Signals",

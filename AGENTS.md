@@ -20,6 +20,8 @@ These are project-specific conventions. Follow them exactly — don't fall back 
 
 ## Auth / session
 
+- WhatsApp analytics dan chat memakai `apis/whatsapp.ts` ke `incredium-whatsapp-api` melalui `WHATSAPP_BASE_URL`. `WHATSAPP_JWT` adalah sesi WhatsApp terpisah yang disimpan hanya di server; validasi lewat `/api/v1/auth/check-session` dan cocokkan email pemilik dengan akun OS pada setiap action. Role dan tenant tetap mengikuti akses WhatsApp. Logout OS tidak mencabut JWT ini; JWT tetap mengikuti expiry dan pencabutan sesi API WhatsApp. Stats memakai `WHATSAPP_CLIENT_SECRET` setelah server memverifikasi akses tenant. Jangan mengirim JWT atau secret ke browser dan jangan memakai sesi satu akun untuk memberi akses akun OS lain.
+
 - Login happens on `os.*` (`/auth/login`, outside the `(protected)` route group so it renders without a session); the session token is set as an **httpOnly cookie** (`SESSION_COOKIE_NAME` from `lib/constants.ts`) on the root domain, shared across `os.*` / `biz.*`. `biz.*` only links across to it.
 - The browser never holds the token. Server actions read the cookie themselves (`getSessionToken()` in `apis/session.ts`) and send it to the relevant API as a bearer token, so no client-side token bridging is needed. The protected layout resolves the user once (`getSession()`) and exposes it through `useSession()` from `contexts/SessionContext.tsx`.
 - Queries that depend on auth still use `enabled: !!sessionToken`, with `sessionToken` passed down from the server `page.tsx`.
