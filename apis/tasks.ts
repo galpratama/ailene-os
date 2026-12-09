@@ -7,6 +7,7 @@ import { getSessionToken } from "./session";
 export type TaskStatus =
   | "to_do"
   | "backlog"
+  | "parking_lot"
   | "in_progress"
   | "review"
   | "done"

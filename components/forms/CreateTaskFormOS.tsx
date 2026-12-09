@@ -19,6 +19,7 @@ import { showErrorToast } from "@/lib/toast";
 export const statusOptions: AppSelectOption[] = [
   { value: "to_do", label: "To Do" },
   { value: "backlog", label: "Backlog" },
+  { value: "parking_lot", label: "Parking Lot" },
   { value: "in_progress", label: "In Progress" },
   { value: "review", label: "Review" },
   { value: "done", label: "Done" },

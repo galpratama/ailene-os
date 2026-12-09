@@ -37,6 +37,7 @@ import { useEffect, useMemo, useState } from "react";
 const columns: { value: TaskStatus; label: string; dot: string }[] = [
   { value: "to_do", label: "To Do", dot: "bg-lime-bright" },
   { value: "backlog", label: "Backlog", dot: "bg-lime-bright" },
+  { value: "parking_lot", label: "Parking Lot", dot: "bg-lime-bright" },
   { value: "in_progress", label: "In Progress", dot: "bg-lime-bright" },
   { value: "review", label: "Review", dot: "bg-lime-bright" },
   { value: "done", label: "Done", dot: "bg-lime-bright" },

@@ -18,9 +18,9 @@ export function taskUpdatePayload(
   };
 }
 
-// Done and archived tasks are finished, so their due dates never read as late.
+// Done, archived, and parking-lot tasks never read as late or due today.
 export function isTaskClosed(status: TaskStatus) {
-  return status === "done" || status === "archived";
+  return status === "done" || status === "archived" || status === "parking_lot";
 }
 
 export function initialsOf(name: string | null) {

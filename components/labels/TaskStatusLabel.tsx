@@ -4,6 +4,7 @@ import {
   Archive,
   CheckCircle2,
   CircleDot,
+  CirclePause,
   Eye,
   Inbox,
   ListTodo,
@@ -16,6 +17,7 @@ const statusStyles: Record<
 > = {
   to_do: { variant: "gray", icon: ListTodo, label: "To Do" },
   backlog: { variant: "ungu", icon: Inbox, label: "Backlog" },
+  parking_lot: { variant: "oranye", icon: CirclePause, label: "Parking Lot" },
   in_progress: { variant: "biru", icon: CircleDot, label: "In Progress" },
   review: { variant: "kuning", icon: Eye, label: "Review" },
   done: { variant: "hijau", icon: CheckCircle2, label: "Done" },
