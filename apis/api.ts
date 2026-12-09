@@ -2,6 +2,7 @@ import "server-only";
 
 import {
   STATUS_BAD_REQUEST,
+  STATUS_BAD_GATEWAY,
   STATUS_CONFLICT,
   STATUS_CREATED,
   STATUS_FORBIDDEN,
@@ -10,6 +11,8 @@ import {
   STATUS_NO_CONTENT,
   STATUS_OK,
   STATUS_UNAUTHORIZED,
+  STATUS_SERVICE_UNAVAILABLE,
+  STATUS_GATEWAY_TIMEOUT,
   type StatusName,
 } from "@/lib/status_code";
 
@@ -52,6 +55,12 @@ function statusNameFromCode(code: number): StatusName {
       return STATUS_NOT_FOUND;
     case 409:
       return STATUS_CONFLICT;
+    case 502:
+      return STATUS_BAD_GATEWAY;
+    case 503:
+      return STATUS_SERVICE_UNAVAILABLE;
+    case 504:
+      return STATUS_GATEWAY_TIMEOUT;
     default:
       return STATUS_INTERNAL_SERVER_ERROR;
   }
@@ -75,6 +84,7 @@ export async function callApi<T = unknown>(
     revalidate?: number;
     // Other services (e.g. the LMS) pass their configured origin explicitly.
     baseUrl?: string;
+    timeoutMs?: number;
   } = {}
 ): Promise<ApiEnvelope<T>> {
   const baseUrl = options.baseUrl ?? process.env.API_BASE_URL;
@@ -84,34 +94,50 @@ export async function callApi<T = unknown>(
 
   const { method = "POST", body, token, revalidate } = options;
 
-  const response = await fetch(new URL(path, baseUrl).toString(), {
-    method,
-    headers: {
-      "Content-Type": "application/json",
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-    },
-    body: body !== undefined ? JSON.stringify(body) : undefined,
-    // Per-user data must never be cached; only public lookups opt into revalidation.
-    ...(revalidate === undefined
-      ? { cache: "no-store" as const }
-      : { next: { revalidate } }),
-  });
+  try {
+    const response = await fetch(new URL(path, baseUrl).toString(), {
+      method,
+      headers: {
+        "Content-Type": "application/json",
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
+      body: body !== undefined ? JSON.stringify(body) : undefined,
+      ...(options.timeoutMs ? { signal: AbortSignal.timeout(options.timeoutMs) } : {}),
+      // Per-user data must never be cached; only public lookups opt into revalidation.
+      ...(revalidate === undefined
+        ? { cache: "no-store" as const }
+        : { next: { revalidate } }),
+    });
 
-  const data = (await response
-    .json()
-    .catch(() => null)) as ApiEnvelope<T> | null;
+    if (response.status === 204) {
+      return { success: true, code: response.status, status: STATUS_NO_CONTENT };
+    }
 
-  if (!data) {
+    const data = (await response
+      .json()
+      .catch(() => null)) as ApiEnvelope<T> | null;
+
+    if (!data) {
+      return {
+        success: response.ok ? false : undefined,
+        code: response.ok ? 502 : response.status,
+        status: response.ok ? STATUS_BAD_GATEWAY : statusNameFromCode(response.status),
+        message: "Invalid response from server",
+      };
+    }
+
+    // HTTP status is authoritative, including proxy failures with misleading response bodies.
     return {
+      ...data,
       code: response.status,
       status: statusNameFromCode(response.status),
-      message: "Invalid response from server",
+    };
+  } catch {
+    return {
+      success: false,
+      code: 503,
+      status: STATUS_SERVICE_UNAVAILABLE,
+      message: "The API is temporarily unavailable. Please try again.",
     };
   }
-
-  // Fall back to the real HTTP status so callers don't misread a 2xx as a failure.
-  return {
-    ...data,
-    status: data.status ?? statusNameFromCode(response.status),
-  };
 }

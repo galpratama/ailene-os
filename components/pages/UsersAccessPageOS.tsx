@@ -316,14 +316,13 @@ export default function UsersAccessPageOS({
               </tbody>
             </table>
             {userList.length === 0 && (
-              <p
-                className={`text-sm text-center py-10 ${loadError ? "text-merah" : "text-gray-400 dark:text-zinc-500"}`}
-              >
-                {loadError ??
+              <div role={loadError ? "alert" : "status"} className="space-y-3 py-10 text-center text-sm">
+                <p className={loadError ? "text-merah" : "text-gray-400 dark:text-zinc-500"}>{loadError ??
                   (initialKeyword
                     ? `No users found for "${initialKeyword}"`
-                    : "No users yet.")}
-              </p>
+                    : "No users yet.")}</p>
+                {loadError && <AppButton type="button" variant="outline" size="sm" disabled={isPending} onClick={() => startTransition(() => router.refresh())}>{isPending ? "Trying again…" : "Try again"}</AppButton>}
+              </div>
             )}
           </div>
       </div>

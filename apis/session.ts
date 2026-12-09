@@ -2,7 +2,7 @@ import "server-only";
 
 import { callApi, type ApiEnvelope } from "./api";
 import { SESSION_COOKIE_NAME, getSessionCookieDomain } from "@/lib/constants";
-import { STATUS_OK, isSuccessStatus } from "@/lib/status_code";
+import { STATUS_OK, STATUS_UNAUTHORIZED, STATUS_FORBIDDEN, isSuccessStatus } from "@/lib/status_code";
 import { cookies } from "next/headers";
 import { cache } from "react";
 import type { UserDataScope, UserRole, UserStatus } from "./users";
@@ -49,19 +49,24 @@ export const getSession = cache(async () => {
   const sessionToken = await getSessionToken();
 
   if (!sessionToken) {
-    return { sessionToken: undefined, user: null };
+    return { sessionToken: undefined, user: null, error: null };
   }
 
   const result = await callApi<{ user: SessionUser }>(
     "/api/v2/auth/check-session",
-    { token: sessionToken }
+    { token: sessionToken, timeoutMs: 10_000 }
   );
 
-  if (!isSuccessStatus(result.status) || !result.data?.user) {
-    return { sessionToken: undefined, user: null };
+  // Only an explicit auth rejection invalidates the cookie; an unavailable API is retryable.
+  if (result.success === false && (result.status === STATUS_UNAUTHORIZED || result.status === STATUS_FORBIDDEN)) {
+    return { sessionToken: undefined, user: null, error: null };
   }
 
-  return { sessionToken, user: result.data.user };
+  if (result.success === false || !isSuccessStatus(result.status) || !result.data?.user) {
+    return { sessionToken, user: null, error: "Your session could not be verified because the API is temporarily unavailable. Please try again." };
+  }
+
+  return { sessionToken, user: result.data.user, error: null };
 });
 
 // Clears the cookie regardless of whether the backend logout call succeeds.

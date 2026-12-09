@@ -10,15 +10,18 @@ import { osTypeClassName } from "@/lib/os-fonts";
 import { ThemeProvider } from "next-themes";
 import { redirect } from "next/navigation";
 import type { ReactNode } from "react";
+import SessionUnavailablePageOS from "@/components/pages/SessionUnavailablePageOS";
 
 export default async function OSProtectedLayout({
   children,
 }: {
   children: ReactNode;
 }) {
-  const { sessionToken, user } = await getSession();
+  const { sessionToken, user, error } = await getSession();
 
-  // Both roles get in; a rejected token looks like none, so either way the cookie gets dropped first.
+  if (error) return <SessionUnavailablePageOS />;
+
+  // Clear a cookie only after the API explicitly rejects the session.
   if (!sessionToken || !user) redirect("/auth/clear-session");
 
   const unreadCountQuery = await sealUnreadNotificationCount(sessionToken);

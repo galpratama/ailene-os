@@ -17,6 +17,9 @@ export const STATUS_CONFLICT = "CONFLICT" as const; // 409 Conflict
 // 5xx //
 
 export const STATUS_INTERNAL_SERVER_ERROR = "INTERNAL_SERVER_ERROR" as const; // 500 Internal Server Error
+export const STATUS_BAD_GATEWAY = "BAD_GATEWAY" as const;
+export const STATUS_SERVICE_UNAVAILABLE = "SERVICE_UNAVAILABLE" as const;
+export const STATUS_GATEWAY_TIMEOUT = "GATEWAY_TIMEOUT" as const;
 
 // The `status` field every Go API response carries, success or error.
 export type StatusName =
@@ -28,7 +31,10 @@ export type StatusName =
   | typeof STATUS_FORBIDDEN
   | typeof STATUS_NOT_FOUND
   | typeof STATUS_CONFLICT
-  | typeof STATUS_INTERNAL_SERVER_ERROR;
+  | typeof STATUS_INTERNAL_SERVER_ERROR
+  | typeof STATUS_BAD_GATEWAY
+  | typeof STATUS_SERVICE_UNAVAILABLE
+  | typeof STATUS_GATEWAY_TIMEOUT;
 
 const SUCCESS_STATUSES: ReadonlySet<StatusName> = new Set([
   STATUS_OK,

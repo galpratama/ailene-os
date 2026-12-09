@@ -20,6 +20,8 @@ These are project-specific conventions. Follow them exactly — don't fall back 
 
 ## Auth / session
 
+- A failed session check is not automatically an expired session. Only an explicit HTTP 401/403 from Go may clear the OS cookie. Network failures, HTTP 5xx, and malformed responses show `SessionUnavailablePageOS` with retry and preserve the cookie. `/auth/clear-session` rechecks before deleting so a stale redirect cannot erase a new login. `npm run test:session` covers these cases.
+
 - WhatsApp analytics dan chat memakai `apis/whatsapp.ts` ke `incredium-whatsapp-api` melalui `WHATSAPP_BASE_URL`. `WHATSAPP_JWT` adalah sesi WhatsApp terpisah yang disimpan hanya di server; validasi lewat `/api/v1/auth/check-session` dan cocokkan email pemilik dengan akun OS pada setiap action. Role dan tenant tetap mengikuti akses WhatsApp. Logout OS tidak mencabut JWT ini; JWT tetap mengikuti expiry dan pencabutan sesi API WhatsApp. Stats memakai `WHATSAPP_CLIENT_SECRET` setelah server memverifikasi akses tenant. Jangan mengirim JWT atau secret ke browser dan jangan memakai sesi satu akun untuk memberi akses akun OS lain.
 
 - Login happens on `os.*` (`/auth/login`, outside the `(protected)` route group so it renders without a session); the session token is set as an **httpOnly cookie** (`SESSION_COOKIE_NAME` from `lib/constants.ts`) on the root domain, shared across `os.*` / `biz.*`. `biz.*` only links across to it.

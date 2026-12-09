@@ -2,7 +2,7 @@ import "server-only";
 
 import { callApi, clientSecret, type ApiEnvelope, type ApiList } from "./api";
 import { getSession, getSessionToken } from "./session";
-import { STATUS_UNAUTHORIZED } from "@/lib/status_code";
+import { STATUS_SERVICE_UNAVAILABLE, STATUS_UNAUTHORIZED } from "@/lib/status_code";
 
 export type SignalType = "hot_lead" | "warm_account" | "decision_maker";
 export type SignalStatus = "new" | "reviewed" | "converted" | "discarded";
@@ -112,7 +112,8 @@ export async function deleteSignal(id: number): Promise<ApiEnvelope<null>> {
 
 // Spends up to 56 SerpApi searches and authenticates with the static secret, so a live session is checked here first.
 export async function generateLinkedInSignals(): Promise<ApiEnvelope<LinkedInGenerationResult>> {
-  const { user } = await getSession();
+  const { user, error } = await getSession();
+  if (error) return { status: STATUS_SERVICE_UNAVAILABLE, message: error };
   if (!user) {
     return { code: 401, status: STATUS_UNAUTHORIZED, message: "Session not found or already ended" };
   }

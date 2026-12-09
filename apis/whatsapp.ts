@@ -59,7 +59,8 @@ async function request<T>(path: string, token: string, body?: unknown): Promise<
 
 // Kredensial tetap di server; setiap action memeriksa kedua sesi dan pemilik JWT.
 const whatsappIdentity = cache(async (): Promise<{ token?: string; result: ApiEnvelope<WhatsAppUser> }> => {
-  const { user } = await getSession();
+  const { user, error } = await getSession();
+  if (error) return { result: { status: STATUS_INTERNAL_SERVER_ERROR, message: error } };
   if (!user) return { result: { status: STATUS_UNAUTHORIZED, message: "Sesi OS berakhir. Silakan masuk kembali." } };
   const token = process.env.WHATSAPP_JWT?.trim();
   if (!token) return { result: { status: STATUS_UNAUTHORIZED, message: "JWT WhatsApp belum dikonfigurasi. Hubungi administrator." } };

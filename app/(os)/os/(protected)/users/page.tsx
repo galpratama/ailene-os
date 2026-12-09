@@ -42,7 +42,7 @@ export default async function Page({
       loadError={
         isSuccessStatus(users.status)
           ? null
-          : (users.message ?? "Failed to load users.")
+          : ((users.code ?? 0) >= 500 ? "The user list is temporarily unavailable. Please try again." : users.message ?? "Failed to load users.")
       }
       initialKeyword={keyword}
       initialTeam={team}
