@@ -105,6 +105,7 @@ function ChatWindow({ tenantId, conversation, hasActiveAgent, enabled, onBack }:
     setDraft(""); setReply(null); setSendError(""); nearBottom.current = true;
     client.setQueryData<InfiniteData<ApiList<WhatsAppChat>>>(["whatsapp", "chats", conversation.id], (current) => current ? { ...current, pages: current.pages.map((page, index) => index === 0 ? { ...page, list: [chat, ...page.list.filter(({ id }) => id !== chat.id)] } : page) } : current);
     void client.invalidateQueries({ queryKey: ["whatsapp", "chats", conversation.id] }); void client.invalidateQueries({ queryKey: ["whatsapp", "conversations", tenantId] }); void client.invalidateQueries({ queryKey: ["whatsapp", "lead", conversation.id] }); void client.invalidateQueries({ queryKey: ["whatsapp", "unanswered"] });
+    void client.invalidateQueries({ queryKey: ["whatsapp", "analytics"] });
   } });
   function submit() { if (!draft.trim() || draft.length > 4096 || send.isPending || conversation.window_expired) return; setSendError(""); send.mutate({ message: draft.trim(), replyId: reply?.id }); }
 

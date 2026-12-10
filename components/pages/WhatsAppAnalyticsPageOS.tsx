@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { getWhatsAppSummary, getWhatsAppVolume, getWhatsAppUnanswered } from "@/lib/actions";
+import { getWhatsAppAnalytics, getWhatsAppUnanswered } from "@/lib/actions";
+import type { ApiEnvelope } from "@/apis/api";
 import { requireApiData } from "@/lib/api-result";
 import { jakartaToday, shiftDate } from "@/lib/analytics-warehouse";
 import { whatsappResponseTime, whatsappTime } from "@/lib/whatsapp";
@@ -38,6 +39,18 @@ export default function WhatsAppAnalyticsPageOS({ sessionToken }: { sessionToken
   return <WhatsAppWorkspaceOS sessionToken={sessionToken}>{(tenantId) => <Analytics tenantId={tenantId} enabled={!!sessionToken} />}</WhatsAppWorkspaceOS>;
 }
 
+// Tiap widget mempertahankan errornya sendiri meski data diambil dalam satu action.
+function analyticsWidget<T>(result: ApiEnvelope<T> | undefined, query: { error: Error | null; isFetching: boolean; dataUpdatedAt: number; refetch: () => Promise<unknown> }) {
+  const common = { isFetching: query.isFetching, dataUpdatedAt: query.dataUpdatedAt, refetch: query.refetch };
+  if (!result && !query.error) return { ...common, isPending: true as const, isError: false as const, data: undefined, error: null };
+  try {
+    if (query.error && !result) throw query.error;
+    return { ...common, isPending: false as const, isError: false as const, data: requireApiData(result!), error: null };
+  } catch (cause) {
+    return { ...common, isPending: false as const, isError: true as const, data: undefined, error: cause instanceof Error ? cause : new Error("Data WhatsApp tidak dapat dimuat.") };
+  }
+}
+
 function Analytics({ tenantId, enabled }: { tenantId: string; enabled: boolean }) {
   const [today] = useState(jakartaToday);
   const [start, setStart] = useState(() => shiftDate(today, -29));
@@ -45,14 +58,16 @@ function Analytics({ tenantId, enabled }: { tenantId: string; enabled: boolean }
   const [page, setPage] = useState(1);
   const valid = !!start && !!end && start <= end;
   const range = { tenant_id: tenantId, start_date: start, end_date: end };
-  const summary = useQuery({ queryKey: ["whatsapp", "summary", range], queryFn: async () => requireApiData(await getWhatsAppSummary(range)), enabled: enabled && valid });
-  const volume = useQuery({ queryKey: ["whatsapp", "volume", range], queryFn: async () => requireApiData(await getWhatsAppVolume(range)), enabled: enabled && valid });
-  const unanswered = useQuery({ queryKey: ["whatsapp", "unanswered", range, page], queryFn: async () => requireApiData(await getWhatsAppUnanswered(range, page)), enabled: enabled && valid });
+  const analytics = useQuery({ queryKey: ["whatsapp", "analytics", range], queryFn: async () => requireApiData(await getWhatsAppAnalytics(range)), enabled: enabled && valid });
+  const summary = analyticsWidget(analytics.data?.summary, analytics);
+  const volume = analyticsWidget(analytics.data?.volume, analytics);
+  const unansweredPage = useQuery({ queryKey: ["whatsapp", "unanswered", range, page], queryFn: async () => requireApiData(await getWhatsAppUnanswered(range, page)), enabled: enabled && valid && page > 1 });
+  const unanswered = page === 1 ? analyticsWidget(analytics.data?.unanswered, analytics) : unansweredPage;
   const rows = volume.data?.list ?? [];
   const max = Math.max(1, ...rows.map((row) => row.conversation_count));
   const source = { label: "WhatsApp API", startDate: start, endDate: end, updatedAt: volume.dataUpdatedAt ? new Date(volume.dataUpdatedAt).toISOString() : undefined };
 
-  function refresh() { void summary.refetch(); void volume.refetch(); void unanswered.refetch(); }
+  function refresh() { void analytics.refetch(); if (page > 1) void unansweredPage.refetch(); }
 
   return <div className="space-y-5 pb-6">
     <div className="flex flex-wrap items-end gap-3 rounded-xl border bg-card-bg p-4">

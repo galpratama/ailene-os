@@ -12,6 +12,7 @@ export async function changeWhatsAppMode(conversationId: string, mode: whatsappA
 export async function updateWhatsAppLead(conversationId: string, changes: { stage_id?: string | null; note?: string | null }) { return whatsappApi.updateWhatsAppLead(conversationId, changes); }
 export async function listWhatsAppLeadStages(tenantId: string, page = 1) { return whatsappApi.listWhatsAppLeadStages(tenantId, page); }
 export async function getWhatsAppSummary(range: whatsappApi.WhatsAppRange) { return whatsappApi.getWhatsAppSummary(range); }
+export async function getWhatsAppAnalytics(range: whatsappApi.WhatsAppRange) { return whatsappApi.getWhatsAppAnalytics(range); }
 export async function getWhatsAppVolume(range: whatsappApi.WhatsAppRange) { return whatsappApi.getWhatsAppVolume(range); }
 export async function getWhatsAppUnanswered(range: whatsappApi.WhatsAppRange, page = 1) { return whatsappApi.getWhatsAppUnanswered(range, page); }
 
