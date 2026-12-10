@@ -22,7 +22,7 @@ import { ArrowLeft, MessageCircle, RefreshCw, Search, Send, X } from "lucide-rea
 function unique<T extends { id: string }>(items: T[]) { return [...new Map(items.map((item) => [item.id, item])).values()]; }
 
 export default function WhatsAppChatPageOS({ sessionToken }: { sessionToken: string }) {
-  return <WhatsAppWorkspaceOS sessionToken={sessionToken}>{(tenantId) => <Inbox tenantId={tenantId} enabled={!!sessionToken} />}</WhatsAppWorkspaceOS>;
+  return <WhatsAppWorkspaceOS><Inbox tenantId="ailene" enabled={!!sessionToken} /></WhatsAppWorkspaceOS>;
 }
 
 function Inbox({ tenantId, enabled }: { tenantId: string; enabled: boolean }) {
@@ -35,7 +35,7 @@ function Inbox({ tenantId, enabled }: { tenantId: string; enabled: boolean }) {
   useEffect(() => { const timer = setTimeout(() => setSearch(input), 300); return () => clearTimeout(timer); }, [input]);
   const list = useInfiniteQuery({
     queryKey: ["whatsapp", "conversations", tenantId, search],
-    queryFn: async ({ pageParam }) => requireApiData(await listWhatsAppConversations(tenantId, pageParam, search)),
+    queryFn: async ({ pageParam }) => requireApiData(await listWhatsAppConversations(pageParam, search)),
     initialPageParam: 1,
     getNextPageParam: (last) => last.metapaging.current_page < last.metapaging.total_page ? last.metapaging.current_page + 1 : undefined,
     enabled, refetchInterval: 10_000, refetchIntervalInBackground: false,
@@ -101,7 +101,7 @@ function ChatWindow({ tenantId, conversation, hasActiveAgent, enabled, onBack }:
     if (anchor.current) { element.scrollTop = element.scrollHeight - anchor.current.height + anchor.current.top; anchor.current = null; }
     else if (initialScroll.current || nearBottom.current) { element.scrollTop = element.scrollHeight; initialScroll.current = false; }
   }, [revision]);
-  const send = useMutation({ mutationFn: async ({ message, replyId }: { message: string; replyId?: string }) => requireApiData(await sendWhatsAppMessage(conversation.id, message, replyId)), onError: (error) => { setSendError(error.message); showErrorToast(error); }, onSuccess: (chat) => {
+  const send = useMutation({ mutationFn: async ({ message, replyId }: { message: string; replyId?: string }) => requireApiData(await sendWhatsAppMessage(conversation.id, message, replyId)), onError: (error) => { setSendError(error.message); showErrorToast(error); void client.invalidateQueries({ queryKey: ["whatsapp", "lead", conversation.id] }); }, onSuccess: (chat) => {
     setDraft(""); setReply(null); setSendError(""); nearBottom.current = true;
     client.setQueryData<InfiniteData<ApiList<WhatsAppChat>>>(["whatsapp", "chats", conversation.id], (current) => current ? { ...current, pages: current.pages.map((page, index) => index === 0 ? { ...page, list: [chat, ...page.list.filter(({ id }) => id !== chat.id)] } : page) } : current);
     void client.invalidateQueries({ queryKey: ["whatsapp", "chats", conversation.id] }); void client.invalidateQueries({ queryKey: ["whatsapp", "conversations", tenantId] }); void client.invalidateQueries({ queryKey: ["whatsapp", "lead", conversation.id] }); void client.invalidateQueries({ queryKey: ["whatsapp", "unanswered"] });

@@ -12,6 +12,7 @@ export default function RevenueKpiOS({
   lines = [],
   change,
   changeLabel,
+  noComparisonLabel,
   invertChange = false,
   trend,
   info,
@@ -24,6 +25,7 @@ export default function RevenueKpiOS({
   lines?: ReactNode[];
   change?: number | null;
   changeLabel?: string;
+  noComparisonLabel?: string;
   invertChange?: boolean;
   trend?: number[];
   info?: string;
@@ -59,7 +61,7 @@ export default function RevenueKpiOS({
           {change !== undefined && (
             <p className="mt-1 text-xs text-gray-500 dark:text-zinc-400">
               {change === null ? (
-                <span>No comparison{changeLabel ? ` with ${changeLabel}` : ""}</span>
+                <span>{noComparisonLabel ?? `No comparison${changeLabel ? ` with ${changeLabel}` : ""}`}</span>
               ) : (
                 <>
                   <span className={`inline-flex items-center gap-0.5 font-semibold ${good ? "text-hijau" : "text-merah"}`}>

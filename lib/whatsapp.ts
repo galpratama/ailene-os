@@ -9,6 +9,7 @@ export function whatsappResponseTime(seconds: number | null) {
   if (seconds === null) return "—";
   if (seconds < 60) return `${Math.round(seconds)} dtk`;
   if (seconds < 3600) return `${Math.round(seconds / 60)} mnt`;
+  if (seconds >= 86400) return `${(seconds / 86400).toLocaleString("id-ID", { maximumFractionDigits: 1 })} hari`;
   return `${(seconds / 3600).toFixed(1)} jam`;
 }
 

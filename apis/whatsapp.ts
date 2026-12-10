@@ -1,12 +1,9 @@
 import "server-only";
 
 import { callApi, type ApiEnvelope, type ApiList } from "./api";
-import { getSession } from "./session";
-import { STATUS_OK, STATUS_UNAUTHORIZED, STATUS_FORBIDDEN, STATUS_INTERNAL_SERVER_ERROR, isSuccessStatus } from "@/lib/status_code";
-import { cache } from "react";
+import { getSessionToken } from "./session";
 
-export type WhatsAppTenant = { id: string; name: string; slug: string };
-export type WhatsAppUser = { id: string; full_name: string; email: string; tenants: WhatsAppTenant[] };
+export type WhatsAppWorkspace = { id: string; name: string; slug: string; has_active_agent: boolean };
 export type WhatsAppConversation = {
   id: string; tenant_id: string; full_name: string; phone_number: string;
   unread_count: number; last_read_id: string | null; window_expired: boolean;
@@ -35,11 +32,13 @@ export type WhatsAppLead = {
   handler_id: string | null; mode: "ai" | "human"; note: string | null; updated_at: string;
 };
 export type WhatsAppLeadStage = { id: string; key: string; name: string; description: string | null; position: number };
-export type WhatsAppRange = { tenant_id: string; start_date: string; end_date: string };
+export type WhatsAppRange = { start_date: string; end_date: string };
 export type WhatsAppSummary = {
   active_conversation_count: number; new_conversation_count: number; inbound_turn_count: number;
   unanswered_turn_count: number; median_response_seconds: number | null;
   reply_rate_percent: number; within_target_percent: number;
+  replied_turn_count: number; unanswered_conversation_count: number; within_target_count: number;
+  p90_response_seconds: number | null;
 };
 export type WhatsAppVolumeRow = { date: string; conversation_count: number; new_conversation_count: number; returning_conversation_count: number };
 export type WhatsAppUnanswered = {
@@ -47,104 +46,51 @@ export type WhatsAppUnanswered = {
   first_unanswered_at: string; waiting_hours: number; unanswered_turn_count: number;
 };
 
+export type WhatsAppDaily = WhatsAppVolumeRow & {
+  inbound_message_count: number; outbound_message_count: number;
+  inbound_turn_count: number; replied_turn_count: number;
+  median_response_seconds: number | null; p90_response_seconds: number | null;
+  within_target_count: number; within_target_percent: number;
+};
+export type WhatsAppHeatmapCell = { day_of_week: number; hour: number; inbound_message_count: number; outbound_message_count: number };
+export type WhatsAppStageCount = { stage_id: string | null; stage_name: string; conversation_count: number; mode_ai_count: number; mode_human_count: number };
 export type WhatsAppAnalyticsData = {
-  summary: ApiEnvelope<WhatsAppSummary>;
-  volume: ApiEnvelope<{ list: WhatsAppVolumeRow[] }>;
-  unanswered: ApiEnvelope<ApiList<WhatsAppUnanswered>>;
+  start_date: string; end_date: string; timezone: string; target_seconds: number; updated_at: string;
+  summary: WhatsAppSummary; previous: WhatsAppSummary;
+  daily: WhatsAppDaily[]; heatmap: WhatsAppHeatmapCell[]; stages: WhatsAppStageCount[];
+  unanswered: ApiList<WhatsAppUnanswered>;
 };
 
-async function request<T>(path: string, token: string, body?: unknown): Promise<ApiEnvelope<T>> {
-  const baseUrl = process.env.WHATSAPP_BASE_URL;
-  if (!baseUrl) return { status: STATUS_INTERNAL_SERVER_ERROR, message: "Koneksi WhatsApp belum dikonfigurasi. Hubungi administrator." };
-  try {
-    return await callApi<T>(`/api/v1/${path}`, { baseUrl, token, body });
-  } catch {
-    return { status: STATUS_INTERNAL_SERVER_ERROR, message: "API WhatsApp tidak dapat dihubungi. Silakan coba lagi." };
-  }
+export async function getWhatsAppWorkspace(): Promise<ApiEnvelope<WhatsAppWorkspace>> {
+  return callApi("/api/v2/whatsapp/workspace", { token: await getSessionToken() });
 }
-
-async function whatsappCredentials(): Promise<{ token: string } | { failure: ApiEnvelope<never> }> {
-  const { user, error } = await getSession();
-  if (error) return { failure: { status: STATUS_INTERNAL_SERVER_ERROR, message: error } };
-  if (!user) return { failure: { status: STATUS_UNAUTHORIZED, message: "Sesi OS berakhir. Silakan masuk kembali." } };
-  const token = process.env.WHATSAPP_JWT?.trim();
-  if (!token) return { failure: { status: STATUS_UNAUTHORIZED, message: "JWT WhatsApp belum dikonfigurasi. Hubungi administrator." } };
-  return { token };
-}
-
-// Workspace dan analytics memerlukan profil tenant; endpoint inbox sendiri memverifikasi JWT pada setiap request.
-const whatsappIdentity = cache(async (): Promise<{ token?: string; result: ApiEnvelope<WhatsAppUser> }> => {
-  const credentials = await whatsappCredentials();
-  if ("failure" in credentials) return { result: credentials.failure };
-  const result = await request<WhatsAppUser>("auth/check-session", credentials.token);
-  if (!isSuccessStatus(result.status) || !result.data) return { result };
-  const tenants = result.data.tenants.filter(({ name, slug }) => slug.trim().toLowerCase() === "ailene" || name.trim().toLowerCase() === "ailene");
-  return { token: credentials.token, result: { ...result, data: { ...result.data, tenants } } };
-});
-
-export async function getWhatsAppSession(): Promise<ApiEnvelope<WhatsAppUser>> {
-  return (await whatsappIdentity()).result;
-}
-
-async function inbox<T>(path: string, body: unknown): Promise<ApiEnvelope<T>> {
-  const credentials = await whatsappCredentials();
-  if ("failure" in credentials) return credentials.failure;
-  return request<T>(path, credentials.token, body);
-}
-
-async function statsAccess(range: WhatsAppRange): Promise<{ secret: string } | { failure: ApiEnvelope<never> }> {
-  const session = await getWhatsAppSession();
-  if (!isSuccessStatus(session.status) || !session.data) return { failure: { ...session, data: undefined } };
-  if (!session.data.tenants.some(({ id }) => id === range.tenant_id)) {
-    return { failure: { status: STATUS_FORBIDDEN, message: "Anda tidak memiliki akses ke workspace ini." } };
-  }
-  const secret = process.env.WHATSAPP_CLIENT_SECRET;
-  if (!secret) return { failure: { status: STATUS_INTERNAL_SERVER_ERROR, message: "Koneksi analytics WhatsApp belum dikonfigurasi. Hubungi administrator." } };
-  return { secret };
-}
-
-async function stats<T>(path: string, range: WhatsAppRange, extra: object = {}): Promise<ApiEnvelope<T>> {
-  const access = await statsAccess(range);
-  if ("failure" in access) return access.failure;
-  return request<T>(`stats/${path}`, access.secret, { ...range, timezone: "Asia/Jakarta", ...extra });
-}
-
 export async function getWhatsAppAnalytics(range: WhatsAppRange): Promise<ApiEnvelope<WhatsAppAnalyticsData>> {
-  const access = await statsAccess(range);
-  if ("failure" in access) return access.failure;
-  const body = { ...range, timezone: "Asia/Jakarta" };
-  const [summary, volume, unanswered] = await Promise.all([
-    request<WhatsAppSummary>("stats/summary", access.secret, body),
-    request<{ list: WhatsAppVolumeRow[] }>("stats/chats-volume", access.secret, body),
-    request<ApiList<WhatsAppUnanswered>>("stats/unanswered", access.secret, { ...body, page: 1, page_size: 20 }),
-  ]);
-  return { status: STATUS_OK, data: { summary, volume, unanswered } };
+  return callApi("/api/v2/whatsapp/analytics", { token: await getSessionToken(), body: { start_date: range.start_date, end_date: range.end_date } });
 }
-
-export function listWhatsAppConversations(tenantId: string, page = 1, search = "") {
-  return inbox<WhatsAppConversationPage>("whatsapp/conversations", { tenant_id: tenantId, page, page_size: 30, ...(search.trim() ? { search: search.trim() } : {}) });
+export async function getWhatsAppUnanswered(range: WhatsAppRange, page = 1): Promise<ApiEnvelope<ApiList<WhatsAppUnanswered>>> {
+  return callApi("/api/v2/whatsapp/analytics/unanswered", { token: await getSessionToken(), body: { start_date: range.start_date, end_date: range.end_date, page, page_size: 20 } });
 }
-export function listWhatsAppChats(conversationId: string, page = 1) {
-  return inbox<ApiList<WhatsAppChat>>("whatsapp/chats", { conv_id: conversationId, page, page_size: 50 });
+export async function listWhatsAppConversations(page = 1, keyword = ""): Promise<ApiEnvelope<WhatsAppConversationPage>> {
+  return callApi("/api/v2/whatsapp/conversations", { token: await getSessionToken(), body: { page, page_size: 30, ...(keyword.trim() ? { keyword: keyword.trim() } : {}) } });
 }
-export function markWhatsAppRead(conversationId: string) {
-  return inbox<{ id: string; last_read_id: string | null; unread_count: number }>("whatsapp/update/conversation-as-read", { conv_id: conversationId });
+export async function listWhatsAppChats(conversationId: string, page = 1): Promise<ApiEnvelope<ApiList<WhatsAppChat>>> {
+  return callApi("/api/v2/whatsapp/chats", { token: await getSessionToken(), body: { conv_id: conversationId, page, page_size: 50 } });
 }
-export function sendWhatsAppMessage(conversationId: string, message: string, replyToId?: string) {
-  return inbox<WhatsAppChat>("whatsapp/send", { conv_id: conversationId, message, ...(replyToId ? { reply_to_id: replyToId } : {}) });
+export async function markWhatsAppRead(conversationId: string): Promise<ApiEnvelope<{ id: string; last_read_id: string | null; unread_count: number }>> {
+  return callApi("/api/v2/whatsapp/read", { token: await getSessionToken(), body: { conv_id: conversationId } });
 }
-export function getWhatsAppLead(conversationId: string) {
-  return inbox<WhatsAppLead>("leads/details", { conv_id: conversationId });
+export async function sendWhatsAppMessage(conversationId: string, message: string, replyToId?: string): Promise<ApiEnvelope<WhatsAppChat>> {
+  return callApi("/api/v2/whatsapp/send", { token: await getSessionToken(), timeoutMs: 30_000, body: { conv_id: conversationId, message, ...(replyToId ? { reply_to_id: replyToId } : {}) } });
 }
-export function changeWhatsAppMode(conversationId: string, mode: WhatsAppLead["mode"]) {
-  return inbox<Omit<WhatsAppLead, "stage_name" | "stage_desc">>("leads/change-mode", { conv_id: conversationId, mode });
+export async function getWhatsAppLead(conversationId: string): Promise<ApiEnvelope<WhatsAppLead>> {
+  return callApi("/api/v2/whatsapp/leads/details", { token: await getSessionToken(), body: { conv_id: conversationId } });
 }
-export function updateWhatsAppLead(conversationId: string, changes: { stage_id?: string | null; note?: string | null }) {
-  return inbox<WhatsAppLead>("leads/update", { conv_id: conversationId, ...changes });
+export async function changeWhatsAppMode(conversationId: string, mode: WhatsAppLead["mode"]): Promise<ApiEnvelope<WhatsAppLead>> {
+  return callApi("/api/v2/whatsapp/leads/change-mode", { token: await getSessionToken(), body: { conv_id: conversationId, mode } });
 }
-export function listWhatsAppLeadStages(tenantId: string, page = 1) {
-  return inbox<ApiList<WhatsAppLeadStage>>("lead-stages", { tenant_id: tenantId, page, page_size: 100 });
+export async function updateWhatsAppLead(conversationId: string, changes: { stage_id?: string | null; note?: string | null }): Promise<ApiEnvelope<WhatsAppLead>> {
+  return callApi("/api/v2/whatsapp/leads/update", { token: await getSessionToken(), body: { conv_id: conversationId, ...changes } });
 }
-export function getWhatsAppSummary(range: WhatsAppRange) { return stats<WhatsAppSummary>("summary", range); }
-export function getWhatsAppVolume(range: WhatsAppRange) { return stats<{ list: WhatsAppVolumeRow[] }>("chats-volume", range); }
-export function getWhatsAppUnanswered(range: WhatsAppRange, page = 1) { return stats<ApiList<WhatsAppUnanswered>>("unanswered", range, { page, page_size: 20 }); }
+export async function listWhatsAppLeadStages(page = 1): Promise<ApiEnvelope<ApiList<WhatsAppLeadStage>>> {
+  return callApi("/api/v2/whatsapp/lead-stages", { token: await getSessionToken(), body: { page, page_size: 100 } });
+}

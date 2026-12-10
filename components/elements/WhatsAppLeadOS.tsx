@@ -32,7 +32,7 @@ function LeadEditor({ lead, tenantId, onSaved }: { lead: WhatsAppLead; tenantId:
   const stages = useQuery({ queryKey: ["whatsapp", "stages", tenantId], queryFn: async () => {
     const result: WhatsAppLeadStage[] = [];
     let page = 1;
-    while (true) { const data = requireApiData(await listWhatsAppLeadStages(tenantId, page)); result.push(...data.list); if (page >= data.metapaging.total_page) break; page++; }
+    while (true) { const data = requireApiData(await listWhatsAppLeadStages(page)); result.push(...data.list); if (page >= data.metapaging.total_page) break; page++; }
     return result;
   } });
   const save = useMutation({ mutationFn: async () => requireApiData(await updateWhatsAppLead(lead.conv_id, { ...(stage !== lead.stage_id ? { stage_id: stage } : {}), ...(note !== (lead.note ?? "") ? { note: note || null } : {}) })), onError: (error) => showErrorToast(error), onSuccess: () => { void client.invalidateQueries({ queryKey: ["whatsapp", "lead", lead.conv_id] }); void client.invalidateQueries({ queryKey: ["whatsapp", "conversations", tenantId] }); onSaved(); } });
