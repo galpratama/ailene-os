@@ -1,6 +1,7 @@
 "use client";
 
 import AppButton from "@/components/buttons/AppButton";
+import TaskSubtasksOS from "@/components/static-sections/TaskSubtasksOS";
 import AppInput from "@/components/fields/AppInput";
 import AppSelect from "@/components/fields/AppSelect";
 import AppTextArea from "@/components/fields/AppTextArea";
@@ -219,6 +220,7 @@ export default function EditTaskFormOS({
               onChange={(v) => setAssigneeId((v as string) ?? "")}
               options={assigneeOptions}
             />
+            <TaskSubtasksOS key={task.id} task={task} />
           </div>
 
           <div className="sticky bottom-0 flex gap-3 border-t border-line-soft bg-white px-6 py-4 dark:bg-zinc-900">
@@ -265,7 +267,7 @@ export default function EditTaskFormOS({
       onClose={() => setIsConfirmingDelete(false)}
       onConfirm={handleConfirmDelete}
       title="Delete this task?"
-      message={task ? `Delete “${task.name}”? This can't be undone.` : ""}
+      message={task ? `Delete “${task.name}” and all its subtasks? This can't be undone.` : ""}
       confirmLabel="Delete"
       destructive
       isPending={deleteMutation.isPending}

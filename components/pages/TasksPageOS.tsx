@@ -9,6 +9,7 @@ import AppFilterMenu, { AppFilterChips } from "@/components/fields/AppFilterMenu
 import AppInput from "@/components/fields/AppInput";
 import CreateTaskFormOS from "@/components/forms/CreateTaskFormOS";
 import EditTaskFormOS from "@/components/forms/EditTaskFormOS";
+import SubtaskProgressOS from "@/components/elements/SubtaskProgressOS";
 import PriorityLabel from "@/components/labels/PriorityLabel";
 import PageHeaderOS from "@/components/navigations/PageHeaderOS";
 import TaskTableOS from "@/components/static-sections/TaskTableOS";
@@ -271,6 +272,7 @@ export default function TasksPageOS({
                       <p className="text-sm font-semibold text-gray-900 dark:text-zinc-100 line-clamp-3">
                         {task.name}
                       </p>
+                      <SubtaskProgressOS task={task} />
                       <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
                           <PriorityLabel priority={task.priority} />

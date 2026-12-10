@@ -30,7 +30,41 @@ export type TaskData = {
   done_at: string | null;
   created_at: string;
   updated_at: string;
+  subtask_count: number;
+  subtask_completed_count: number;
 };
+
+export type SubtaskData = {
+  id: number;
+  task_id: number;
+  name: string;
+  is_completed: boolean;
+  created_at: string;
+  updated_at: string;
+};
+
+export type UpdateSubtaskPayload = {
+  task_id: number;
+  id: number;
+  name?: string;
+  is_completed?: boolean;
+};
+
+export async function listSubtasks(options: { task_id: number; page?: number; page_size?: number }): Promise<ApiEnvelope<ApiList<SubtaskData>>> {
+  return callApi("/api/v2/tasks/subtasks", { token: await getSessionToken(), body: options });
+}
+
+export async function createSubtask(payload: { task_id: number; name: string }): Promise<ApiEnvelope<SubtaskData>> {
+  return callApi("/api/v2/tasks/subtasks/create", { token: await getSessionToken(), body: payload });
+}
+
+export async function updateSubtask(payload: UpdateSubtaskPayload): Promise<ApiEnvelope<SubtaskData>> {
+  return callApi("/api/v2/tasks/subtasks/update", { token: await getSessionToken(), body: payload });
+}
+
+export async function deleteSubtask(payload: { task_id: number; id: number }): Promise<ApiEnvelope<null>> {
+  return callApi("/api/v2/tasks/subtasks/delete", { token: await getSessionToken(), body: payload });
+}
 
 export type ListTasksOptions = {
   keyword?: string;

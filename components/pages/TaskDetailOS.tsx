@@ -2,6 +2,7 @@
 
 import AppButton from "@/components/buttons/AppButton";
 import EditTaskFormOS from "@/components/forms/EditTaskFormOS";
+import TaskSubtasksOS from "@/components/static-sections/TaskSubtasksOS";
 import { editStatusOptions } from "@/components/forms/CreateTaskFormOS";
 import TaskStatusLabel from "@/components/labels/TaskStatusLabel";
 import PriorityLabel from "@/components/labels/PriorityLabel";
@@ -174,6 +175,8 @@ export default function TaskDetailOS({
               </p>
             )}
           </div>
+
+          <TaskSubtasksOS key={task.id} task={task} />
 
           <div className="border-t border-line-soft pt-4">
             <p className="text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-zinc-500">

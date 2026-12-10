@@ -1,6 +1,7 @@
 "use client";
 
 import TaskAssigneeAvatarOS from "@/components/elements/TaskAssigneeAvatarOS";
+import SubtaskProgressOS from "@/components/elements/SubtaskProgressOS";
 import PriorityLabel from "@/components/labels/PriorityLabel";
 import TaskStatusLabel from "@/components/labels/TaskStatusLabel";
 import type { TaskData } from "@/apis/tasks";
@@ -53,7 +54,10 @@ export default function TaskTableOS({
                   className="cursor-pointer border-b border-line-soft last:border-0 hover:bg-gray-50 dark:hover:bg-zinc-800/50"
                 >
                   <td className="px-5 py-3.5 font-semibold text-gray-900 dark:text-zinc-100">
-                    {task.name}
+                    <span className="flex flex-col items-start gap-1">
+                      {task.name}
+                      <SubtaskProgressOS task={task} />
+                    </span>
                   </td>
                   <td className="px-5 py-3.5">
                     <TaskStatusLabel status={task.status} />

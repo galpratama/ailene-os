@@ -98,6 +98,11 @@ import {
   getTaskDetails as getTaskDetailsApi,
   listTasks as listTasksApi,
   updateTask as updateTaskApi,
+  listSubtasks as listSubtasksApi,
+  createSubtask as createSubtaskApi,
+  updateSubtask as updateSubtaskApi,
+  deleteSubtask as deleteSubtaskApi,
+  type UpdateSubtaskPayload,
   type CreateTaskPayload,
   type ListTasksOptions,
   type UpdateTaskPayload,
@@ -541,6 +546,22 @@ export async function updateTask(payload: UpdateTaskPayload) {
 
 export async function deleteTask(id: number) {
   return deleteTaskApi(id);
+}
+
+export async function listSubtasks(options: { task_id: number; page?: number; page_size?: number }) {
+  return listSubtasksApi(options);
+}
+
+export async function createSubtask(payload: { task_id: number; name: string }) {
+  return createSubtaskApi(payload);
+}
+
+export async function updateSubtask(payload: UpdateSubtaskPayload) {
+  return updateSubtaskApi(payload);
+}
+
+export async function deleteSubtask(payload: { task_id: number; id: number }) {
+  return deleteSubtaskApi(payload);
 }
 
 export async function getTrackingOverview(payload: TrackingPeriodPayload) {
