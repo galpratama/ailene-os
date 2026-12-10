@@ -57,7 +57,7 @@ async function request<T>(path: string, token: string, body?: unknown): Promise<
   }
 }
 
-// Kredensial tetap di server; setiap action memeriksa kedua sesi dan pemilik JWT.
+// Semua user OS yang login memakai sesi WhatsApp bersama; kedua sesi tetap diverifikasi di server.
 const whatsappIdentity = cache(async (): Promise<{ token?: string; result: ApiEnvelope<WhatsAppUser> }> => {
   const { user, error } = await getSession();
   if (error) return { result: { status: STATUS_INTERNAL_SERVER_ERROR, message: error } };
@@ -66,9 +66,6 @@ const whatsappIdentity = cache(async (): Promise<{ token?: string; result: ApiEn
   if (!token) return { result: { status: STATUS_UNAUTHORIZED, message: "JWT WhatsApp belum dikonfigurasi. Hubungi administrator." } };
   const result = await request<WhatsAppUser>("auth/check-session", token);
   if (!isSuccessStatus(result.status) || !result.data) return { result };
-  if (result.data.email.trim().toLowerCase() !== user.email.trim().toLowerCase()) {
-    return { result: { status: STATUS_FORBIDDEN, message: "JWT WhatsApp bukan milik akun OS yang sedang login. Gunakan akun OS dengan email yang sama." } };
-  }
   return { token, result };
 });
 
