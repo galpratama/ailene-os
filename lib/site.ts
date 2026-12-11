@@ -5,6 +5,7 @@ export const SITE_URL =
     : "https://biz.ailene.id";
 
 export const WHATSAPP_URL = "https://wa.me/6285110545698";
+export const ARTICLE_WHATSAPP_URL = "https://wa.me/6281299579777";
 
 export const siteProfile = {
   name: "Ailene",

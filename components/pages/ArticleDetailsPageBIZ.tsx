@@ -12,7 +12,7 @@ import { articleURL, formatArticleDate, slugify } from "@/lib/article";
 import { splitArticleForPromotions } from "@/lib/article-promotions";
 import { attributionQueryString } from "@/lib/attribution";
 import { V2_FORM_FIELDS_ANCHOR } from "@/lib/biz-home-v2";
-import { WHATSAPP_URL } from "@/lib/site";
+import { ARTICLE_WHATSAPP_URL } from "@/lib/site";
 import { IconBrandWhatsapp } from "@tabler/icons-react";
 import { ArrowLeft, ArrowUpRight, Clock } from "lucide-react";
 import { Inter } from "next/font/google";
@@ -141,7 +141,7 @@ export default function ArticleDetailsPageBIZ({ article, related, searchParams =
               <div className="mt-8 rounded-2xl bg-biz-forest p-6 text-white">
                 <p className="text-xl leading-snug font-medium tracking-[-0.035em]">Bawa AI ke pekerjaan tim Anda.</p>
                 <p className="mt-3 text-sm leading-[1.7] text-white/75">Bahas kebutuhan training dan adopsi AI bersama Ailene.</p>
-                <AppButton variant="lime" size="cta" href={WHATSAPP_URL} className="mt-5 w-full justify-center">
+                <AppButton variant="lime" size="cta" href={ARTICLE_WHATSAPP_URL} className="mt-5 w-full justify-center">
                   <IconBrandWhatsapp size={17} aria-hidden="true" /> Konsultasi gratis
                 </AppButton>
               </div>

@@ -3,7 +3,7 @@
 import AppButton from "@/components/buttons/AppButton";
 import ArticleAdoptionVisualBIZ from "@/components/elements/ArticleAdoptionVisualBIZ";
 import { plusJakarta } from "@/lib/biz-fonts";
-import { WHATSAPP_URL } from "@/lib/site";
+import { ARTICLE_WHATSAPP_URL } from "@/lib/site";
 import { ArrowUpRight, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
@@ -103,7 +103,7 @@ export default function ArticleConsultationPopupBIZ() {
           <p className="text-[10px] font-bold tracking-[0.16em] text-biz-forest-light uppercase">Langkah berikutnya untuk tim Anda</p>
           <h2 id="article-consultation-title" className="mt-4 text-[clamp(1.9rem,4vw,2.5rem)] leading-[1.05] font-semibold tracking-[-0.055em]">Bacaan bagus.<br />Langkah nyata,<br /><span className="text-biz-forest-light">lebih bagus.</span></h2>
           <p id="article-consultation-description" className="mt-5 text-sm leading-relaxed text-biz-copy">Punya ide untuk tim Anda? Ceritakan tantangannya. Kita bahas pelatihan dan langkah adopsi AI yang paling relevan.</p>
-          <AppButton href={WHATSAPP_URL} trackPlacement="article_popup" variant="forest" size="cta" onClick={() => setIsOpen(false)} className="mt-7 w-full">Yuk, bahas di WhatsApp <ArrowUpRight size={17} aria-hidden="true" /></AppButton>
+          <AppButton href={ARTICLE_WHATSAPP_URL} trackPlacement="article_popup" variant="forest" size="cta" onClick={() => setIsOpen(false)} className="mt-7 w-full">Yuk, bahas di WhatsApp <ArrowUpRight size={17} aria-hidden="true" /></AppButton>
           <AppButton type="button" variant="ghostBiz" size="cta" className="mt-2 w-full text-sm" onClick={() => setIsOpen(false)}>Lanjut baca dulu</AppButton>
           <p className="mt-4 text-center text-[11px] text-biz-muted">Mulai dari percakapan. Tanpa komitmen.</p>
         </div>
