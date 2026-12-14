@@ -32,19 +32,26 @@ export default function SheetOS({
   useEffect(() => {
     if (!isOpen) return;
     document.body.style.overflow = "hidden";
+    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") onClose(); };
+    window.addEventListener("keydown", closeOnEscape);
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", closeOnEscape);
     };
-  }, [isOpen]);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
   return (
     <div
+      role="presentation"
       className="fixed inset-0 z-50 flex justify-end bg-black/30"
       onClick={onClose}
     >
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
         className={`relative flex h-full w-full ${extraWide ? "max-w-5xl" : wide ? "max-w-md lg:max-w-[33.333vw]" : "max-w-md"} flex-col bg-white border-l border-line shadow-xl dark:bg-zinc-900`}
         onClick={(e) => e.stopPropagation()}
       >

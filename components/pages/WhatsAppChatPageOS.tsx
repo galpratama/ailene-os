@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useInfiniteQuery, useMutation, useQueryClient, type InfiniteData } from "@tanstack/react-query";
 import type { ApiList } from "@/apis/api";
 import { useSearchParams } from "next/navigation";
@@ -19,11 +19,11 @@ import WhatsAppMessageOS from "@/components/elements/WhatsAppMessageOS";
 import WhatsAppMessageStatusOS from "@/components/elements/WhatsAppMessageStatusOS";
 import WhatsAppLeadOS from "@/components/elements/WhatsAppLeadOS";
 import WhatsAppModeLabelOS from "@/components/labels/WhatsAppModeLabelOS";
+import SheetOS from "@/components/modals/SheetOS";
 import { ArrowDown, ArrowLeft, Clock3, Loader2, MessagesSquare, PanelRight, RefreshCw, Reply, Search, SendHorizontal, X } from "lucide-react";
 
 const MESSAGE_LIMIT = 4096;
 const GROUP_GAP_MS = 5 * 60_000;
-const WIDE_QUERY = "(min-width: 96rem)";
 
 function unique<T extends { id: string }>(items: T[]) { return [...new Map(items.map((item) => [item.id, item])).values()]; }
 function dayLabel(value: string) {
@@ -135,7 +135,7 @@ function ChatWindow({ tenantId, conversation, hasActiveAgent, enabled, onBack }:
   const initialScroll = useRef(true);
   const nearBottom = useRef(true);
   const [showJump, setShowJump] = useState(false);
-  const [info, setInfo] = useState<boolean | null>(null);
+  const [detailOpen, setDetailOpen] = useState(false);
   const [draft, setDraft] = useState("");
   const [reply, setReply] = useState<WhatsAppChat | null>(null);
   const [sendError, setSendError] = useState("");
@@ -168,9 +168,8 @@ function ChatWindow({ tenantId, conversation, hasActiveAgent, enabled, onBack }:
     void client.invalidateQueries({ queryKey: ["whatsapp", "analytics"] });
   } });
   function submit() { if (!draft.trim() || draft.length > MESSAGE_LIMIT || send.isPending || conversation.window_expired) return; setSendError(""); send.mutate({ message: draft.trim(), replyId: reply?.id }); }
+  const closeDetail = useCallback(() => setDetailOpen(false), []);
   function jumpToBottom() { const element = scroller.current; if (element) element.scrollTo({ top: element.scrollHeight, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
-  function toggleInfo() { setInfo((current) => !(current ?? window.matchMedia(WIDE_QUERY).matches)); }
-  const infoOpen = info === null ? "hidden 2xl:flex" : info ? "flex" : "hidden";
 
   return <>
     <section aria-label={`Percakapan dengan ${name}`} className="flex min-h-0 min-w-0 flex-1 flex-col">
@@ -179,7 +178,7 @@ function ChatWindow({ tenantId, conversation, hasActiveAgent, enabled, onBack }:
         <WhatsAppAvatarOS name={name} />
         <div className="min-w-0 flex-1"><h2 className="truncate text-sm font-semibold">{name}</h2><p className="truncate text-xs tabular-nums text-gray-500 dark:text-zinc-400">+{conversation.phone_number.replace(/^\+/, "")}{lead.data?.stage_name && <> · {lead.data.stage_name}</>}</p></div>
         {lead.data && <span className="hidden sm:inline-flex"><WhatsAppModeLabelOS mode={lead.data.mode} /></span>}
-        <AppButton variant={info ? "outline" : "secondary"} size="icon" aria-label="Info kontak" title="Info kontak" aria-pressed={info ?? undefined} onClick={toggleInfo}><PanelRight size={16} /></AppButton>
+        <AppButton variant="outline" size="sm" aria-haspopup="dialog" onClick={() => setDetailOpen(true)}><PanelRight size={14} /><span className="hidden sm:inline">Detail lead</span></AppButton>
       </header>
       <div className="relative min-h-0 flex-1">
         <div ref={scroller} role="log" aria-label="Pesan WhatsApp" className="h-full overflow-y-auto bg-dashboard-bg bg-[radial-gradient(var(--dashboard-border)_1px,transparent_1px)] bg-size-[20px_20px] px-3 pb-4 pt-2 sm:px-6 dark:bg-background" onScroll={(event) => { const element = event.currentTarget; nearBottom.current = element.scrollHeight - element.scrollTop - element.clientHeight < 100; if (showJump === nearBottom.current) setShowJump(!nearBottom.current); }}>
@@ -212,9 +211,9 @@ function ChatWindow({ tenantId, conversation, hasActiveAgent, enabled, onBack }:
         <div className="flex items-center justify-between gap-3 px-1 text-[11px] text-gray-500 dark:text-zinc-400"><p><kbd className="font-sans font-semibold">Enter</kbd> kirim · <kbd className="font-sans font-semibold">Shift+Enter</kbd> baris baru<span className="hidden sm:inline"> · Balasan manual mengalihkan percakapan ke mode manual</span></p>{draft.length > MESSAGE_LIMIT - 600 && <span className={`shrink-0 tabular-nums ${draft.length >= MESSAGE_LIMIT ? "text-merah" : ""}`}>{draft.length.toLocaleString("id-ID")} / {MESSAGE_LIMIT.toLocaleString("id-ID")}</span>}</div>
       </form>
     </section>
-    <aside aria-label="Info kontak" className={`${infoOpen} absolute inset-y-0 right-0 z-20 w-80 max-w-full flex-col border-l border-line bg-card-bg shadow-xl 2xl:static 2xl:z-auto 2xl:shadow-none`}>
-      <WhatsAppLeadOS tenantId={tenantId} conversation={conversation} hasActiveAgent={hasActiveAgent} onClose={() => setInfo(false)} />
-    </aside>
+    <SheetOS title="Detail lead" description={`${name} · +${conversation.phone_number.replace(/^\+/, "")}`} isOpen={detailOpen} onClose={closeDetail}>
+      <WhatsAppLeadOS tenantId={tenantId} conversation={conversation} hasActiveAgent={hasActiveAgent} />
+    </SheetOS>
   </>;
 }
 

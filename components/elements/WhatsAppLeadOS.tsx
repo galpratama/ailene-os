@@ -13,29 +13,29 @@ import AppTextArea from "@/components/fields/AppTextArea";
 import WhatsAppAvatarOS from "@/components/elements/WhatsAppAvatarOS";
 import WhatsAppModeLabelOS from "@/components/labels/WhatsAppModeLabelOS";
 import WhatsAppErrorOS from "@/components/elements/WhatsAppErrorOS";
-import { Bot, Clock3, Hand, Loader2, Phone, Save, X } from "lucide-react";
+import WhatsAppSalesLinkOS from "@/components/elements/WhatsAppSalesLinkOS";
+import { Bot, Clock3, Hand, Loader2, Phone, Save } from "lucide-react";
 
-// Contact side panel of the chat: who this is, who replies (AI or staff), and the lead's stage and note.
-export default function WhatsAppLeadOS({ tenantId, conversation, hasActiveAgent, onClose }: { tenantId: string; conversation: WhatsAppConversation; hasActiveAgent: boolean; onClose: () => void }) {
+// Lead detail sheet of the chat: who this is, who replies (AI or staff), the linked OS lead, and the WhatsApp stage and note.
+export default function WhatsAppLeadOS({ tenantId, conversation, hasActiveAgent }: { tenantId: string; conversation: WhatsAppConversation; hasActiveAgent: boolean }) {
   const { lead: query, mode } = useWhatsAppLead(tenantId, conversation.id);
   const name = conversation.full_name || conversation.phone_number;
-  return <div className="flex h-full min-h-0 flex-col">
-    <div className="flex shrink-0 items-center justify-between border-b border-line-soft px-4 py-3"><h3 className="text-sm font-semibold">Info kontak</h3><AppButton variant="secondary" size="iconSm" aria-label="Tutup info kontak" onClick={onClose}><X size={15} /></AppButton></div>
-    <div className="min-h-0 flex-1 space-y-5 overflow-y-auto p-4">
-      <div className="flex flex-col items-center gap-2 text-center">
-        <WhatsAppAvatarOS name={name} size="lg" />
-        <div className="min-w-0 max-w-full"><p className="truncate font-heading text-base font-semibold">{name}</p><p className="mt-0.5 inline-flex items-center gap-1 text-xs tabular-nums text-gray-500 dark:text-zinc-400"><Phone size={12} aria-hidden="true" />+{conversation.phone_number.replace(/^\+/, "")}</p></div>
-        <p className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium ${conversation.window_expired ? "bg-kuning-t text-rating dark:bg-yellow-950/40" : "bg-hijau-t text-claude dark:bg-claude/20 dark:text-lime-bright"}`}><Clock3 size={11} aria-hidden="true" />{conversation.window_expired ? "Jendela 24 jam berakhir" : "Jendela balasan terbuka"}</p>
-      </div>
-      {query.isPending ? <div role="status" aria-label="Memuat detail lead" className="space-y-3"><span className="block h-24 animate-pulse rounded-xl bg-line-soft motion-reduce:animate-none" /><span className="block h-40 animate-pulse rounded-xl bg-line-soft motion-reduce:animate-none" /></div> : query.isError ? <WhatsAppErrorOS error={query.error} onRetry={() => void query.refetch()} /> : <>
-        <section aria-labelledby="wa-mode-title" className="space-y-3 rounded-xl border border-line p-3.5">
-          <div className="flex items-center justify-between gap-2"><h4 id="wa-mode-title" className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-zinc-400">Mode balasan</h4><WhatsAppModeLabelOS mode={query.data.mode} /></div>
-          <p className="text-xs leading-relaxed text-gray-500 dark:text-zinc-400">{query.data.mode === "ai" ? "AI agent membalas pesan baru otomatis. Ambil alih untuk membalas sendiri." : hasActiveAgent ? "Tim membalas manual. Kembalikan ke AI agar pesan baru dijawab otomatis." : "Tim membalas manual. Belum ada AI agent aktif di workspace ini."}</p>
-          <AppButton variant={query.data.mode === "ai" ? "black" : "outline"} size="sm" className="w-full justify-center" disabled={mode.isPending || (query.data.mode === "human" && !hasActiveAgent)} title={!hasActiveAgent && query.data.mode === "human" ? "Workspace belum memiliki AI agent aktif" : undefined} onClick={() => mode.mutate(query.data.mode === "ai" ? "human" : "ai")}>{mode.isPending ? <Loader2 size={14} className="animate-spin" /> : query.data.mode === "ai" ? <Hand size={14} /> : <Bot size={14} />}{query.data.mode === "ai" ? "Ambil alih percakapan" : "Kembalikan ke AI"}</AppButton>
-        </section>
-        <LeadEditor key={query.data.updated_at} lead={query.data} tenantId={tenantId} />
-      </>}
+  return <div className="min-h-0 flex-1 space-y-5 overflow-y-auto px-6 py-5">
+    <div className="flex items-center gap-3">
+      <WhatsAppAvatarOS name={name} size="lg" />
+      <div className="min-w-0 flex-1"><p className="truncate font-heading text-base font-semibold">{name}</p><p className="mt-0.5 inline-flex items-center gap-1 text-xs tabular-nums text-gray-500 dark:text-zinc-400"><Phone size={12} aria-hidden="true" />+{conversation.phone_number.replace(/^\+/, "")}</p></div>
+      <p className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium ${conversation.window_expired ? "bg-kuning-t text-rating dark:bg-yellow-950/40" : "bg-hijau-t text-claude dark:bg-claude/20 dark:text-lime-bright"}`}><Clock3 size={11} aria-hidden="true" />{conversation.window_expired ? "Jendela 24 jam berakhir" : "Jendela terbuka"}</p>
     </div>
+    <WhatsAppSalesLinkOS conversationId={conversation.id} />
+    <hr className="border-line-soft" />
+    {query.isPending ? <div role="status" aria-label="Memuat detail lead" className="space-y-3"><span className="block h-24 animate-pulse rounded-xl bg-line-soft motion-reduce:animate-none" /><span className="block h-40 animate-pulse rounded-xl bg-line-soft motion-reduce:animate-none" /></div> : query.isError ? <WhatsAppErrorOS error={query.error} onRetry={() => void query.refetch()} /> : <>
+      <section aria-labelledby="wa-mode-title" className="space-y-3 rounded-xl border border-line p-3.5">
+        <div className="flex items-center justify-between gap-2"><h3 id="wa-mode-title" className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-zinc-400">Mode balasan</h3><WhatsAppModeLabelOS mode={query.data.mode} /></div>
+        <p className="text-xs leading-relaxed text-gray-500 dark:text-zinc-400">{query.data.mode === "ai" ? "AI agent membalas pesan baru otomatis. Ambil alih untuk membalas sendiri." : hasActiveAgent ? "Tim membalas manual. Kembalikan ke AI agar pesan baru dijawab otomatis." : "Tim membalas manual. Belum ada AI agent aktif di workspace ini."}</p>
+        <AppButton variant={query.data.mode === "ai" ? "black" : "outline"} size="sm" className="w-full justify-center" disabled={mode.isPending || (query.data.mode === "human" && !hasActiveAgent)} title={!hasActiveAgent && query.data.mode === "human" ? "Workspace belum memiliki AI agent aktif" : undefined} onClick={() => mode.mutate(query.data.mode === "ai" ? "human" : "ai")}>{mode.isPending ? <Loader2 size={14} className="animate-spin" /> : query.data.mode === "ai" ? <Hand size={14} /> : <Bot size={14} />}{query.data.mode === "ai" ? "Ambil alih percakapan" : "Kembalikan ke AI"}</AppButton>
+      </section>
+      <LeadEditor key={query.data.updated_at} lead={query.data} tenantId={tenantId} />
+    </>}
   </div>;
 }
 
@@ -55,7 +55,7 @@ function LeadEditor({ lead, tenantId }: { lead: WhatsAppLead; tenantId: string }
   const description = stages.data?.find(({ id }) => id === stage)?.description ?? (stage === lead.stage_id ? lead.stage_desc : null);
   const dirty = stage !== lead.stage_id || note !== (lead.note ?? "");
   return <form aria-labelledby="wa-lead-title" className="space-y-3 rounded-xl border border-line p-3.5" onSubmit={(event) => { event.preventDefault(); save.mutate(); }}>
-    <h4 id="wa-lead-title" className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-zinc-400">Detail lead</h4>
+    <h3 id="wa-lead-title" className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-zinc-400">Tahap & catatan WhatsApp</h3>
     <div className="space-y-1.5">
       <AppSelect selectId="wa-lead-stage" label="Tahap" placeholder="Belum ada tahap" value={stage} onChange={(value) => setStage(value ? String(value) : null)} options={[{ value: null, label: "Belum ada tahap" }, ...options]} disabled={stages.isPending || save.isPending} />
       {description && <p className="pl-1 text-xs leading-relaxed text-gray-500 dark:text-zinc-400">{description}</p>}

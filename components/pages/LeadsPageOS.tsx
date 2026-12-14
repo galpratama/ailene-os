@@ -21,6 +21,9 @@ import { listLeadsPage } from "@/lib/leads-list";
 import { leadsPageStages, pipelineStageName, pipelinePhaseOf } from "@/lib/sales";
 import { userSelectOption } from "@/lib/user-select-option";
 import { useQuery } from "@tanstack/react-query";
+import { useSearchParams } from "next/navigation";
+import { getPipelineDetails } from "@/lib/actions";
+import { requireApiData } from "@/lib/api-result";
 import { Building2, CalendarRange, Kanban, LayoutGrid, Plus, Search, Table2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { buildLeadChannelOptions } from "@/lib/lead-channels";
@@ -64,6 +67,19 @@ export default function LeadsPageOS({
   const [editingPipelineId, setEditingPipelineId] = useState<number | null>(null);
   // Kanban and weekly leads are not in `pipelineList`, so they carry their own row.
   const [openedPipeline, setOpenedPipeline] = useState<PipelineData | null>(null);
+  // `?pipeline=ID` (e.g. from a linked WhatsApp chat) opens that lead once its details load.
+  const linkedPipelineId = Number(useSearchParams().get("pipeline")) || null;
+  const [handledLinkId, setHandledLinkId] = useState<number | null>(null);
+  const linkedPipeline = useQuery({
+    queryKey: ["sales", "pipeline", linkedPipelineId],
+    queryFn: async () => requireApiData(await getPipelineDetails(linkedPipelineId!)),
+    enabled: !!sessionToken && linkedPipelineId !== null && handledLinkId !== linkedPipelineId,
+  });
+  if (linkedPipeline.data && linkedPipelineId !== null && handledLinkId !== linkedPipelineId) {
+    setHandledLinkId(linkedPipelineId);
+    setOpenedPipeline({ ...linkedPipeline.data, company_image_url: null, primary_contact: null });
+    setEditingPipelineId(linkedPipelineId);
+  }
   const [viewMode, setViewMode] = usePersistedViewMode<ViewModeOS>(
     `leads_${phase}_view_mode`,
     ["kanban", "cards", "table", "weekly"],

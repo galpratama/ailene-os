@@ -95,6 +95,25 @@ export async function listWhatsAppLeadStages(page = 1): Promise<ApiEnvelope<ApiL
   return callApi("/api/v2/whatsapp/lead-stages", { token: await getSessionToken(), body: { page, page_size: 100 } });
 }
 
+export type WhatsAppSalesLead = {
+  pipeline_id: number; company_id: number; company_name: string; stage_code: string; stage_name: string; phase: "sdr" | "bdr";
+  sales_owner_name: string | null; contact_name: string | null; phone_match: boolean;
+};
+export type WhatsAppSalesLink = { conv_id: string; linked_by_name: string | null; linked_at: string; lead: WhatsAppSalesLead | null };
+
+export async function getWhatsAppSalesLink(conversationId: string): Promise<ApiEnvelope<{ link: WhatsAppSalesLink | null }>> {
+  return callApi("/api/v2/whatsapp/lead-link", { token: await getSessionToken(), body: { conv_id: conversationId } });
+}
+export async function listWhatsAppSalesLinkCandidates(conversationId: string, keyword = ""): Promise<ApiEnvelope<ApiList<WhatsAppSalesLead>>> {
+  return callApi("/api/v2/whatsapp/lead-link/candidates", { token: await getSessionToken(), body: { conv_id: conversationId, page: 1, page_size: 8, ...(keyword.trim() ? { keyword: keyword.trim() } : {}) } });
+}
+export async function saveWhatsAppSalesLink(conversationId: string, pipelineId: number): Promise<ApiEnvelope<{ link: WhatsAppSalesLink | null }>> {
+  return callApi("/api/v2/whatsapp/lead-link/save", { token: await getSessionToken(), body: { conv_id: conversationId, pipeline_id: pipelineId } });
+}
+export async function deleteWhatsAppSalesLink(conversationId: string): Promise<ApiEnvelope<null>> {
+  return callApi("/api/v2/whatsapp/lead-link/delete", { token: await getSessionToken(), body: { conv_id: conversationId } });
+}
+
 export type WhatsAppAgentModel = { id: number; provider: string; api_model: string; display_name: string };
 export type WhatsAppAgentSummary = { id: string; name: string; is_active: boolean; config_version: number; updated_at: string };
 export type WhatsAppAgent = WhatsAppAgentSummary & {
