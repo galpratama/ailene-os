@@ -2,11 +2,13 @@
 
 import type { ReactNode } from "react";
 import AppButton from "@/components/buttons/AppButton";
-import { BarChart3, MessageCircle } from "lucide-react";
+import { BarChart3, Bot, MessageCircle } from "lucide-react";
+import { useSession } from "@/contexts/SessionContext";
 import { usePathname } from "next/navigation";
 
 export default function WhatsAppWorkspaceOS({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const session = useSession();
 
   return <div className="flex h-full min-h-0 flex-col gap-5 p-4 text-gray-900 md:p-6 dark:text-zinc-100">
     <header className="flex shrink-0 flex-wrap items-center justify-between gap-4">
@@ -14,6 +16,7 @@ export default function WhatsAppWorkspaceOS({ children }: { children: ReactNode 
       <div className="flex flex-wrap items-center gap-2">
         <AppButton href="/whatsapp/analytics" variant={pathname.endsWith("/analytics") ? "primary" : "outline"} size="sm" aria-current={pathname.endsWith("/analytics") ? "page" : undefined}><BarChart3 size={14} />Analytics</AppButton>
         <AppButton href="/whatsapp/chat" variant={pathname.endsWith("/chat") ? "primary" : "outline"} size="sm" aria-current={pathname.endsWith("/chat") ? "page" : undefined}><MessageCircle size={14} />Chat</AppButton>
+        {session?.role === "administrator" && <AppButton href="/settings/agents" variant="outline" size="sm"><Bot size={14} />Agents</AppButton>}
       </div>
     </header>
     <div className="min-h-0 flex-1">{children}</div>

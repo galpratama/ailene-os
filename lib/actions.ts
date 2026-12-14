@@ -2,6 +2,15 @@
 
 import * as whatsappApi from "@/apis/whatsapp";
 
+export async function listWhatsAppAgents(page = 1, keyword = "") { return whatsappApi.listWhatsAppAgents(page, keyword); }
+export async function getWhatsAppAgent(id: string) { return whatsappApi.getWhatsAppAgent(id); }
+export async function listWhatsAppAgentModels(page = 1, keyword = "") { return whatsappApi.listWhatsAppAgentModels(page, keyword); }
+export async function createWhatsAppAgent(name: string) { return whatsappApi.createWhatsAppAgent(name); }
+export async function updateWhatsAppAgent(payload: whatsappApi.WhatsAppAgentUpdate) { return whatsappApi.updateWhatsAppAgent(payload); }
+export async function selectActiveWhatsAppAgent(payload: { id: string | null; config_version?: number; expected_active_agent_id: string | null }) { return whatsappApi.selectActiveWhatsAppAgent(payload); }
+export async function listWhatsAppAgentKnowledge(agentId: string, page = 1) { return whatsappApi.listWhatsAppAgentKnowledge(agentId, page); }
+export async function saveWhatsAppAgentKnowledge(payload: whatsappApi.WhatsAppAgentKnowledgeSave) { return whatsappApi.saveWhatsAppAgentKnowledge(payload); }
+
 export async function getWhatsAppWorkspace() { return whatsappApi.getWhatsAppWorkspace(); }
 export async function listWhatsAppConversations(page = 1, keyword = "") { return whatsappApi.listWhatsAppConversations(page, keyword); }
 export async function listWhatsAppChats(conversationId: string, page = 1) { return whatsappApi.listWhatsAppChats(conversationId, page); }

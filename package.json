@@ -8,7 +8,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test:session": "node --test tests/session.test.mjs"
+    "test:session": "node --test tests/session.test.mjs",
+    "test:whatsapp-agents": "node --experimental-strip-types --test tests/whatsapp-agent.test.mjs"
   },
   "dependencies": {
     "@neon/realtime": "^0.1.2",

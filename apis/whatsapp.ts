@@ -94,3 +94,51 @@ export async function updateWhatsAppLead(conversationId: string, changes: { stag
 export async function listWhatsAppLeadStages(page = 1): Promise<ApiEnvelope<ApiList<WhatsAppLeadStage>>> {
   return callApi("/api/v2/whatsapp/lead-stages", { token: await getSessionToken(), body: { page, page_size: 100 } });
 }
+
+export type WhatsAppAgentModel = { id: number; provider: string; api_model: string; display_name: string };
+export type WhatsAppAgentSummary = { id: string; name: string; is_active: boolean; config_version: number; updated_at: string };
+export type WhatsAppAgent = WhatsAppAgentSummary & {
+  model_id: number | null;
+  model: WhatsAppAgentModel | null;
+  personality: string | null;
+  system_prompt: string | null;
+  transfer_conditions: string | null;
+  knowledge_characters: number;
+  created_at: string;
+};
+export type WhatsAppAgentPage = ApiList<WhatsAppAgentSummary> & { active_agent_id: string | null };
+export type WhatsAppAgentUpdate = {
+  id: string; config_version: number; name: string; model_id: number | null;
+  personality: string | null; system_prompt: string | null; transfer_conditions: string | null;
+};
+export type WhatsAppAgentKnowledge = {
+  id: string; agent_id: string; title: string; kind: "text" | "url" | "file";
+  source_uri: string | null; content: string | null; status: "active" | "inactive";
+  created_at: string; updated_at: string;
+};
+export type WhatsAppAgentKnowledgeSave = Pick<WhatsAppAgentKnowledge, "agent_id" | "title" | "kind" | "source_uri" | "content" | "status"> & { id?: string; config_version: number };
+
+export async function listWhatsAppAgents(page = 1, keyword = ""): Promise<ApiEnvelope<WhatsAppAgentPage>> {
+  return callApi("/api/v2/whatsapp/agents", { token: await getSessionToken(), body: { page, page_size: 20, keyword } });
+}
+export async function getWhatsAppAgent(id: string): Promise<ApiEnvelope<WhatsAppAgent>> {
+  return callApi("/api/v2/whatsapp/agents/details", { token: await getSessionToken(), body: { id } });
+}
+export async function listWhatsAppAgentModels(page = 1, keyword = ""): Promise<ApiEnvelope<ApiList<WhatsAppAgentModel>>> {
+  return callApi("/api/v2/whatsapp/agents/models", { token: await getSessionToken(), body: { page, page_size: 20, keyword } });
+}
+export async function createWhatsAppAgent(name: string): Promise<ApiEnvelope<WhatsAppAgent>> {
+  return callApi("/api/v2/whatsapp/agents/create", { token: await getSessionToken(), body: { name } });
+}
+export async function updateWhatsAppAgent(payload: WhatsAppAgentUpdate): Promise<ApiEnvelope<WhatsAppAgent>> {
+  return callApi("/api/v2/whatsapp/agents/update", { token: await getSessionToken(), body: payload });
+}
+export async function selectActiveWhatsAppAgent(payload: { id: string | null; config_version?: number; expected_active_agent_id: string | null }): Promise<ApiEnvelope<{ active_agent_id: string | null }>> {
+  return callApi("/api/v2/whatsapp/agents/select-active", { token: await getSessionToken(), body: payload });
+}
+export async function listWhatsAppAgentKnowledge(agentId: string, page = 1): Promise<ApiEnvelope<ApiList<WhatsAppAgentKnowledge>>> {
+  return callApi("/api/v2/whatsapp/agents/knowledge", { token: await getSessionToken(), body: { agent_id: agentId, page, page_size: 20 } });
+}
+export async function saveWhatsAppAgentKnowledge(payload: WhatsAppAgentKnowledgeSave): Promise<ApiEnvelope<WhatsAppAgentKnowledge>> {
+  return callApi("/api/v2/whatsapp/agents/knowledge/save", { token: await getSessionToken(), body: payload });
+}
