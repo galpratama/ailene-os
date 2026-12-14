@@ -3,15 +3,17 @@
 import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { WhatsAppSalesLead } from "@/apis/whatsapp";
-import { deleteWhatsAppSalesLink, getWhatsAppSalesLink, listWhatsAppSalesLinkCandidates, saveWhatsAppSalesLink } from "@/lib/actions";
+import { deleteWhatsAppSalesLink, listWhatsAppSalesLinkCandidates, saveWhatsAppSalesLink } from "@/lib/actions";
 import { requireApiData, requireApiSuccess } from "@/lib/api-result";
+import { useWhatsAppSalesLink, whatsAppSalesLinkKey } from "@/hooks/useWhatsAppSalesLink";
 import { showErrorToast, showSuccessToast } from "@/lib/toast";
 import AppButton from "@/components/buttons/AppButton";
 import AppInput from "@/components/fields/AppInput";
 import WhatsAppErrorOS from "@/components/elements/WhatsAppErrorOS";
-import Label from "@/components/labels/Label";
+import Label, { labelVariantStyle } from "@/components/labels/Label";
+import StageLabel from "@/components/labels/StageLabel";
 import AlertConfirmationOS from "@/components/modals/AlertConfirmationOS";
-import { ArrowUpRight, Briefcase, Building2, Link2, Link2Off, Loader2, Lock, Phone, Repeat2, Search, UserRound } from "lucide-react";
+import { AlertTriangle, ArrowUpRight, Briefcase, Building2, Link2, Link2Off, Loader2, Lock, Phone, Repeat2, Search, UserRound } from "lucide-react";
 
 const linkedFormat = new Intl.DateTimeFormat("id-ID", { timeZone: "Asia/Jakarta", day: "numeric", month: "short", year: "numeric" });
 
@@ -20,8 +22,8 @@ export default function WhatsAppSalesLinkOS({ conversationId }: { conversationId
   const client = useQueryClient();
   const [picking, setPicking] = useState(false);
   const [confirmUnlink, setConfirmUnlink] = useState(false);
-  const key = ["whatsapp", "sales-link", conversationId];
-  const link = useQuery({ queryKey: key, queryFn: async () => requireApiData(await getWhatsAppSalesLink(conversationId)).link });
+  const key = whatsAppSalesLinkKey(conversationId);
+  const link = useWhatsAppSalesLink(conversationId);
   const refresh = () => client.invalidateQueries({ queryKey: key });
   const save = useMutation({
     mutationFn: async (pipelineId: number) => requireApiData(await saveWhatsAppSalesLink(conversationId, pipelineId)).link,
@@ -44,7 +46,7 @@ export default function WhatsAppSalesLinkOS({ conversationId }: { conversationId
           <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-claude/10 text-claude dark:bg-claude/20 dark:text-lime-bright"><Building2 size={18} aria-hidden="true" /></span>
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-semibold">{lead.company_name}</p>
-            <div className="mt-1 flex flex-wrap items-center gap-1.5"><Label variant="biru">{lead.phase.toUpperCase()}</Label><Label variant="gray">{lead.stage_name}</Label></div>
+            <div className="mt-1 flex flex-wrap items-center gap-1.5"><Label variant="biru">{lead.phase.toUpperCase()}</Label><StageLabel stage={lead.stage_code} /></div>
             <dl className="mt-2.5 space-y-1 text-xs text-gray-500 dark:text-zinc-400">
               {lead.contact_name && <div className="flex items-center gap-1.5"><dt className="sr-only">Kontak</dt><UserRound size={12} aria-hidden="true" /><dd className="truncate">{lead.contact_name}{lead.phone_match && <span className="ml-1 text-claude dark:text-lime-bright">· nomor cocok</span>}</dd></div>}
               {lead.sales_owner_name && <div className="flex items-center gap-1.5"><dt className="sr-only">Pemilik lead</dt><Briefcase size={12} aria-hidden="true" /><dd className="truncate">PIC {lead.sales_owner_name}</dd></div>}
@@ -58,6 +60,7 @@ export default function WhatsAppSalesLinkOS({ conversationId }: { conversationId
         </div>
         {link.data?.linked_by_name && <p className="border-t border-line-soft px-3.5 py-2 text-[11px] text-gray-400 dark:text-zinc-500">Dihubungkan oleh {link.data.linked_by_name} · {linkedFormat.format(new Date(link.data.linked_at))}</p>}
       </div>}
+      {!link.data && <div role="alert" className="flex items-start gap-3 rounded-xl border p-3.5" style={labelVariantStyle("kuning")}><AlertTriangle size={16} aria-hidden="true" className="mt-0.5 shrink-0" /><div><p className="text-sm font-semibold">Belum tersambung ke pipeline manapun</p><p className="mt-0.5 text-xs opacity-80">Status lead diambil dari stage pipeline. Hubungkan percakapan ini ke lead di bawah.</p></div></div>}
       {(!link.data || picking) && <LeadPicker conversationId={conversationId} currentId={lead?.pipeline_id} saving={save.isPending ? save.variables : undefined} onPick={(id) => save.mutate(id)} onCancel={link.data ? () => setPicking(false) : undefined} />}
     </>}
     <AlertConfirmationOS isOpen={confirmUnlink} onClose={() => { if (!unlink.isPending) setConfirmUnlink(false); }} onConfirm={() => unlink.mutate()} isPending={unlink.isPending} title="Lepas tautan lead?" message={`Percakapan ini tidak lagi terhubung ke ${lead?.company_name ?? "lead tersebut"}. Lead dan riwayat chat tetap tersimpan.`} confirmLabel="Lepas tautan" cancelLabel="Batal" destructive />
@@ -71,7 +74,7 @@ function LeadPicker({ conversationId, currentId, saving, onPick, onCancel }: { c
   const candidates = useQuery({ queryKey: ["whatsapp", "sales-link", conversationId, "candidates", keyword], queryFn: async () => requireApiData(await listWhatsAppSalesLinkCandidates(conversationId, keyword)) });
   const list = candidates.data?.list ?? [];
   return <div className="space-y-2.5 rounded-xl border border-dashed border-line p-3">
-    <p className="text-xs text-gray-500 dark:text-zinc-400">{onCancel ? "Pilih lead pengganti untuk percakapan ini." : "Belum terhubung. Hubungkan ke lead agar tim sales melihat konteks chat ini."}</p>
+    <p className="text-xs text-gray-500 dark:text-zinc-400">{onCancel ? "Pilih lead pengganti untuk percakapan ini." : "Cari lead yang sesuai dengan kontak ini."}</p>
     <AppInput inputId={`wa-link-search-${conversationId}`} type="search" icon={<Search size={14} />} aria-label="Cari lead" placeholder="Cari perusahaan atau nama kontak" value={input} onChange={(event) => setInput(event.target.value)} />
     {candidates.isPending ? <div role="status" aria-label="Memuat lead" className="space-y-1.5 animate-pulse motion-reduce:animate-none">{[0, 1, 2].map((index) => <span key={index} className="block h-12 rounded-lg bg-line-soft" />)}</div>
       : candidates.isError ? <WhatsAppErrorOS error={candidates.error} onRetry={() => void candidates.refetch()} />

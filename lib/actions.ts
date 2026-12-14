@@ -19,7 +19,6 @@ export async function sendWhatsAppMessage(conversationId: string, message: strin
 export async function getWhatsAppLead(conversationId: string) { return whatsappApi.getWhatsAppLead(conversationId); }
 export async function changeWhatsAppMode(conversationId: string, mode: whatsappApi.WhatsAppLead["mode"]) { return whatsappApi.changeWhatsAppMode(conversationId, mode); }
 export async function updateWhatsAppLead(conversationId: string, changes: { stage_id?: string | null; note?: string | null }) { return whatsappApi.updateWhatsAppLead(conversationId, changes); }
-export async function listWhatsAppLeadStages(page = 1) { return whatsappApi.listWhatsAppLeadStages(page); }
 export async function getWhatsAppSalesLink(conversationId: string) { return whatsappApi.getWhatsAppSalesLink(conversationId); }
 export async function listWhatsAppSalesLinkCandidates(conversationId: string, keyword = "") { return whatsappApi.listWhatsAppSalesLinkCandidates(conversationId, keyword); }
 export async function saveWhatsAppSalesLink(conversationId: string, pipelineId: number) { return whatsappApi.saveWhatsAppSalesLink(conversationId, pipelineId); }

@@ -1,14 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import type { WhatsAppConversation, WhatsAppLead, WhatsAppLeadStage } from "@/apis/whatsapp";
-import { listWhatsAppLeadStages, updateWhatsAppLead } from "@/lib/actions";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import type { WhatsAppConversation, WhatsAppLead } from "@/apis/whatsapp";
+import { updateWhatsAppLead } from "@/lib/actions";
 import { requireApiData } from "@/lib/api-result";
 import { showErrorToast, showSuccessToast } from "@/lib/toast";
 import { useWhatsAppLead } from "@/hooks/useWhatsAppLead";
 import AppButton from "@/components/buttons/AppButton";
-import AppSelect from "@/components/fields/AppSelect";
 import AppTextArea from "@/components/fields/AppTextArea";
 import WhatsAppAvatarOS from "@/components/elements/WhatsAppAvatarOS";
 import WhatsAppModeLabelOS from "@/components/labels/WhatsAppModeLabelOS";
@@ -16,7 +15,7 @@ import WhatsAppErrorOS from "@/components/elements/WhatsAppErrorOS";
 import WhatsAppSalesLinkOS from "@/components/elements/WhatsAppSalesLinkOS";
 import { Bot, Clock3, Hand, Loader2, Phone, Save } from "lucide-react";
 
-// Lead detail sheet of the chat: who this is, who replies (AI or staff), the linked OS lead, and the WhatsApp stage and note.
+// Lead detail sheet of the chat: who this is, who replies (AI or staff), the linked pipeline, and the WhatsApp note.
 export default function WhatsAppLeadOS({ tenantId, conversation, hasActiveAgent }: { tenantId: string; conversation: WhatsAppConversation; hasActiveAgent: boolean }) {
   const { lead: query, mode } = useWhatsAppLead(tenantId, conversation.id);
   const name = conversation.full_name || conversation.phone_number;
@@ -41,27 +40,12 @@ export default function WhatsAppLeadOS({ tenantId, conversation, hasActiveAgent 
 
 function LeadEditor({ lead, tenantId }: { lead: WhatsAppLead; tenantId: string }) {
   const client = useQueryClient();
-  const [stage, setStage] = useState(lead.stage_id);
   const [note, setNote] = useState(lead.note ?? "");
-  const stages = useQuery({ queryKey: ["whatsapp", "stages", tenantId], queryFn: async () => {
-    const result: WhatsAppLeadStage[] = [];
-    let page = 1;
-    while (true) { const data = requireApiData(await listWhatsAppLeadStages(page)); result.push(...data.list); if (page >= data.metapaging.total_page) break; page++; }
-    return result;
-  } });
-  const save = useMutation({ mutationFn: async () => requireApiData(await updateWhatsAppLead(lead.conv_id, { ...(stage !== lead.stage_id ? { stage_id: stage } : {}), ...(note !== (lead.note ?? "") ? { note: note || null } : {}) })), onError: (error) => showErrorToast(error), onSuccess: () => { showSuccessToast("Detail lead disimpan."); void client.invalidateQueries({ queryKey: ["whatsapp", "lead", lead.conv_id] }); void client.invalidateQueries({ queryKey: ["whatsapp", "conversations", tenantId] }); } });
-  const options = stages.data?.map(({ id, name }) => ({ value: id, label: name })) ?? [];
-  if (lead.stage_id && !options.some(({ value }) => value === lead.stage_id)) options.unshift({ value: lead.stage_id, label: lead.stage_name || "Stage saat ini" });
-  const description = stages.data?.find(({ id }) => id === stage)?.description ?? (stage === lead.stage_id ? lead.stage_desc : null);
-  const dirty = stage !== lead.stage_id || note !== (lead.note ?? "");
-  return <form aria-labelledby="wa-lead-title" className="space-y-3 rounded-xl border border-line p-3.5" onSubmit={(event) => { event.preventDefault(); save.mutate(); }}>
-    <h3 id="wa-lead-title" className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-zinc-400">Tahap & catatan WhatsApp</h3>
-    <div className="space-y-1.5">
-      <AppSelect selectId="wa-lead-stage" label="Tahap" placeholder="Belum ada tahap" value={stage} onChange={(value) => setStage(value ? String(value) : null)} options={[{ value: null, label: "Belum ada tahap" }, ...options]} disabled={stages.isPending || save.isPending} />
-      {description && <p className="pl-1 text-xs leading-relaxed text-gray-500 dark:text-zinc-400">{description}</p>}
-    </div>
-    {stages.isError && <WhatsAppErrorOS error={stages.error} onRetry={() => void stages.refetch()} />}
-    <AppTextArea textAreaId="wa-lead-note" label="Catatan" placeholder="Kebutuhan, preferensi jadwal, atau konteks penting…" rows={4} value={note} onChange={(event) => setNote(event.target.value)} disabled={save.isPending} />
-    {dirty && <div className="flex gap-2"><AppButton type="button" variant="secondary" size="sm" disabled={save.isPending} onClick={() => { setStage(lead.stage_id); setNote(lead.note ?? ""); }}>Batalkan</AppButton><AppButton type="submit" size="sm" className="flex-1 justify-center" disabled={save.isPending}>{save.isPending ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />}{save.isPending ? "Menyimpan…" : "Simpan"}</AppButton></div>}
+  const save = useMutation({ mutationFn: async () => requireApiData(await updateWhatsAppLead(lead.conv_id, { note: note || null })), onError: (error) => showErrorToast(error), onSuccess: () => { showSuccessToast("Catatan disimpan."); void client.invalidateQueries({ queryKey: ["whatsapp", "lead", lead.conv_id] }); void client.invalidateQueries({ queryKey: ["whatsapp", "conversations", tenantId] }); } });
+  const dirty = note !== (lead.note ?? "");
+  return <form aria-labelledby="wa-note-title" className="space-y-3 rounded-xl border border-line p-3.5" onSubmit={(event) => { event.preventDefault(); save.mutate(); }}>
+    <h3 id="wa-note-title" className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-zinc-400">Catatan WhatsApp</h3>
+    <AppTextArea textAreaId="wa-lead-note" aria-label="Catatan" placeholder="Kebutuhan, preferensi jadwal, atau konteks penting…" rows={4} value={note} onChange={(event) => setNote(event.target.value)} disabled={save.isPending} />
+    {dirty && <div className="flex gap-2"><AppButton type="button" variant="secondary" size="sm" disabled={save.isPending} onClick={() => setNote(lead.note ?? "")}>Batalkan</AppButton><AppButton type="submit" size="sm" className="flex-1 justify-center" disabled={save.isPending}>{save.isPending ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />}{save.isPending ? "Menyimpan…" : "Simpan"}</AppButton></div>}
   </form>;
 }

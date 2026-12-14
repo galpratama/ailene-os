@@ -19,6 +19,7 @@ import WhatsAppMessageOS from "@/components/elements/WhatsAppMessageOS";
 import WhatsAppMessageStatusOS from "@/components/elements/WhatsAppMessageStatusOS";
 import WhatsAppLeadOS from "@/components/elements/WhatsAppLeadOS";
 import WhatsAppModeLabelOS from "@/components/labels/WhatsAppModeLabelOS";
+import WhatsAppPipelineStageOS from "@/components/labels/WhatsAppPipelineStageOS";
 import SheetOS from "@/components/modals/SheetOS";
 import { ArrowDown, ArrowLeft, Clock3, Loader2, MessagesSquare, PanelRight, RefreshCw, Reply, Search, SendHorizontal, X } from "lucide-react";
 
@@ -176,7 +177,7 @@ function ChatWindow({ tenantId, conversation, hasActiveAgent, enabled, onBack }:
       <header className="flex shrink-0 items-center gap-3 border-b border-line-soft px-3 py-2.5 sm:px-4">
         <AppButton variant="secondary" size="icon" aria-label="Kembali ke daftar chat" className="lg:hidden" onClick={onBack}><ArrowLeft size={17} /></AppButton>
         <WhatsAppAvatarOS name={name} />
-        <div className="min-w-0 flex-1"><h2 className="truncate text-sm font-semibold">{name}</h2><p className="truncate text-xs tabular-nums text-gray-500 dark:text-zinc-400">+{conversation.phone_number.replace(/^\+/, "")}{lead.data?.stage_name && <> · {lead.data.stage_name}</>}</p></div>
+        <div className="min-w-0 flex-1"><h2 className="truncate text-sm font-semibold">{name}</h2><div className="mt-0.5 flex min-w-0 items-center gap-2"><p className="shrink-0 text-xs tabular-nums text-gray-500 dark:text-zinc-400">+{conversation.phone_number.replace(/^\+/, "")}</p><span className="flex min-w-0"><WhatsAppPipelineStageOS conversationId={conversation.id} /></span></div></div>
         {lead.data && <span className="hidden sm:inline-flex"><WhatsAppModeLabelOS mode={lead.data.mode} /></span>}
         <AppButton variant="outline" size="sm" aria-haspopup="dialog" onClick={() => setDetailOpen(true)}><PanelRight size={14} /><span className="hidden sm:inline">Detail lead</span></AppButton>
       </header>

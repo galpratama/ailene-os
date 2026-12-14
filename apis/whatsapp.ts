@@ -31,7 +31,6 @@ export type WhatsAppLead = {
   conv_id: string; stage_id: string | null; stage_name: string | null; stage_desc: string | null;
   handler_id: string | null; mode: "ai" | "human"; note: string | null; updated_at: string;
 };
-export type WhatsAppLeadStage = { id: string; key: string; name: string; description: string | null; position: number };
 export type WhatsAppRange = { start_date: string; end_date: string };
 export type WhatsAppSummary = {
   active_conversation_count: number; new_conversation_count: number; inbound_turn_count: number;
@@ -90,9 +89,6 @@ export async function changeWhatsAppMode(conversationId: string, mode: WhatsAppL
 }
 export async function updateWhatsAppLead(conversationId: string, changes: { stage_id?: string | null; note?: string | null }): Promise<ApiEnvelope<WhatsAppLead>> {
   return callApi("/api/v2/whatsapp/leads/update", { token: await getSessionToken(), body: { conv_id: conversationId, ...changes } });
-}
-export async function listWhatsAppLeadStages(page = 1): Promise<ApiEnvelope<ApiList<WhatsAppLeadStage>>> {
-  return callApi("/api/v2/whatsapp/lead-stages", { token: await getSessionToken(), body: { page, page_size: 100 } });
 }
 
 export type WhatsAppSalesLead = {
