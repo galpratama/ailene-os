@@ -16,7 +16,6 @@ import { Loader2, Plus, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
 import { showErrorToast } from "@/lib/toast";
-import { useSession } from "@/contexts/SessionContext";
 
 export default function SettingsPageOS({
   sessionToken,
@@ -26,7 +25,6 @@ export default function SettingsPageOS({
   teams: TeamEntry[];
 }) {
   const router = useRouter();
-  const session = useSession();
   const queryClient = useQueryClient();
   const [name, setName] = useState("");
   const { data } = useQuery({
@@ -87,8 +85,6 @@ export default function SettingsPageOS({
           Manage shared lookup values used across BIZ and OS.
         </p>
       </div>
-
-      {session?.role === "administrator" && <section className="flex max-w-180 flex-wrap items-center justify-between gap-4 rounded-xl border bg-card-bg p-5"><div><h3 className="font-bold">AI Agents</h3><p className="mt-1 text-sm text-gray-500 dark:text-zinc-400">Kelola prompt, personality, knowledge, dan model asisten first meeting Ailene.</p></div><AppButton href="/settings/agents" variant="secondary" size="sm">Pengaturan agents</AppButton></section>}
 
       <section className="max-w-180 rounded-xl border border-line bg-card-bg p-5">
         <h3 className="font-bold text-gray-900 dark:text-zinc-100">

@@ -44,7 +44,7 @@ export const osMainNav: OSNavItem[] = [
   { href: "/tracking", label: "Tracking", icon: ChartNoAxesCombined, segment: "B2C" },
   { href: "/whatsapp/analytics", label: "Analytics", icon: ChartNoAxesCombined, segment: "B2B", group: "WhatsApp" },
   { href: "/whatsapp/chat", label: "Chat", icon: MessageCircle, segment: "B2B", group: "WhatsApp" },
-  { href: "/settings/agents", label: "AI Agents", icon: Bot, segment: "B2B", group: "WhatsApp", minRoles: ["administrator"] },
+  { href: "/whatsapp/agents", label: "Agents", icon: Bot, segment: "B2B", group: "WhatsApp", minRoles: ["administrator"] },
   {
     href: "/signals",
     label: "Signals",

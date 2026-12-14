@@ -7,12 +7,13 @@ import AgentSettingsFormOS from "@/components/forms/AgentSettingsFormOS";
 import AgentStatusLabelOS from "@/components/labels/AgentStatusLabelOS";
 import AlertConfirmationOS from "@/components/modals/AlertConfirmationOS";
 import AgentKnowledgeSettingsOS from "@/components/static-sections/AgentKnowledgeSettingsOS";
+import WhatsAppWorkspaceOS from "@/components/navigations/WhatsAppWorkspaceOS";
 import { useSession } from "@/contexts/SessionContext";
 import { createWhatsAppAgent, getWhatsAppAgent, listWhatsAppAgents, selectActiveWhatsAppAgent } from "@/lib/actions";
 import { requireApiData } from "@/lib/api-result";
 import { showErrorToast, showSuccessToast } from "@/lib/toast";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft, Bot, Loader2, Pause, Play, Plus, RefreshCw } from "lucide-react";
+import { Bot, Loader2, Pause, Play, Plus, RefreshCw } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
 
 type Tab = "configuration" | "knowledge";
@@ -68,9 +69,8 @@ export default function AgentSettingsPageOS({ sessionToken }: { sessionToken: st
     setDirty(false); setPendingNavigation(null);
   }
   function submit(event: FormEvent) { event.preventDefault(); if (name.trim() && !dirty && !saving && !status.isPending && !create.isPending) create.mutate(); }
-  if (!allowed) return <div className="grid gap-4 p-6"><h1 className="text-xl font-semibold">AI Agents</h1><p className="text-sm text-gray-500">Pengaturan agent hanya dapat diakses administrator.</p><AppButton href="/settings" variant="secondary" size="sm" className="w-fit">Kembali ke Settings</AppButton></div>;
-  return <div className="grid gap-5 px-4 py-6 text-gray-900 sm:px-8 dark:text-zinc-100">
-    <header className="flex flex-wrap items-start justify-between gap-4"><div><h1 className="flex items-center gap-2 text-xl font-semibold"><Bot size={22} /> AI Agents</h1><p className="mt-1 text-sm text-gray-500 dark:text-zinc-400">Atur asisten WhatsApp Ailene untuk membantu penjadwalan first meeting.</p></div><AppButton href="/settings" variant="secondary" size="sm"><ArrowLeft size={14} /> Settings</AppButton></header>
+  if (!allowed) return <WhatsAppWorkspaceOS><div className="grid gap-4 rounded-xl border bg-card-bg p-6"><p className="text-sm text-gray-500">Pengaturan agent hanya dapat diakses administrator.</p><AppButton href="/whatsapp/chat" variant="secondary" size="sm" className="w-fit">Kembali ke Chat</AppButton></div></WhatsAppWorkspaceOS>;
+  return <WhatsAppWorkspaceOS><div className="grid gap-5 pb-6">
     <div className="grid items-start gap-5 lg:grid-cols-[280px_minmax(0,1fr)]">
       <aside className="grid gap-4 rounded-xl border bg-card-bg p-4">
         <AppInput inputId="agent-search" label="Agent Ailene" placeholder="Cari agent…" value={input} onChange={(event) => { setInput(event.target.value); setPage(1); }} />
@@ -96,5 +96,5 @@ export default function AgentSettingsPageOS({ sessionToken }: { sessionToken: st
     </div>
     <AlertConfirmationOS isOpen={pendingNavigation !== null} onClose={() => setPendingNavigation(null)} onConfirm={() => { if (pendingNavigation) applyNavigation(pendingNavigation); }} title="Buang perubahan yang belum disimpan?" message="Perubahan pada editor ini akan hilang jika Anda berpindah." confirmLabel="Buang perubahan" cancelLabel="Lanjut edit" destructive />
     <AlertConfirmationOS isOpen={confirmStatus} onClose={() => { if (!status.isPending) setConfirmStatus(false); }} onConfirm={() => status.mutate()} isPending={status.isPending} title={agent?.is_active ? "Nonaktifkan balasan AI?" : "Aktifkan agent ini?"} message={agent?.is_active ? "Balasan otomatis Ailene akan berhenti. Pesan manual tetap dapat dikirim tim." : "Agent ini akan menjadi agent aktif Ailene dan dapat membalas pesan pelanggan otomatis. Agent yang sebelumnya aktif akan digantikan."} confirmLabel={agent?.is_active ? "Nonaktifkan" : "Aktifkan agent"} cancelLabel="Batal" />
-  </div>;
+  </div></WhatsAppWorkspaceOS>;
 }
