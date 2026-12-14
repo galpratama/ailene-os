@@ -10,7 +10,7 @@ import { requireApiData } from "@/lib/api-result";
 import { showErrorToast, showSuccessToast } from "@/lib/toast";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import SettingsSectionOS from "@/components/elements/SettingsSectionOS";
-import { Check, CircleDashed, Loader2, Save } from "lucide-react";
+import { Loader2, Save } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
 
 function fields(agent: WhatsAppAgent) {
@@ -49,18 +49,8 @@ export default function AgentSettingsFormOS({ agent, onDirtyChange, onSavingChan
     setModelLabel(agent.model ? `${agent.model.display_name} · ${agent.model.provider}` : "");
     setAttempted(false);
   }
-  const checks = [
-    { label: "Model AI", done: !!values.model_id },
-    { label: "Personality", done: !!values.personality.trim() },
-    { label: "System prompt", done: !!values.system_prompt.trim() },
-    { label: "Kondisi alih", done: !!values.transfer_conditions.trim() },
-  ];
   return (
     <form onSubmit={submit} noValidate className="@container">
-      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-line-soft bg-gray-50 px-4 py-3 dark:bg-zinc-900/60">
-        <p className="text-xs font-semibold text-gray-700 dark:text-zinc-300">Kesiapan aktivasi <span className="ml-1 font-normal tabular-nums text-gray-500 dark:text-zinc-400">{checks.filter(({ done }) => done).length}/{checks.length}</span></p>
-        <ul className="flex flex-wrap gap-x-4 gap-y-1.5">{checks.map(({ label, done }) => <li key={label} className={`inline-flex items-center gap-1.5 text-xs ${done ? "text-gray-700 dark:text-zinc-300" : "text-gray-400 dark:text-zinc-500"}`}>{done ? <span className="flex size-4 items-center justify-center rounded-full bg-claude text-white"><Check size={10} strokeWidth={3} aria-hidden="true" /></span> : <CircleDashed size={16} aria-hidden="true" />}{label}<span className="sr-only">{done ? " sudah diisi" : " belum diisi"}</span></li>)}</ul>
-      </div>
       <fieldset disabled={save.isPending} className="min-w-0 disabled:opacity-60">
         <SettingsSectionOS id="agent-identity" title="Identitas" description="Nama untuk tim di OS dan model yang menjalankan agent.">
           <div className="grid gap-4 sm:grid-cols-2">

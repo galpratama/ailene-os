@@ -3,7 +3,6 @@
 import type { ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
-import { MessagesSquare } from "lucide-react";
 import { getWhatsAppWorkspace } from "@/lib/actions";
 import { requireApiData } from "@/lib/api-result";
 
@@ -21,7 +20,6 @@ export default function WhatsAppWorkspaceOS({ children }: { children: ReactNode 
   return <div className="flex h-full min-h-0 flex-col gap-4 p-4 text-gray-900 md:p-6 dark:text-zinc-100">
     <header className="flex shrink-0 flex-wrap items-center justify-between gap-4">
       <div className="flex min-w-0 items-center gap-3">
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-claude text-lime-bright shadow-sm"><MessagesSquare size={19} aria-hidden="true" /></span>
         <div className="min-w-0"><h1 className="text-xl font-semibold leading-tight">{pages[current].title}</h1><p className="mt-0.5 truncate text-sm text-gray-500 dark:text-zinc-400">{pages[current].description}</p></div>
       </div>
       <div className="flex items-center gap-3">
