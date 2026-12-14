@@ -32,16 +32,18 @@ function Inbox({ tenantId, enabled }: { tenantId: string; enabled: boolean }) {
   const [search, setSearch] = useState(input);
   const [selection, setSelection] = useState<WhatsAppConversation | null>(null);
   const [deepLinkDismissed, setDeepLinkDismissed] = useState(false);
+  const linkedConversationId = params.get("conversation");
+  const keyword = search || (!deepLinkDismissed ? linkedConversationId ?? "" : "");
   useEffect(() => { const timer = setTimeout(() => setSearch(input), 300); return () => clearTimeout(timer); }, [input]);
   const list = useInfiniteQuery({
-    queryKey: ["whatsapp", "conversations", tenantId, search],
-    queryFn: async ({ pageParam }) => requireApiData(await listWhatsAppConversations(pageParam, search)),
+    queryKey: ["whatsapp", "conversations", tenantId, keyword],
+    queryFn: async ({ pageParam }) => requireApiData(await listWhatsAppConversations(pageParam, keyword)),
     initialPageParam: 1,
     getNextPageParam: (last) => last.metapaging.current_page < last.metapaging.total_page ? last.metapaging.current_page + 1 : undefined,
     enabled, refetchInterval: 10_000, refetchIntervalInBackground: false,
   });
   const conversations = unique(list.data?.pages.flatMap((page) => page.list) ?? []);
-  const selectedId = selection?.id || (!deepLinkDismissed ? params.get("conversation") : null);
+  const selectedId = selection?.id || (!deepLinkDismissed ? linkedConversationId : null);
   const selected = conversations.find(({ id }) => id === selectedId) ?? selection;
   const read = useMutation({ mutationFn: async (id: string) => requireApiData(await markWhatsAppRead(id)), onError: (error) => showErrorToast(error), onSuccess: () => void client.invalidateQueries({ queryKey: ["whatsapp", "conversations", tenantId] }) });
   const lastIncoming = selected ? `${selected.id}:${selected.last_message_at}:${selected.unread_count}` : "";

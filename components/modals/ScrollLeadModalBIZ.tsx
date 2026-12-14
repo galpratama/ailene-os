@@ -8,7 +8,7 @@ import InboundLeadFieldsBIZ, {
   toInboundLeadPayload,
 } from "@/components/forms/InboundLeadFieldsBIZ";
 import { Check, Clock, X } from "lucide-react";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 
 type SubmitState = "idle" | "sending" | "sent" | "error";
 
@@ -26,6 +26,7 @@ export default function ScrollLeadModalBIZ({
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const [submitState, setSubmitState] = useState<SubmitState>("idle");
+  const submissionId = useRef<string | null>(null);
 
   useEffect(() => {
     const isFormDestination = () => [V2_FORM_ANCHOR, V2_FORM_FIELDS_ANCHOR].some((anchor) => window.location.hash === `#${anchor}`);
@@ -72,7 +73,9 @@ export default function ScrollLeadModalBIZ({
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const payload = toInboundLeadPayload(event.currentTarget);
+    if (submitState === "sending") return;
+    submissionId.current ??= crypto.randomUUID();
+    const payload = toInboundLeadPayload(event.currentTarget, submissionId.current);
 
     setSubmitState("sending");
     const result = await createInboundLead(payload);

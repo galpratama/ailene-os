@@ -311,6 +311,7 @@ import {
   deletePipeline as deletePipelineApi,
   getCompanyDetails as getCompanyDetailsApi,
   getPipelineDetails as getPipelineDetailsApi,
+  markWhatsAppFirstContactSent as markWhatsAppFirstContactSentApi,
   listCompanies as listCompaniesApi,
   listPipelines as listPipelinesApi,
   getPipelineBoard as getPipelineBoardApi,
@@ -513,6 +514,10 @@ export async function listPipelineWeeks(options: PipelineWeekOptions) {
 
 export async function getPipelineDetails(id: number) {
   return getPipelineDetailsApi(id);
+}
+
+export async function markWhatsAppFirstContactSent(id: number) {
+  return markWhatsAppFirstContactSentApi(id);
 }
 
 export async function createPipeline(payload: CreatePipelinePayload) {

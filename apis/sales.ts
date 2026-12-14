@@ -250,6 +250,8 @@ export type CreatePipelinePayload = {
 
 export type InboundLeadPayload = {
   company_name: string;
+  submission_id?: string;
+  whatsapp_opt_in?: boolean;
   industry_id?: number | null;
   website_url?: string | null;
   contact: {
@@ -416,9 +418,26 @@ export async function getPipelineDetails(
 ): Promise<
   ApiEnvelope<Omit<PipelineData, "company_image_url" | "primary_contact"> & {
     stage_history: PipelineStageHistoryData[];
+    whatsapp_first_contact: WhatsAppFirstContact | null;
   }>
 > {
   return callApi("/api/v2/pipelines/details", {
+    token: await token(),
+    body: { id },
+  });
+}
+
+export type WhatsAppFirstContact = {
+  state: "not_requested" | "invalid_phone" | "ready" | "lookup_unavailable" | "waiting_reply" | "inbound_received" | "existing_chat";
+  conversation_id: string | null;
+  phone: string | null;
+  message: string | null;
+  sent_at: string | null;
+  mode: "ai" | "human" | null;
+};
+
+export async function markWhatsAppFirstContactSent(id: number): Promise<ApiEnvelope<null>> {
+  return callApi("/api/v2/pipelines/whatsapp-first-contact/mark-sent", {
     token: await token(),
     body: { id },
   });

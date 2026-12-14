@@ -7,7 +7,7 @@ import InboundLeadFieldsBIZ, {
   toInboundLeadPayload,
 } from "@/components/forms/InboundLeadFieldsBIZ";
 import { Check } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import PageMargin from "@/components/layouts/PageMargin";
 import { V2_FORM_ANCHOR } from "@/lib/biz-home-v2";
 
@@ -15,10 +15,13 @@ type SubmitState = "idle" | "sending" | "sent" | "duplicate" | "error";
 
 export default function LeadFormHomeBIZ() {
   const [submitState, setSubmitState] = useState<SubmitState>("idle");
+  const submissionId = useRef<string | null>(null);
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const payload = toInboundLeadPayload(event.currentTarget);
+    if (submitState === "sending") return;
+    submissionId.current ??= crypto.randomUUID();
+    const payload = toInboundLeadPayload(event.currentTarget, submissionId.current);
 
     setSubmitState("sending");
     const result = await createInboundLead(payload);

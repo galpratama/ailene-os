@@ -9,13 +9,16 @@ const labelClass = "grid gap-2 text-xs font-semibold text-biz-ink";
 
 // A company name that is already taken gets the submitter appended by the API, so it is sent as typed.
 export function toInboundLeadPayload(
-  form: HTMLFormElement
+  form: HTMLFormElement,
+  submissionId: string,
 ): InboundLeadPayload {
   const data = new FormData(form);
   const text = (key: string) => String(data.get(key) ?? "").trim();
 
   return {
     company_name: text("company"),
+    submission_id: submissionId,
+    whatsapp_opt_in: data.has("whatsapp_opt_in"),
     contact: {
       full_name: text("name"),
       email: text("email") || null,
@@ -95,6 +98,10 @@ export default function InboundLeadFieldsBIZ() {
             </option>
           ))}
         </select>
+      </label>
+      <label className="flex items-start gap-2 text-sm text-biz-ink sm:col-span-2">
+        <input type="checkbox" name="whatsapp_opt_in" className="mt-0.5 size-4 shrink-0 accent-biz-forest" />
+        Saya bersedia dihubungi Ailene lewat WhatsApp terkait permintaan ini.
       </label>
     </div>
   );

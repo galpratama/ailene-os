@@ -36,13 +36,15 @@ const needFields: { key: keyof Needs; label: string; noteLabel: string; options:
 const inputClass = "min-h-12 w-full min-w-0 rounded-lg border border-v2-rule bg-white px-3.5 text-base text-v2-ink outline-none placeholder:text-v2-ink-3/80 hover:border-v2-ink-3 focus:border-v2-forest focus:ring-3 focus:ring-v2-green/22 aria-invalid:border-v2-red aria-invalid:ring-3 aria-invalid:ring-v2-red/12";
 const labelClass = "mb-1.5 block text-sm font-bold";
 
-function toPayload(needs: Needs, contact: Contact): InboundLeadPayload {
+function toPayload(needs: Needs, contact: Contact, submissionId: string, whatsappOptIn: boolean): InboundLeadPayload {
   const note = needFields.flatMap((field) => {
     const option = field.options.find((option) => option.value === needs[field.key]);
     return option ? [`${field.noteLabel}: ${option.label}`] : [];
   }).join("\n");
   return {
     company_name: contact.company.trim(),
+    submission_id: submissionId,
+    whatsapp_opt_in: whatsappOptIn,
     contact: {
       full_name: contact.name.trim(), email: contact.email.trim(), phone: contact.phone.trim(),
       job_title: contact.role.trim() || null,
@@ -60,6 +62,7 @@ export default function ConsultationFormBIZ() {
   const formRef = useRef<HTMLFormElement>(null);
   const doneRef = useRef<HTMLDivElement>(null);
   const submittingRef = useRef(false);
+  const submissionId = useRef<string | null>(null);
   const mutation = useMutation({
     mutationFn: async (payload: InboundLeadPayload) => requireApiSuccess(await createInboundLead(payload)),
     retry: false,
@@ -95,7 +98,9 @@ export default function ConsultationFormBIZ() {
     }
     submittingRef.current = true;
     try {
-      await mutation.mutateAsync(toPayload(needs, contact));
+      const whatsappOptIn = new FormData(event.currentTarget).has("whatsapp_opt_in");
+      submissionId.current ??= crypto.randomUUID();
+      await mutation.mutateAsync(toPayload(needs, contact, submissionId.current, whatsappOptIn));
     } catch {
       // The mutation displays an error and preserves all fields for a retry.
     } finally {
@@ -110,7 +115,7 @@ export default function ConsultationFormBIZ() {
       <div ref={doneRef} tabIndex={-1} role="status" className="scroll-mt-24 outline-none">
         <span className="mb-4 inline-flex items-center rounded-full bg-v2-lime px-3 py-1 text-xs font-extrabold text-v2-forest">Terkirim</span>
         <h3 className="font-jakarta text-3xl font-extrabold tracking-[-0.035em]">Terima kasih, {firstName}.</h3>
-        <p className="mt-3 text-v2-ink-2">AI Adoption Consultant kami akan menghubungi Anda lewat WhatsApp untuk memilih waktu konsultasi.</p>
+        <p className="mt-3 text-v2-ink-2">Tim kami akan menghubungi Anda untuk menentukan waktu konsultasi.</p>
         <a href={whatsappAfter} target="_blank" rel="noopener noreferrer" onClick={() => trackWhatsAppLead({ placement: "lead_form" })} className={`${V2_TEXT_LINK} mt-5 inline-flex items-center gap-2`}>
           <IconBrandWhatsapp size={20} className="shrink-0" aria-hidden="true" />
           Ingin lebih cepat? Kirim WhatsApp sekarang
@@ -155,7 +160,11 @@ export default function ConsultationFormBIZ() {
           ))}
         </div>
       </fieldset>
-      <p className="mt-5 text-xs leading-relaxed text-v2-ink-3">Data Anda hanya kami pakai untuk menghubungi Anda soal konsultasi ini, sesuai UU PDP.</p>
+      <label className="mt-5 flex items-start gap-2 text-sm text-v2-ink-2">
+        <input type="checkbox" name="whatsapp_opt_in" disabled={mutation.isPending} className="mt-0.5 size-4 shrink-0 accent-v2-forest" />
+        Saya bersedia dihubungi Ailene lewat WhatsApp terkait permintaan ini.
+      </label>
+      <p className="mt-3 text-xs leading-relaxed text-v2-ink-3">Data Anda hanya kami pakai untuk menghubungi Anda soal konsultasi ini, sesuai UU PDP.</p>
       {mutation.isError && (
         <p role="alert" className="mt-4 rounded-lg bg-v2-red-soft px-4 py-3.5 text-sm font-semibold text-v2-red">
           Formulir belum terkirim. Coba kirim lagi, atau hubungi kami lewat{" "}

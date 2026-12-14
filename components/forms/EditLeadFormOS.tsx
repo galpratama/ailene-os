@@ -17,6 +17,7 @@ import AlertConfirmationOS from "@/components/modals/AlertConfirmationOS";
 import SheetOS from "@/components/modals/SheetOS";
 import RecordTimelineOS from "@/components/elements/RecordTimelineOS";
 import LeadRepositoryOS from "@/components/static-sections/LeadRepositoryOS";
+import LeadWhatsAppFirstContactOS from "@/components/elements/LeadWhatsAppFirstContactOS";
 import { useSession } from "@/contexts/SessionContext";
 import { useIndustryList } from "@/hooks/useIndustryList";
 import { useUserList } from "@/hooks/useUserList";
@@ -103,11 +104,15 @@ export default function EditLeadFormOS({
       requireApiData(await getCompanyDetails(pipeline!.company_id)),
     enabled: !!sessionToken && isOpen && !!pipeline,
   });
-  // Only the stage timeline needs this, so it never gates the form.
+  // History and first-contact status load independently of the editable fields.
   const historyQuery = useQuery({
     queryKey: ["sales", "pipeline", pipelineId],
     queryFn: async () => requireApiData(await getPipelineDetails(pipelineId!)),
     enabled: !!sessionToken && isOpen && pipelineId !== null,
+    refetchInterval: (query) => {
+      const state = query.state.data?.whatsapp_first_contact?.state;
+      return state === "ready" || state === "lookup_unavailable" || state === "waiting_reply" ? 10_000 : false;
+    },
   });
   const company = companyQuery.data;
   const primaryContact =
@@ -335,6 +340,7 @@ export default function EditLeadFormOS({
           </div>
           <div className="flex flex-1 flex-col gap-4 overflow-y-auto px-6 py-5">
             {tab === "repository" ? <LeadRepositoryOS key={pipeline.id} pipelineId={pipeline.id} sessionToken={sessionToken} disabled={isLogoUploading || saveMutation.isPending || deleteMutation.isPending} /> : <>
+            {historyQuery.data?.whatsapp_first_contact && <LeadWhatsAppFirstContactOS key={pipeline.id} pipelineId={pipeline.id} contact={historyQuery.data.whatsapp_first_contact} />}
             <div className="flex flex-col gap-3 rounded-xl border border-line-soft bg-gray-50 p-4 dark:bg-zinc-800/50">
               <p className="text-sm font-semibold text-gray-800 dark:text-zinc-200">
                 Company
