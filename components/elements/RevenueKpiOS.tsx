@@ -19,6 +19,7 @@ export default function RevenueKpiOS({
   pending,
   pendingBlocker,
   isLoading,
+  icon,
 }: {
   label: string;
   value?: string;
@@ -32,12 +33,14 @@ export default function RevenueKpiOS({
   pending?: string;
   pendingBlocker?: PendingBlocker;
   isLoading?: boolean;
+  icon?: ReactNode;
 }) {
   const up = (change ?? 0) >= 0;
   const good = invertChange ? !up : up;
   return (
     <div className="flex min-w-0 flex-col rounded-xl border border-line bg-card-bg px-4 py-3.5">
-      <div className="flex items-start gap-1">
+      <div className={`flex gap-1 ${icon ? "items-center" : "items-start"}`}>
+        {icon && <span aria-hidden="true" className="mr-1.5 flex size-7 shrink-0 items-center justify-center rounded-lg bg-claude/10 text-claude dark:bg-claude/20 dark:text-lime-bright">{icon}</span>}
         <p className="min-w-0 flex-1 text-xs font-medium text-gray-600 dark:text-zinc-300">{label}</p>
         {info && <InfoTooltipOS label={label} explanation={info} />}
       </div>

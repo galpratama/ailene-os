@@ -13,11 +13,14 @@ import { createWhatsAppAgent, getWhatsAppAgent, listWhatsAppAgents, selectActive
 import { requireApiData } from "@/lib/api-result";
 import { showErrorToast, showSuccessToast } from "@/lib/toast";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Bot, Loader2, Pause, Play, Plus, RefreshCw } from "lucide-react";
+import { BookOpen, Bot, Cpu, History, Loader2, Lock, Pause, Play, Plus, RefreshCw, Search, SlidersHorizontal } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
 
 type Tab = "configuration" | "knowledge";
 type Navigation = { id: string } | { tab: Tab };
+
+const updatedFormat = new Intl.DateTimeFormat("id-ID", { timeZone: "Asia/Jakarta", day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+const tabs = [{ value: "configuration", label: "Prompt & perilaku", icon: SlidersHorizontal }, { value: "knowledge", label: "Knowledge", icon: BookOpen }] as const;
 
 export default function AgentSettingsPageOS({ sessionToken }: { sessionToken: string }) {
   const session = useSession();
@@ -28,6 +31,7 @@ export default function AgentSettingsPageOS({ sessionToken }: { sessionToken: st
   const [keyword, setKeyword] = useState("");
   const [page, setPage] = useState(1);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [creating, setCreating] = useState(false);
   const [name, setName] = useState("");
   const [tab, setTab] = useState<Tab>("configuration");
   const [dirty, setDirty] = useState(false);
@@ -43,7 +47,7 @@ export default function AgentSettingsPageOS({ sessionToken }: { sessionToken: st
     mutationFn: async () => requireApiData(await createWhatsAppAgent(name.trim())),
     onError: (error) => showErrorToast(error),
     onSuccess: async (created) => {
-      setName(""); setSelectedId(created.id); setTab("configuration"); setInput(""); setPage(1);
+      setName(""); setCreating(false); setSelectedId(created.id); setTab("configuration"); setInput(""); setPage(1);
       client.setQueryData(["whatsapp", "agents", "details", created.id], created);
       await client.invalidateQueries({ queryKey: ["whatsapp", "agents"] });
       showSuccessToast("Draft agent dibuat. Lengkapi pengaturannya sebelum diaktifkan.");
@@ -69,31 +73,64 @@ export default function AgentSettingsPageOS({ sessionToken }: { sessionToken: st
     setDirty(false); setPendingNavigation(null);
   }
   function submit(event: FormEvent) { event.preventDefault(); if (name.trim() && !dirty && !saving && !status.isPending && !create.isPending) create.mutate(); }
-  if (!allowed) return <WhatsAppWorkspaceOS><div className="grid gap-4 rounded-xl border bg-card-bg p-6"><p className="text-sm text-gray-500">Pengaturan agent hanya dapat diakses administrator.</p><AppButton href="/whatsapp/chat" variant="secondary" size="sm" className="w-fit">Kembali ke Chat</AppButton></div></WhatsAppWorkspaceOS>;
-  return <WhatsAppWorkspaceOS><div className="grid gap-5 pb-6">
-    <div className="grid items-start gap-5 lg:grid-cols-[280px_minmax(0,1fr)]">
-      <aside className="grid gap-4 rounded-xl border bg-card-bg p-4">
-        <AppInput inputId="agent-search" label="Agent Ailene" placeholder="Cari agent…" value={input} onChange={(event) => { setInput(event.target.value); setPage(1); }} />
-        {list.isPending && <p role="status" className="flex items-center gap-2 text-sm text-gray-500"><Loader2 size={15} className="animate-spin" /> Memuat agent…</p>}
+
+  if (!allowed) return <WhatsAppWorkspaceOS><div className="mx-auto mt-10 grid max-w-md justify-items-center gap-3 rounded-2xl border border-line bg-card-bg p-8 text-center"><span className="flex size-12 items-center justify-center rounded-xl bg-gray-100 text-gray-500 dark:bg-zinc-800 dark:text-zinc-400"><Lock size={20} aria-hidden="true" /></span><h2 className="font-heading text-base font-semibold">Khusus administrator</h2><p className="text-sm text-gray-500 dark:text-zinc-400">Pengaturan agent hanya dapat diakses administrator.</p><AppButton href="/whatsapp/chat" variant="outline" size="sm">Kembali ke Chat</AppButton></div></WhatsAppWorkspaceOS>;
+  return <WhatsAppWorkspaceOS><div className="grid items-start gap-4 pb-6 lg:grid-cols-[18.5rem_minmax(0,1fr)]">
+    <aside aria-label="Daftar agent" className="flex flex-col overflow-hidden rounded-2xl border border-line bg-card-bg shadow-sm lg:sticky lg:top-4">
+      <div className="space-y-3 border-b border-line-soft p-3">
+        <div className="flex items-center justify-between gap-2 px-1"><h2 className="font-heading text-base font-semibold">Agent</h2>{list.data && <span className="text-xs tabular-nums text-gray-500 dark:text-zinc-400">{list.data.metapaging.total_data} agent</span>}</div>
+        <AppInput inputId="agent-search" type="search" icon={<Search size={15} />} aria-label="Cari agent" placeholder="Cari agent…" value={input} onChange={(event) => { setInput(event.target.value); setPage(1); }} />
+      </div>
+      <div className="p-2">
+        {list.isPending && <div role="status" aria-label="Memuat agent" className="space-y-1 animate-pulse motion-reduce:animate-none">{[0, 1, 2].map((index) => <div key={index} className="flex items-center gap-3 p-2.5"><span className="size-9 rounded-lg bg-line-soft" /><span className="flex-1 space-y-1.5"><span className="block h-3 w-3/4 rounded bg-line-soft" /><span className="block h-2.5 w-1/2 rounded bg-line-soft" /></span></div>)}</div>}
         {list.isError && <WhatsAppErrorOS error={list.error} onRetry={() => void list.refetch()} />}
         {list.data && <>
-          <div className="grid gap-2">{list.data.list.map((entry) => <AppButton key={entry.id} type="button" variant={entry.id === id ? "primary" : "secondary"} size="sm" className="h-auto min-h-10 justify-between gap-2 py-2.5 text-left" aria-current={entry.id === id ? "true" : undefined} onClick={() => navigate({ id: entry.id })}><span className="min-w-0 truncate">{entry.name}</span>{entry.is_active && <span className="shrink-0 text-xs">Aktif</span>}</AppButton>)}{list.data.list.length === 0 && <p className="py-3 text-sm text-gray-500">{keyword ? "Agent tidak ditemukan." : "Belum ada agent."}</p>}</div>
-          {list.data.metapaging.total_page > 1 && <div className="flex justify-between gap-2"><AppButton variant="secondary" size="sm" disabled={page <= 1} onClick={() => setPage(page - 1)}>Sebelumnya</AppButton><AppButton variant="secondary" size="sm" disabled={page >= list.data.metapaging.total_page} onClick={() => setPage(page + 1)}>Berikutnya</AppButton></div>}
-          <p className="text-xs text-gray-500 dark:text-zinc-400">{list.data.active_agent_id ? "Satu agent sedang aktif untuk workspace Ailene." : "Balasan AI Ailene saat ini nonaktif."}</p>
+          <ul className="space-y-0.5">{list.data.list.map((entry) => {
+            const current = entry.id === id;
+            return <li key={entry.id}><AppButton type="button" variant="row" size="bare" aria-current={current ? "true" : undefined} onClick={() => navigate({ id: entry.id })} className={`relative flex w-full items-center gap-3 rounded-xl p-2.5 text-left focus-visible:outline-2 focus-visible:outline-claude ${current ? "bg-claude/8 hover:bg-claude/10 dark:bg-white/6 dark:hover:bg-white/8" : ""}`}>
+              {current && <span aria-hidden="true" className="absolute inset-y-2.5 left-0 w-0.75 rounded-full bg-claude dark:bg-lime-bright" />}
+              <span className={`flex size-9 shrink-0 items-center justify-center rounded-lg ${entry.is_active ? "bg-claude text-lime-bright" : "bg-gray-100 text-gray-500 dark:bg-zinc-800 dark:text-zinc-400"}`}><Bot size={17} aria-hidden="true" /></span>
+              <span className="min-w-0 flex-1"><span className="block truncate text-sm font-medium">{entry.name}</span><span className="mt-0.5 flex items-center gap-1.5 text-[11px] text-gray-500 dark:text-zinc-400">{entry.is_active ? <><span aria-hidden="true" className="size-1.5 rounded-full bg-hijau" />Aktif membalas</> : <>Draft · {updatedFormat.format(new Date(entry.updated_at))}</>}</span></span>
+            </AppButton></li>;
+          })}</ul>
+          {list.data.list.length === 0 && <p className="px-3 py-6 text-center text-sm text-gray-500 dark:text-zinc-400">{keyword ? "Agent tidak ditemukan." : "Belum ada agent."}</p>}
+          {list.data.metapaging.total_page > 1 && <div className="flex items-center justify-between gap-2 px-1 pt-2"><AppButton variant="secondary" size="sm" disabled={page <= 1} onClick={() => setPage(page - 1)}>Sebelumnya</AppButton><span className="text-xs tabular-nums text-gray-500">{page}/{list.data.metapaging.total_page}</span><AppButton variant="secondary" size="sm" disabled={page >= list.data.metapaging.total_page} onClick={() => setPage(page + 1)}>Berikutnya</AppButton></div>}
         </>}
-        <form onSubmit={submit} className="grid gap-2 border-t border-line-soft pt-4"><AppInput inputId="new-agent-name" label="Buat draft agent" placeholder="Nama agent baru" value={name} characterLength={100} disabled={create.isPending} onChange={(event) => setName(event.target.value)} /><AppButton type="submit" variant="secondary" size="sm" disabled={!name.trim() || dirty || create.isPending}>{create.isPending ? <Loader2 size={14} className="animate-spin" /> : <Plus size={14} />} Buat agent</AppButton></form>
-      </aside>
-      <section className="min-w-0 rounded-xl border bg-card-bg p-4 sm:p-6">
-        {!id && !list.isPending && <div className="grid gap-2 py-12 text-center"><Bot size={30} className="mx-auto text-gray-400" /><h2 className="font-semibold">Pilih atau buat agent</h2><p className="text-sm text-gray-500">Agent baru disimpan sebagai draft dan tidak langsung membalas pesan.</p></div>}
-        {id && details.isPending && <p role="status" className="flex items-center gap-2 py-12 text-sm text-gray-500"><Loader2 size={16} className="animate-spin" /> Memuat pengaturan…</p>}
-        {details.isError && <WhatsAppErrorOS error={details.error} onRetry={() => void details.refetch()} />}
-        {agent && <>
-          <div className="mb-5 flex flex-wrap items-start justify-between gap-3"><div><div className="flex flex-wrap items-center gap-2"><h2 className="text-lg font-semibold">{agent.name}</h2><AgentStatusLabelOS active={agent.is_active} /></div><p className="mt-1 text-xs text-gray-500 dark:text-zinc-400">Perubahan tersimpan untuk agent Ailene ini. Menyimpan draft tidak mengaktifkan balasan AI.</p></div><div className="flex gap-2"><AppButton type="button" variant="secondary" size="iconSm" aria-label="Muat ulang pengaturan" title={dirty ? "Simpan atau batalkan perubahan sebelum memuat ulang" : "Muat ulang pengaturan"} disabled={dirty || details.isFetching || status.isPending} onClick={() => { void details.refetch(); void list.refetch(); }}><RefreshCw size={14} /></AppButton><AppButton type="button" variant={agent.is_active ? "secondary" : "primary"} size="sm" disabled={dirty || !list.data || details.isFetching || status.isPending} onClick={() => setConfirmStatus(true)}>{agent.is_active ? <Pause size={14} /> : <Play size={14} />}{agent.is_active ? "Nonaktifkan" : "Aktifkan agent"}</AppButton></div></div>
-          <div role="tablist" aria-label="Pengaturan agent" className="mb-5 flex gap-1 border-b border-line-soft">{([{ value: "configuration", label: "Prompt & perilaku" }, { value: "knowledge", label: "Knowledge" }] as const).map((item) => <button key={item.value} type="button" role="tab" aria-selected={tab === item.value} className={`border-b-2 px-4 py-3 text-sm ${tab === item.value ? "border-claude font-semibold text-claude dark:text-lime-bright" : "border-transparent text-gray-500 dark:text-zinc-400"}`} onClick={() => navigate({ tab: item.value })}>{item.label}</button>)}</div>
-          <div role="tabpanel">{tab === "configuration" ? <AgentSettingsFormOS key={`${agent.id}-${agent.config_version}`} agent={agent} onDirtyChange={setDirty} onSavingChange={setSaving} /> : <AgentKnowledgeSettingsOS key={agent.id} agent={agent} onDirtyChange={setDirty} onSavingChange={setSaving} />}</div>
-        </>}
-      </section>
-    </div>
+      </div>
+      {list.data && <p className={`mx-3 mb-3 flex items-start gap-2 rounded-lg px-3 py-2 text-xs ${list.data.active_agent_id ? "bg-hijau-t text-claude dark:bg-claude/20 dark:text-lime-bright" : "bg-gray-100 text-gray-600 dark:bg-zinc-800 dark:text-zinc-300"}`}><span aria-hidden="true" className={`mt-1 size-1.5 shrink-0 rounded-full ${list.data.active_agent_id ? "bg-hijau" : "bg-gray-400"}`} />{list.data.active_agent_id ? "Satu agent sedang aktif membalas WhatsApp Ailene." : "Balasan AI Ailene sedang nonaktif. Semua pesan dibalas tim."}</p>}
+      <div className="border-t border-line-soft p-3">
+        {creating ? <form onSubmit={submit} className="grid gap-2">
+          <AppInput inputId="new-agent-name" label="Nama agent baru" placeholder="Mis. Asisten first meeting" value={name} characterLength={100} disabled={create.isPending} autoFocus onChange={(event) => setName(event.target.value)} />
+          <div className="flex gap-2"><AppButton type="button" variant="secondary" size="sm" disabled={create.isPending} onClick={() => { setCreating(false); setName(""); }}>Batal</AppButton><AppButton type="submit" size="sm" className="flex-1 justify-center" disabled={!name.trim() || dirty || create.isPending}>{create.isPending ? <Loader2 size={14} className="animate-spin" /> : <Plus size={14} />}Buat draft</AppButton></div>
+          {dirty && <p className="text-[11px] text-gray-500 dark:text-zinc-400">Simpan atau batalkan perubahan agent ini dulu.</p>}
+        </form> : <AppButton type="button" variant="outlineDashed" size="md" className="w-full justify-center" onClick={() => setCreating(true)}><Plus size={14} />Agent baru</AppButton>}
+      </div>
+    </aside>
+
+    <section aria-label="Pengaturan agent" className="min-w-0 rounded-2xl border border-line bg-card-bg shadow-sm">
+      {!id && !list.isPending && <div className="grid justify-items-center gap-2 px-6 py-20 text-center"><span className="flex size-14 items-center justify-center rounded-2xl bg-claude/10 text-claude dark:bg-claude/20 dark:text-lime-bright"><Bot size={26} aria-hidden="true" /></span><h2 className="mt-2 font-heading text-lg font-semibold">Pilih atau buat agent</h2><p className="max-w-sm text-sm text-gray-500 dark:text-zinc-400">Agent baru disimpan sebagai draft dan tidak langsung membalas pesan.</p><AppButton variant="primary" size="sm" className="mt-2" onClick={() => setCreating(true)}><Plus size={14} />Agent baru</AppButton></div>}
+      {id && details.isPending && <div role="status" aria-label="Memuat pengaturan" className="space-y-4 p-6 animate-pulse motion-reduce:animate-none"><div className="flex items-center gap-4"><span className="size-14 rounded-2xl bg-line-soft" /><span className="flex-1 space-y-2"><span className="block h-4 w-48 rounded bg-line-soft" /><span className="block h-3 w-72 rounded bg-line-soft" /></span></div><span className="block h-9 w-72 rounded-xl bg-line-soft" /><span className="block h-64 rounded-xl bg-line-soft" /></div>}
+      {details.isError && <div className="p-4"><WhatsAppErrorOS error={details.error} onRetry={() => void details.refetch()} /></div>}
+      {agent && <>
+        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-line-soft p-4 sm:p-6">
+          <div className="flex min-w-0 flex-1 items-center gap-4">
+            <span className={`flex size-14 shrink-0 items-center justify-center rounded-2xl ${agent.is_active ? "bg-claude text-lime-bright" : "bg-gray-100 text-gray-500 dark:bg-zinc-800 dark:text-zinc-400"}`}><Bot size={26} aria-hidden="true" /></span>
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2"><h2 className="truncate font-heading text-lg font-semibold">{agent.name}</h2><AgentStatusLabelOS active={agent.is_active} inactiveLabel="Draft" /></div>
+              <p className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-gray-500 dark:text-zinc-400"><span className="inline-flex items-center gap-1.5"><Cpu size={13} aria-hidden="true" />{agent.model ? `${agent.model.display_name} · ${agent.model.provider}` : "Model belum dipilih"}</span><span className="inline-flex items-center gap-1.5"><History size={13} aria-hidden="true" />Versi {agent.config_version} · {updatedFormat.format(new Date(agent.updated_at))}</span></p>
+            </div>
+          </div>
+          <div className="flex shrink-0 items-center gap-2">
+            <AppButton type="button" variant="outline" size="icon" aria-label="Muat ulang pengaturan" title={dirty ? "Simpan atau batalkan perubahan sebelum memuat ulang" : "Muat ulang pengaturan"} disabled={dirty || details.isFetching || status.isPending} onClick={() => { void details.refetch(); void list.refetch(); }}><RefreshCw size={14} className={details.isFetching ? "animate-spin motion-reduce:animate-none" : undefined} /></AppButton>
+            <AppButton type="button" variant={agent.is_active ? "outline" : "primary"} size="md" title={dirty ? "Simpan perubahan sebelum mengubah status" : undefined} disabled={dirty || !list.data || details.isFetching || status.isPending} onClick={() => setConfirmStatus(true)}>{agent.is_active ? <Pause size={14} /> : <Play size={14} />}{agent.is_active ? "Nonaktifkan" : "Aktifkan agent"}</AppButton>
+          </div>
+        </div>
+        <div className="px-4 pt-4 sm:px-6">
+          <div role="tablist" aria-label="Pengaturan agent" className="inline-flex rounded-xl border border-sb-border-soft bg-sb-tab-track-bg p-0.5">{tabs.map(({ value, label, icon: Icon }) => <button key={value} type="button" role="tab" id={`agent-tab-${value}`} aria-controls="agent-tabpanel" aria-selected={tab === value} className={`flex h-8 items-center gap-1.5 rounded-lg px-3.5 text-xs transition-colors ${tab === value ? "bg-sb-tab-active-bg font-semibold text-sb-item-active-text shadow-sm" : "font-medium text-sb-text hover:text-sb-text-strong"}`} onClick={() => navigate({ tab: value })}><Icon size={14} aria-hidden="true" />{label}</button>)}</div>
+        </div>
+        <div role="tabpanel" id="agent-tabpanel" aria-labelledby={`agent-tab-${tab}`} className="px-4 pb-4 pt-2 sm:px-6 sm:pb-6">{tab === "configuration" ? <AgentSettingsFormOS key={`${agent.id}-${agent.config_version}`} agent={agent} onDirtyChange={setDirty} onSavingChange={setSaving} /> : <AgentKnowledgeSettingsOS key={agent.id} agent={agent} onDirtyChange={setDirty} onSavingChange={setSaving} />}</div>
+      </>}
+    </section>
     <AlertConfirmationOS isOpen={pendingNavigation !== null} onClose={() => setPendingNavigation(null)} onConfirm={() => { if (pendingNavigation) applyNavigation(pendingNavigation); }} title="Buang perubahan yang belum disimpan?" message="Perubahan pada editor ini akan hilang jika Anda berpindah." confirmLabel="Buang perubahan" cancelLabel="Lanjut edit" destructive />
     <AlertConfirmationOS isOpen={confirmStatus} onClose={() => { if (!status.isPending) setConfirmStatus(false); }} onConfirm={() => status.mutate()} isPending={status.isPending} title={agent?.is_active ? "Nonaktifkan balasan AI?" : "Aktifkan agent ini?"} message={agent?.is_active ? "Balasan otomatis Ailene akan berhenti. Pesan manual tetap dapat dikirim tim." : "Agent ini akan menjadi agent aktif Ailene dan dapat membalas pesan pelanggan otomatis. Agent yang sebelumnya aktif akan digantikan."} confirmLabel={agent?.is_active ? "Nonaktifkan" : "Aktifkan agent"} cancelLabel="Batal" />
   </div></WhatsAppWorkspaceOS>;

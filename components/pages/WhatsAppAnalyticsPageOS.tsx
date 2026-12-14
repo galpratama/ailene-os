@@ -17,9 +17,12 @@ import AnalyticsDataTableOS, { type AnalyticsColumn } from "@/components/element
 import RevenueKpiOS from "@/components/elements/RevenueKpiOS";
 import WhatsAppErrorOS from "@/components/elements/WhatsAppErrorOS";
 import WhatsAppWorkspaceOS from "@/components/navigations/WhatsAppWorkspaceOS";
-import { ArrowRight, Clock3, RefreshCw } from "lucide-react";
+import WhatsAppAvatarOS from "@/components/elements/WhatsAppAvatarOS";
+import Label, { labelVariantStyle } from "@/components/labels/Label";
+import { ArrowDownLeft, ArrowRight, ArrowUpRight, CalendarRange, CircleCheck, Hourglass, MessagesSquare, RefreshCw, Reply, Timer } from "lucide-react";
 
 const count = (value: number) => value.toLocaleString("id-ID");
+const shortDate = (value: string) => new Intl.DateTimeFormat("id-ID", { timeZone: "UTC", day: "numeric", month: "short", year: "numeric" }).format(new Date(`${value}T00:00:00Z`));
 const change = (current: number | null, previous: number | null) => current === null || previous === null || previous === 0 ? null : (current - previous) / previous;
 const dailyColumns: AnalyticsColumn<WhatsAppDaily>[] = [
   { key: "date", label: "Tanggal", value: (row) => row.date },
@@ -48,11 +51,11 @@ const stageColumns: AnalyticsColumn<WhatsAppStageCount>[] = [
   { key: "human", label: "Mode manual", value: (row) => row.mode_human_count },
 ];
 const unansweredColumns: AnalyticsColumn<WhatsAppUnanswered>[] = [
-  { key: "name", label: "Kontak", value: (row) => row.full_name || row.phone_number, render: (row) => <span className="flex flex-col gap-0.5"><span className="font-medium text-gray-900 dark:text-zinc-100">{row.full_name || row.phone_number}</span><span className="text-xs text-gray-500 dark:text-zinc-400">{row.brand_name || row.phone_number}</span></span> },
+  { key: "name", label: "Kontak", value: (row) => row.full_name || row.phone_number, render: (row) => <span className="flex items-center gap-3"><WhatsAppAvatarOS name={row.full_name || row.phone_number} /><span className="flex min-w-0 flex-col gap-0.5"><span className="truncate font-medium text-gray-900 dark:text-zinc-100">{row.full_name || row.phone_number}</span><span className="truncate text-xs tabular-nums text-gray-500 dark:text-zinc-400">{row.brand_name || row.phone_number}</span></span></span> },
   { key: "since", label: "Menunggu sejak", value: (row) => row.first_unanswered_at, render: (row) => whatsappTime(row.first_unanswered_at, true) },
-  { key: "hours", label: "Waktu tunggu", value: (row) => row.waiting_hours, render: (row) => <span className="tabular-nums">{whatsappResponseTime(row.waiting_hours * 3600)}</span> },
+  { key: "hours", label: "Waktu tunggu", value: (row) => row.waiting_hours, render: (row) => <Label variant={row.waiting_hours >= 24 ? "merah" : row.waiting_hours >= 1 ? "kuning" : "gray"} className="tabular-nums"><Hourglass size={11} aria-hidden="true" />{whatsappResponseTime(row.waiting_hours * 3600)}</Label> },
   { key: "turns", label: "Giliran", value: (row) => row.unanswered_turn_count },
-  { key: "open", label: "Tindak lanjut", value: (row) => row.conv_id, render: (row) => <AppButton href={`/whatsapp/chat?conversation=${encodeURIComponent(row.conv_id)}&search=${encodeURIComponent(row.phone_number)}`} variant="secondary" size="sm">Buka chat<ArrowRight size={13} /></AppButton> },
+  { key: "open", label: "Tindak lanjut", value: (row) => row.conv_id, render: (row) => <AppButton href={`/whatsapp/chat?conversation=${encodeURIComponent(row.conv_id)}&search=${encodeURIComponent(row.phone_number)}`} variant="outline" size="sm">Buka chat<ArrowRight size={13} /></AppButton> },
 ];
 
 export default function WhatsAppAnalyticsPageOS({ sessionToken }: { sessionToken: string }) {
@@ -83,29 +86,53 @@ function Analytics({ enabled }: { enabled: boolean }) {
   function preset(length: number) { setStart(shiftDate(today, 1 - length)); setEnd(today); setPage(1); }
   function refresh() { void analytics.refetch(); if (page > 1) void laterPage.refetch(); }
 
-  return <div className="space-y-5 pb-6">
-    <div className="flex flex-wrap items-end justify-between gap-4 rounded-xl border border-line bg-card-bg p-4">
-      <div className="flex flex-wrap items-end gap-3">
-        <div className="flex gap-1 rounded-lg border border-line p-1" role="group" aria-label="Rentang cepat">
-          {[7, 30, 90].map((length) => <button type="button" key={length} onClick={() => preset(length)} aria-pressed={start === shiftDate(today, 1 - length) && end === today} className={`rounded-lg px-3 py-2 text-xs font-medium ${start === shiftDate(today, 1 - length) && end === today ? "bg-lime-bright text-forest-deep" : "text-gray-500 hover:bg-gray-100 dark:text-zinc-400 dark:hover:bg-zinc-800"}`}>{length} hari</button>)}
+  const presetActive = (length: number) => start === shiftDate(today, 1 - length) && end === today;
+  const rangeLabel = dateError ? "Periode belum valid" : `${shortDate(start)} – ${shortDate(end)}`;
+  const longestWait = page === 1 ? data?.unanswered.list[0]?.waiting_hours : undefined;
+  const flowTotal = incoming + outgoing;
+
+  return <div className="space-y-4 pb-6">
+    <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-card-bg p-2 pl-4 shadow-sm">
+      <p className="flex items-center gap-2 text-sm"><CalendarRange size={16} className="text-claude dark:text-lime-bright" aria-hidden="true" /><span className="font-semibold tabular-nums">{rangeLabel}</span>{!dateError && <span className="text-xs text-gray-500 dark:text-zinc-400">· {days} hari · WIB</span>}</p>
+      <div className="flex flex-wrap items-center gap-2">
+        <div className="flex rounded-xl border border-sb-border-soft bg-sb-tab-track-bg p-0.5" role="group" aria-label="Rentang cepat">
+          {[7, 30, 90].map((length) => <button type="button" key={length} onClick={() => preset(length)} aria-pressed={presetActive(length)} className={`h-8 rounded-lg px-3 text-xs transition-colors ${presetActive(length) ? "bg-sb-tab-active-bg font-semibold text-sb-item-active-text shadow-sm" : "font-medium text-sb-text hover:text-sb-text-strong"}`}>{length} hari</button>)}
         </div>
-        <AppInput inputId="wa-start" type="date" label="Dari tanggal" value={start} max={end || today} onChange={(event) => { setStart(event.target.value); setPage(1); }} />
-        <AppInput inputId="wa-end" type="date" label="Sampai tanggal" value={end} min={start} max={today} errorMessage={dateError} onChange={(event) => { setEnd(event.target.value); setPage(1); }} />
+        <div className="flex items-center gap-1.5">
+          <AppInput inputId="wa-start" type="date" aria-label="Dari tanggal" className="h-9 w-38 py-1.5 text-xs" value={start} max={end || today} onChange={(event) => { setStart(event.target.value); setPage(1); }} />
+          <span className="text-xs text-gray-400" aria-hidden="true">–</span>
+          <AppInput inputId="wa-end" type="date" aria-label="Sampai tanggal" className="h-9 w-38 py-1.5 text-xs" value={end} min={start} max={today} onChange={(event) => { setEnd(event.target.value); setPage(1); }} />
+        </div>
+        <AppButton variant="outline" size="md" disabled={!!dateError || analytics.isFetching || laterPage.isFetching} onClick={refresh} aria-label="Refresh data"><RefreshCw size={14} className={analytics.isFetching ? "animate-spin motion-reduce:animate-none" : undefined} /><span className="hidden sm:inline">Refresh</span></AppButton>
       </div>
-      <AppButton variant="secondary" size="sm" disabled={!!dateError || analytics.isFetching || laterPage.isFetching} onClick={refresh}><RefreshCw size={14} className={analytics.isFetching ? "animate-spin motion-reduce:animate-none" : undefined} />Refresh</AppButton>
     </div>
+    {dateError && <p role="alert" className="px-1 text-xs text-red-600 dark:text-red-400">{dateError}</p>}
     {dateError ? null : analytics.isError ? <WhatsAppErrorOS error={analytics.error} onRetry={() => void analytics.refetch()} /> : <>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <RevenueKpiOS label="Percakapan aktif" value={summary ? count(summary.active_conversation_count) : "—"} lines={[`${count(summary?.new_conversation_count ?? 0)} percakapan baru`]} change={summary && previous ? change(summary.active_conversation_count, previous.active_conversation_count) : undefined} changeLabel="periode sebelumnya" noComparisonLabel="Belum ada pembanding" trend={daily.map((row) => row.conversation_count)} isLoading={loading} info="Percakapan unik yang mengirim pesan masuk pada periode ini. Kontak internal tim tidak dihitung. Dibandingkan dengan periode sebelumnya yang sama panjang." />
-        <RevenueKpiOS label="Tingkat balasan" value={summary?.inbound_turn_count ? `${summary.reply_rate_percent}%` : "—"} lines={[`${count(summary?.replied_turn_count ?? 0)} dari ${count(summary?.inbound_turn_count ?? 0)} giliran dibalas`]} change={summary && previous ? change(summary.reply_rate_percent, previous.reply_rate_percent) : undefined} changeLabel="periode sebelumnya" noComparisonLabel="Belum ada pembanding" isLoading={loading} info="Persentase giliran masuk yang mendapatkan balasan. Beberapa pesan berturut-turut sebelum balasan pertama dihitung sebagai satu giliran." />
-        <RevenueKpiOS label="Median waktu respons" value={whatsappResponseTime(summary?.median_response_seconds ?? null)} lines={[`P90 ${whatsappResponseTime(summary?.p90_response_seconds ?? null)}`, summary?.replied_turn_count ? `${summary.within_target_percent}% dibalas ≤ 15 menit` : "Belum ada giliran terbalas"]} change={summary && previous ? change(summary.median_response_seconds, previous.median_response_seconds) : undefined} invertChange changeLabel="periode sebelumnya" noComparisonLabel="Belum ada pembanding" isLoading={loading} info="Median dan P90 dari seluruh giliran terbalas, termasuk AI dan manual. Jeda dihitung 24 jam, termasuk malam dan akhir pekan. Giliran dimulai pada periode pilihan; balasannya dapat terjadi sesudah periode." />
-        <RevenueKpiOS label="Menunggu balasan" value={summary ? count(summary.unanswered_conversation_count) : "—"} lines={[`${count(summary?.unanswered_turn_count ?? 0)} giliran belum dibalas`, "Lihat antrean tindak lanjut di bawah"]} change={summary && previous ? change(summary.unanswered_conversation_count, previous.unanswered_conversation_count) : undefined} invertChange changeLabel="periode sebelumnya" noComparisonLabel="Belum ada pembanding" isLoading={loading} info="Percakapan dengan giliran yang dimulai dalam periode pilihan dan belum memiliki balasan sampai saat data diambil. Ini bukan jumlah pesan belum dibaca." />
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <RevenueKpiOS icon={<MessagesSquare size={15} />} label="Percakapan aktif" value={summary ? count(summary.active_conversation_count) : "—"} lines={[`${count(summary?.new_conversation_count ?? 0)} percakapan baru`]} change={summary && previous ? change(summary.active_conversation_count, previous.active_conversation_count) : undefined} changeLabel="periode sebelumnya" noComparisonLabel="Belum ada pembanding" trend={daily.map((row) => row.conversation_count)} isLoading={loading} info="Percakapan unik yang mengirim pesan masuk pada periode ini. Kontak internal tim tidak dihitung. Dibandingkan dengan periode sebelumnya yang sama panjang." />
+        <RevenueKpiOS icon={<Reply size={15} />} label="Tingkat balasan" value={summary?.inbound_turn_count ? `${summary.reply_rate_percent}%` : "—"} lines={[`${count(summary?.replied_turn_count ?? 0)} dari ${count(summary?.inbound_turn_count ?? 0)} giliran dibalas`]} change={summary && previous ? change(summary.reply_rate_percent, previous.reply_rate_percent) : undefined} changeLabel="periode sebelumnya" noComparisonLabel="Belum ada pembanding" isLoading={loading} info="Persentase giliran masuk yang mendapatkan balasan. Beberapa pesan berturut-turut sebelum balasan pertama dihitung sebagai satu giliran." />
+        <RevenueKpiOS icon={<Timer size={15} />} label="Median waktu respons" value={whatsappResponseTime(summary?.median_response_seconds ?? null)} lines={[`P90 ${whatsappResponseTime(summary?.p90_response_seconds ?? null)}`, summary?.replied_turn_count ? `${summary.within_target_percent}% dibalas ≤ 15 menit` : "Belum ada giliran terbalas"]} change={summary && previous ? change(summary.median_response_seconds, previous.median_response_seconds) : undefined} invertChange changeLabel="periode sebelumnya" noComparisonLabel="Belum ada pembanding" isLoading={loading} info="Median dan P90 dari seluruh giliran terbalas, termasuk AI dan manual. Jeda dihitung 24 jam, termasuk malam dan akhir pekan. Giliran dimulai pada periode pilihan; balasannya dapat terjadi sesudah periode." />
+        <RevenueKpiOS icon={<Hourglass size={15} />} label="Menunggu balasan" value={summary ? count(summary.unanswered_conversation_count) : "—"} lines={[`${count(summary?.unanswered_turn_count ?? 0)} giliran belum dibalas`]} change={summary && previous ? change(summary.unanswered_conversation_count, previous.unanswered_conversation_count) : undefined} invertChange changeLabel="periode sebelumnya" noComparisonLabel="Belum ada pembanding" isLoading={loading} info="Percakapan dengan giliran yang dimulai dalam periode pilihan dan belum memiliki balasan sampai saat data diambil. Ini bukan jumlah pesan belum dibaca." />
       </div>
-      {!loading && <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-card-bg px-5 py-3">
-        <p className="text-sm text-gray-600 dark:text-zinc-300"><span className="font-heading font-semibold tabular-nums text-gray-900 dark:text-zinc-100">{count(incoming)}</span> pesan masuk <span className="mx-2 text-gray-400">/</span> <span className="font-heading font-semibold tabular-nums text-gray-900 dark:text-zinc-100">{count(outgoing)}</span> pesan keluar <span className="ml-2 text-xs text-gray-400 dark:text-zinc-500">WIB · AI + manual</span></p>
-        {!!summary?.unanswered_conversation_count && <AppButton variant="secondary" size="sm" href="#whatsapp-unanswered"><Clock3 size={14} />Lihat {count(summary.unanswered_conversation_count)} chat menunggu<ArrowRight size={13} /></AppButton>}
+      {!loading && <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        <div className="rounded-xl border border-line bg-card-bg px-4 py-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+            <p className="flex items-center gap-2 text-sm text-gray-600 dark:text-zinc-300"><span className="flex size-7 items-center justify-center rounded-lg bg-viz-4/12 text-viz-4"><ArrowDownLeft size={15} aria-hidden="true" /></span><span className="font-heading text-lg font-semibold tabular-nums text-gray-900 dark:text-zinc-100">{count(incoming)}</span>pesan masuk</p>
+            <p className="flex items-center gap-2 text-sm text-gray-600 dark:text-zinc-300"><span className="flex size-7 items-center justify-center rounded-lg bg-viz-1/12 text-viz-1"><ArrowUpRight size={15} aria-hidden="true" /></span><span className="font-heading text-lg font-semibold tabular-nums text-gray-900 dark:text-zinc-100">{count(outgoing)}</span>pesan keluar</p>
+          </div>
+          <div className="mt-3 flex h-1.5 overflow-hidden rounded-full bg-line-soft" role="img" aria-label={`${count(incoming)} pesan masuk dan ${count(outgoing)} pesan keluar`}>{flowTotal > 0 && <><span className="bg-viz-4" style={{ width: `${(incoming / flowTotal) * 100}%` }} /><span className="bg-viz-1" style={{ width: `${(outgoing / flowTotal) * 100}%` }} /></>}</div>
+          <p className="mt-2 text-[11px] text-gray-500 dark:text-zinc-400">Semua pesan dalam periode, WIB, balasan AI dan manual digabung.</p>
+        </div>
+        {summary?.unanswered_conversation_count ? <div style={labelVariantStyle("kuning")} className="flex flex-wrap items-center gap-4 rounded-xl border px-4 py-3.5">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-card-bg text-rating shadow-sm"><Hourglass size={18} aria-hidden="true" /></span>
+          <div className="min-w-0 flex-1"><p className="text-sm font-semibold text-gray-900 dark:text-zinc-100">{count(summary.unanswered_conversation_count)} percakapan menunggu balasan</p><p className="mt-0.5 text-xs text-gray-600 dark:text-zinc-300">{longestWait !== undefined ? `Terlama sudah menunggu ${whatsappResponseTime(longestWait * 3600)}.` : "Prioritaskan yang menunggu paling lama."}</p></div>
+          <AppButton variant="black" size="sm" href="#whatsapp-unanswered">Tindak lanjuti<ArrowRight size={13} /></AppButton>
+        </div> : summary && <div style={labelVariantStyle("hijau")} className="flex items-center gap-4 rounded-xl border px-4 py-3.5">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-card-bg text-claude shadow-sm dark:text-lime-bright"><CircleCheck size={18} aria-hidden="true" /></span>
+          <div><p className="text-sm font-semibold text-gray-900 dark:text-zinc-100">Semua percakapan sudah dibalas</p><p className="mt-0.5 text-xs text-gray-600 dark:text-zinc-300">Tidak ada giliran masuk pada periode ini yang masih menunggu.</p></div>
+        </div>}
       </div>}
-      <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
         <AnalyticsSectionOS title="Volume percakapan" question="Apakah percakapan baru tumbuh atau kontak lama kembali?" info="Percakapan unik per hari dengan minimal satu pesan masuk. Baru berarti dibuat pada hari yang sama; kembali berarti dibuat sebelum hari itu. Satu kontak aktif di beberapa hari dihitung di setiap hari." source={source} table={{ columns: dailyColumns, rows: daily, rowKey: (row) => row.date, filename: "whatsapp-volume" }} emptyMessage={!loading && !daily.some((row) => row.conversation_count) ? "Belum ada percakapan masuk pada periode ini." : undefined}>
           {loading ? <ChartSkeleton /> : <WhatsAppTrendChartOS data={daily} kind="volume" />}
         </AnalyticsSectionOS>
@@ -113,7 +140,7 @@ function Analytics({ enabled }: { enabled: boolean }) {
           {loading ? <ChartSkeleton /> : <WhatsAppTrendChartOS data={daily} kind="response" />}
         </AnalyticsSectionOS>
       </div>
-      <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
         <AnalyticsSectionOS title="Jam sibuk" question="Kapan tim paling perlu bersiap menerima chat?" info="Total pesan masuk menurut hari dan jam dalam Asia/Jakarta, digabung sepanjang periode pilihan. Tooltip juga menampilkan pesan keluar untuk membandingkan beban masuk dan aktivitas balas." source={source} table={{ columns: heatColumns, rows: data?.heatmap ?? [], rowKey: (row) => `${row.day_of_week}-${row.hour}`, filename: "whatsapp-busy-hours" }}>
           {loading ? <ChartSkeleton /> : <WhatsAppHeatmapOS data={data?.heatmap ?? []} />}
         </AnalyticsSectionOS>
@@ -123,7 +150,7 @@ function Analytics({ enabled }: { enabled: boolean }) {
       </div>
       <div id="whatsapp-unanswered" className="scroll-mt-4">
         <AnalyticsSectionOS title="Antrean tindak lanjut" question="Siapa yang sudah paling lama menunggu balasan?" info="Giliran masuk yang dimulai dalam periode pilihan dan belum memiliki balasan sampai sekarang. Urutan dari waktu tunggu terlama. Tabel dan CSV memuat halaman yang sedang ditampilkan." source={source} table={waiting ? { columns: unansweredColumns, rows: waiting.list, rowKey: (row) => row.conv_id, filename: `whatsapp-unanswered-page-${page}` } : undefined}>
-          {waitingError ? <WhatsAppErrorOS error={waitingError} onRetry={() => page === 1 ? void analytics.refetch() : void laterPage.refetch()} /> : waitingPending ? <p role="status" className="py-8 text-center text-sm text-gray-500">Memuat antrean…</p> : !waiting?.list.length ? <p className="py-8 text-center text-sm text-gray-500">Tidak ada percakapan pada periode ini yang masih menunggu balasan.</p> : <>
+          {waitingError ? <WhatsAppErrorOS error={waitingError} onRetry={() => page === 1 ? void analytics.refetch() : void laterPage.refetch()} /> : waitingPending ? <div role="status" aria-label="Memuat antrean" className="space-y-2 animate-pulse motion-reduce:animate-none">{[0, 1, 2, 3].map((index) => <span key={index} className="block h-12 rounded-lg bg-line-soft" />)}</div> : !waiting?.list.length ? <div className="py-10 text-center"><CircleCheck size={26} className="mx-auto text-claude dark:text-lime-bright" aria-hidden="true" /><p className="mt-2 text-sm font-medium">Antrean kosong</p><p className="mt-1 text-xs text-gray-500 dark:text-zinc-400">Tidak ada percakapan pada periode ini yang masih menunggu balasan.</p></div> : <>
             <AnalyticsDataTableOS rows={waiting.list} rowKey={(row) => row.conv_id} columns={unansweredColumns} />
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs text-gray-500 dark:text-zinc-400"><span>{count(waiting.metapaging.total_data)} percakapan menunggu</span><div className="flex items-center gap-3"><AppButton variant="secondary" size="sm" disabled={page <= 1 || laterPage.isFetching} onClick={() => setPage(page - 1)}>Sebelumnya</AppButton><span className="tabular-nums">{page} / {Math.max(1, waiting.metapaging.total_page)}</span><AppButton variant="secondary" size="sm" disabled={page >= waiting.metapaging.total_page || laterPage.isFetching} onClick={() => setPage(page + 1)}>Berikutnya</AppButton></div></div>
           </>}
