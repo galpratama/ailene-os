@@ -7,7 +7,9 @@ import { requireApiSuccess } from "@/lib/api-result";
 import { readAttribution } from "@/lib/attribution";
 import { companySizes, serviceInterests, triggerMoments, V2_PRESELECT_EVENT, V2_TEXT_LINK, type V2Preselect } from "@/lib/biz-home-v2";
 import { trackFormLead, trackWhatsAppLead } from "@/lib/conversion";
+import { leadWhatsAppText } from "@/lib/lead-whatsapp";
 import { siteProfile, WHATSAPP_URL } from "@/lib/site";
+import { leadWhatsAppUrl, useLeadWhatsAppRedirect } from "@/hooks/useLeadWhatsAppRedirect";
 import { showErrorToast } from "@/lib/toast";
 import { IconBrandWhatsapp, IconLoader2 } from "@tabler/icons-react";
 import { useMutation } from "@tanstack/react-query";
@@ -63,6 +65,8 @@ export default function ConsultationFormBIZ() {
   const doneRef = useRef<HTMLDivElement>(null);
   const submittingRef = useRef(false);
   const submissionId = useRef<string | null>(null);
+  const [whatsappUrl, setWhatsappUrl] = useState<string | null>(null);
+  useLeadWhatsAppRedirect(whatsappUrl);
   const mutation = useMutation({
     mutationFn: async (payload: InboundLeadPayload) => requireApiSuccess(await createInboundLead(payload)),
     retry: false,
@@ -100,7 +104,9 @@ export default function ConsultationFormBIZ() {
     try {
       const whatsappOptIn = new FormData(event.currentTarget).has("whatsapp_opt_in");
       submissionId.current ??= crypto.randomUUID();
-      await mutation.mutateAsync(toPayload(needs, contact, submissionId.current, whatsappOptIn));
+      const payload = toPayload(needs, contact, submissionId.current, whatsappOptIn);
+      await mutation.mutateAsync(payload);
+      setWhatsappUrl(leadWhatsAppUrl(leadWhatsAppText(payload, payload.note)));
     } catch {
       // The mutation displays an error and preserves all fields for a retry.
     } finally {
@@ -110,16 +116,15 @@ export default function ConsultationFormBIZ() {
 
   if (mutation.isSuccess) {
     const firstName = contact.name.trim().split(/\s+/)[0];
-    const whatsappAfter = `${WHATSAPP_URL}?text=${encodeURIComponent("Halo Ailene, saya baru mengisi formulir konsultasi.")}`;
     return (
       <div ref={doneRef} tabIndex={-1} role="status" className="scroll-mt-24 outline-none">
         <span className="mb-4 inline-flex items-center rounded-full bg-v2-lime px-3 py-1 text-xs font-extrabold text-v2-forest">Terkirim</span>
         <h3 className="font-jakarta text-3xl font-extrabold tracking-[-0.035em]">Terima kasih, {firstName}.</h3>
-        <p className="mt-3 text-v2-ink-2">Tim kami akan menghubungi Anda untuk menentukan waktu konsultasi.</p>
-        <a href={whatsappAfter} target="_blank" rel="noopener noreferrer" onClick={() => trackWhatsAppLead({ placement: "lead_form" })} className={`${V2_TEXT_LINK} mt-5 inline-flex items-center gap-2`}>
+        <p className="mt-3 text-v2-ink-2">Kami membuka WhatsApp Ailene dengan pesan berisi data Anda. Tinggal tekan kirim, tim kami membalas di sana.</p>
+        {whatsappUrl && <AppButton href={whatsappUrl} target="_self" variant="bare" size="bare" className={`${V2_TEXT_LINK} mt-5 gap-2`}>
           <IconBrandWhatsapp size={20} className="shrink-0" aria-hidden="true" />
-          Ingin lebih cepat? Kirim WhatsApp sekarang
-        </a>
+          Belum terbuka? Buka WhatsApp
+        </AppButton>}
       </div>
     );
   }

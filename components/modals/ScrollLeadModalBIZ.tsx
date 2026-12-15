@@ -2,6 +2,8 @@
 
 import AppButton from "@/components/buttons/AppButton";
 import { createInboundLead } from "@/lib/actions";
+import { leadWhatsAppText } from "@/lib/lead-whatsapp";
+import { leadWhatsAppUrl, useLeadWhatsAppRedirect } from "@/hooks/useLeadWhatsAppRedirect";
 import { trackFormLead } from "@/lib/conversion";
 import { V2_FORM_ANCHOR, V2_FORM_FIELDS_ANCHOR } from "@/lib/biz-home-v2";
 import InboundLeadFieldsBIZ, {
@@ -27,6 +29,8 @@ export default function ScrollLeadModalBIZ({
   const [isOpen, setIsOpen] = useState(false);
   const [submitState, setSubmitState] = useState<SubmitState>("idle");
   const submissionId = useRef<string | null>(null);
+  const [whatsappUrl, setWhatsappUrl] = useState<string | null>(null);
+  useLeadWhatsAppRedirect(whatsappUrl);
 
   useEffect(() => {
     const isFormDestination = () => [V2_FORM_ANCHOR, V2_FORM_FIELDS_ANCHOR].some((anchor) => window.location.hash === `#${anchor}`);
@@ -82,6 +86,7 @@ export default function ScrollLeadModalBIZ({
 
     if (result.success) {
       trackFormLead({ placement: "lead_form" });
+      setWhatsappUrl(leadWhatsAppUrl(leadWhatsAppText(payload, payload.note ? `Kebutuhan: ${payload.note}` : null)));
       setSubmitState("sent");
       return;
     }
@@ -127,8 +132,14 @@ export default function ScrollLeadModalBIZ({
               Kebutuhan Anda sudah masuk.
             </h2>
             <p className="max-w-105 text-[15px] leading-[1.65] text-biz-muted">
-              Tim kami akan menghubungi Anda melalui kontak yang ditinggalkan.
+              Kami membuka WhatsApp Ailene dengan pesan berisi data Anda.
+              Tinggal tekan kirim, tim kami membalas di sana.
             </p>
+            {whatsappUrl && (
+              <AppButton href={whatsappUrl} target="_self" variant="bare" size="bare" className="text-sm font-semibold text-biz-forest underline">
+                Belum terbuka? Buka WhatsApp
+              </AppButton>
+            )}
             <AppButton
               type="button"
               variant="forest"

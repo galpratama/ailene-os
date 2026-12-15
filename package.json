@@ -9,7 +9,8 @@
     "start": "next start",
     "lint": "eslint",
     "test:session": "node --test tests/session.test.mjs",
-    "test:whatsapp-agents": "node --experimental-strip-types --test tests/whatsapp-agent.test.mjs"
+    "test:whatsapp-agents": "node --experimental-strip-types --test tests/whatsapp-agent.test.mjs",
+    "test:lead-whatsapp": "node --experimental-strip-types --test tests/lead-whatsapp.test.mjs"
   },
   "dependencies": {
     "@neon/realtime": "^0.1.2",

@@ -2,6 +2,8 @@
 
 import AppButton from "@/components/buttons/AppButton";
 import { createInboundLead } from "@/lib/actions";
+import { leadWhatsAppText } from "@/lib/lead-whatsapp";
+import { leadWhatsAppUrl, useLeadWhatsAppRedirect } from "@/hooks/useLeadWhatsAppRedirect";
 import { trackFormLead, trackWhatsAppLead } from "@/lib/conversion";
 import InboundLeadFieldsBIZ, {
   toInboundLeadPayload,
@@ -16,6 +18,8 @@ type SubmitState = "idle" | "sending" | "sent" | "duplicate" | "error";
 export default function LeadFormHomeBIZ() {
   const [submitState, setSubmitState] = useState<SubmitState>("idle");
   const submissionId = useRef<string | null>(null);
+  const [whatsappUrl, setWhatsappUrl] = useState<string | null>(null);
+  useLeadWhatsAppRedirect(whatsappUrl);
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -28,6 +32,7 @@ export default function LeadFormHomeBIZ() {
 
     if (result.success) {
       trackFormLead({ placement: "lead_form" });
+      setWhatsappUrl(leadWhatsAppUrl(leadWhatsAppText(payload, payload.note ? `Kebutuhan: ${payload.note}` : null)));
       setSubmitState("sent");
       return;
     }
@@ -61,9 +66,14 @@ export default function LeadFormHomeBIZ() {
                 Terima kasih — kebutuhan Anda sudah masuk.
               </h3>
               <p className="text-[15px] leading-[1.65] text-biz-muted">
-                Tim kami akan menghubungi Anda melalui kontak yang Anda
-                tinggalkan.
+                Kami membuka WhatsApp Ailene dengan pesan berisi data Anda.
+                Tinggal tekan kirim, tim kami membalas di sana.
               </p>
+              {whatsappUrl && (
+                <AppButton href={whatsappUrl} target="_self" variant="bare" size="bare" className="text-sm font-semibold text-biz-forest underline">
+                  Belum terbuka? Buka WhatsApp
+                </AppButton>
+              )}
             </div>
           ) : (
             <>
