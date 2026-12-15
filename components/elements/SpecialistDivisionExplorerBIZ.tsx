@@ -2,9 +2,15 @@
 
 import AppButton from "@/components/buttons/AppButton";
 import { preselectLeadForm, V2_FORM_ANCHOR } from "@/lib/biz-home-v2";
+import type { ProgramInterest } from "@/lib/biz-programs-v2";
 import { specialistDivisions } from "@/lib/biz-specialists";
 import { ArrowRight, Check } from "lucide-react";
 import { useEffect, useState, type KeyboardEvent } from "react";
+
+// Divisions with their own form option keep it; the rest fall back to "divisi lain".
+function divisionProgram(id: string): ProgramInterest {
+  return id === "hr" || id === "marketing" || id === "finance" ? `specialist_${id}` : "specialist_lain";
+}
 
 export default function SpecialistDivisionExplorerBIZ() {
   const [activeId, setActiveId] = useState(specialistDivisions[0].id);
@@ -124,7 +130,7 @@ export default function SpecialistDivisionExplorerBIZ() {
             </div>
             <div className="flex flex-wrap items-center justify-between gap-4 px-6 py-5 sm:px-10">
               <p className="text-sm text-v2-ink-3">Latihan mengikuti konteks dan tools tim Anda.</p>
-              <AppButton href={`#${V2_FORM_ANCHOR}`} variant="forestV2" size="cta" trackPlacement="programs" onClick={() => preselectLeadForm({ interest: "train" })}>
+              <AppButton href={`#${V2_FORM_ANCHOR}`} variant="forestV2" size="cta" trackPlacement="programs" onClick={() => preselectLeadForm({ interest: "train", program: divisionProgram(division.id) })}>
                 Bahas program {division.short} <ArrowRight size={17} aria-hidden="true" />
               </AppButton>
             </div>

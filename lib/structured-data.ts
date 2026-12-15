@@ -1,4 +1,4 @@
-import { curriculumModules, faqs, programs } from "@/lib/biz-content";
+import { programFormats, v2Faqs } from "@/lib/biz-programs-v2";
 import { SITE_URL, WHATSAPP_URL, siteProfile } from "@/lib/site";
 
 const ORGANIZATION_ID = `${SITE_URL}/#organization`;
@@ -39,35 +39,24 @@ export function websiteSchema() {
   };
 }
 
-// One Course per program, each carrying the shared six-module syllabus.
+// One Course per program format, from the same facts as the visible comparison table.
 export function courseSchemas() {
-  const syllabus = curriculumModules.map((module, index) => ({
-    "@type": "Syllabus",
-    position: index + 1,
-    name: module.title,
-    description: module.copy,
-  }));
-
-  return programs.map((program) => ({
+  return programFormats.map((program) => ({
     "@type": "Course",
     "@id": `${SITE_URL}/#program-${program.id}`,
-    name: `${program.name} — AI Adoption Training`,
-    description: `${program.fit}. Format ${program.format}, durasi ${program.duration}, ${program.participants}. Output: ${program.output}.`,
-    url: `${SITE_URL}/#programs`,
+    name: `${program.name} — Training AI untuk Perusahaan`,
+    description: `${program.rows.fit}. ${program.rows.duration}. Output: ${program.rows.output}.`,
+    url: `${SITE_URL}/${program.id === "sprint" ? "sprint" : "#program"}`,
     inLanguage: "id-ID",
     provider: { "@id": ORGANIZATION_ID },
-    teaches: curriculumModules.map((module) => module.title),
-    syllabusSections: syllabus,
     audience: {
       "@type": "EducationalAudience",
       educationalRole: "professional",
-      audienceType: program.fit,
+      audienceType: program.rows.fit,
     },
     hasCourseInstance: {
       "@type": "CourseInstance",
-      courseMode: program.format.toLowerCase().includes("offline")
-        ? "onsite"
-        : "blended",
+      courseMode: program.mode === "Tatap muka" ? "onsite" : "blended",
       courseWorkload: program.duration,
       inLanguage: "id-ID",
       location: { "@type": "Country", name: "Indonesia" },
@@ -77,12 +66,12 @@ export function courseSchemas() {
 
 // Quoted per engagement, so Service without a price beats Product with a fake one.
 export function serviceSchemas() {
-  return programs.map((program) => ({
+  return programFormats.map((program) => ({
     "@type": "Service",
     "@id": `${SITE_URL}/#service-${program.id}`,
     name: program.name,
     serviceType: "AI adoption training",
-    description: `${program.fit}. ${program.duration} · ${program.format} · ${program.participants}.`,
+    description: `${program.rows.fit}. ${program.duration} · ${program.mode} · ${program.rows.duration}.`,
     provider: { "@id": ORGANIZATION_ID },
     areaServed: siteProfile.areaServed,
     audience: { "@type": "BusinessAudience", name: "Organizations and teams" },
@@ -99,7 +88,7 @@ export function faqSchema() {
   return {
     "@type": "FAQPage",
     "@id": `${SITE_URL}/#faq`,
-    mainEntity: faqs.map(({ question, answer }) => ({
+    mainEntity: v2Faqs.map(({ question, answer }) => ({
       "@type": "Question",
       name: question,
       acceptedAnswer: { "@type": "Answer", text: answer },
@@ -127,6 +116,18 @@ export function homePageGraph() {
     ...serviceSchemas(),
     faqSchema(),
     breadcrumbSchema([{ name: "Home", path: "/" }]),
+  ];
+}
+
+export function sprintPageGraph() {
+  return [
+    organizationSchema(),
+    websiteSchema(),
+    ...courseSchemas().filter((course) => course["@id"].endsWith("program-sprint")),
+    breadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: "Transformation Sprint", path: "/sprint" },
+    ]),
   ];
 }
 

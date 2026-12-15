@@ -157,3 +157,114 @@ export const specialistDivisions: SpecialistDivision[] = [
     tools: ["Copilot", "ChatGPT", "Helpdesk"],
   },
 ];
+
+export interface SyllabusModule {
+  problem: string;
+  exercise: string;
+  tools: string;
+  output: string;
+  check: string;
+}
+
+// Module tables shown in full on /specialist (no tab needed to read them). Durations are left out until the program owner confirms them.
+export const specialistSyllabus: { divisionId: "hr" | "marketing" | "finance"; modules: SyllabusModule[] }[] = [
+  {
+    divisionId: "hr",
+    modules: [
+      {
+        problem: "Pertanyaan karyawan soal kebijakan datang berulang",
+        exercise: "Menyusun asisten yang menjawab dari SOP dan kebijakan perusahaan yang sudah disamarkan",
+        tools: "Copilot",
+        output: "Asisten HR berbasis SOP",
+        check: "Uji dengan pertanyaan nyata; setiap jawaban menunjuk pasal SOP sumbernya",
+      },
+      {
+        problem: "JD dan screening kandidat tidak seragam antarposisi",
+        exercise: "Mengubah satu lowongan aktif menjadi JD, rubrik screening, dan pertanyaan interview",
+        tools: "Copilot",
+        output: "Paket rekrutmen satu posisi",
+        check: "Hiring manager menyetujui rubrik; semua kandidat dinilai dengan kriteria yang sama",
+      },
+      {
+        problem: "Materi onboarding dan pengumuman ditulis ulang setiap kali",
+        exercise: "Membuat ulang materi onboarding satu divisi beserta dua pengumuman internal",
+        tools: "Copilot, LMS Ailene",
+        output: "Paket onboarding siap unggah",
+        check: "Fakta dicocokkan dengan kebijakan terbaru sebelum dibagikan",
+      },
+      {
+        problem: "Laporan pipeline kandidat disusun manual setiap minggu",
+        exercise: "Merancang dashboard dan ringkasan mingguan dari tracker rekrutmen yang ada",
+        tools: "ClickUp, Copilot",
+        output: "Dashboard kerja dan laporan terjadwal",
+        check: "Angka cocok dengan data sumber; waktu penyusunan dicatat sebelum dan sesudah",
+      },
+    ],
+  },
+  {
+    divisionId: "marketing",
+    modules: [
+      {
+        problem: "Riset audiens dan kompetitor memakan waktu dan tersebar",
+        exercise: "Memetakan audiens dan tiga kompetitor dari riset internal dan sumber publik",
+        tools: "Gemini, ChatGPT",
+        output: "Profil audiens dan peta kompetitor",
+        check: "Setiap klaim punya sumber yang bisa dibuka ulang",
+      },
+      {
+        problem: "Suara brand melenceng saat konten diproduksi cepat",
+        exercise: "Dari brief nyata, menyusun brand voice lalu variasi copy per kanal",
+        tools: "ChatGPT",
+        output: "Brand voice kit",
+        check: "Brand lead mereview konsistensi tiga draf terhadap brand voice kit",
+      },
+      {
+        problem: "Permintaan konten naik, tim tetap sama",
+        exercise: "Menyusun kalender satu bulan beserta brief kreatif dan storyboard",
+        tools: "ChatGPT, Canva AI",
+        output: "Kalender konten satu bulan",
+        check: "Jumlah aset per minggu dan waktu produksi dibandingkan sebelum kelas",
+      },
+      {
+        problem: "Laporan kampanye dibaca sekilas, insight hilang",
+        exercise: "Meringkas data satu kampanye dan menurunkan hipotesis eksperimen berikutnya",
+        tools: "Gemini, ChatGPT",
+        output: "Ringkasan insight dan rencana eksperimen",
+        check: "Angka dicocokkan ke dashboard iklan sebelum ringkasan dipakai",
+      },
+    ],
+  },
+  {
+    divisionId: "finance",
+    modules: [
+      {
+        problem: "Komentar variance menyita waktu saat closing",
+        exercise: "Menulis komentar variance dari laporan bulan lalu yang sudah disamarkan",
+        tools: "Copilot in Excel",
+        output: "Template variance analysis",
+        check: "Setiap angka di komentar ditelusuri ke sel sumbernya",
+      },
+      {
+        problem: "Anomali dan selisih rekonsiliasi dicari manual",
+        exercise: "Menandai transaksi tidak wajar dan selisih rekonsiliasi pada data contoh",
+        tools: "Copilot in Excel, ChatGPT",
+        output: "Daftar periksa verifikasi",
+        check: "Temuan AI diperiksa manual sebelum koreksi; temuan koreksi dicatat",
+      },
+      {
+        problem: "Forecast hanya punya satu skenario",
+        exercise: "Membangun tiga skenario dari asumsi forecast yang sedang dipakai",
+        tools: "Copilot in Excel, Claude",
+        output: "Model skenario dengan asumsi tertulis",
+        check: "Rumus diaudit dan asumsi disetujui pemilik forecast",
+      },
+      {
+        problem: "Langkah closing hanya ada di kepala orang tertentu",
+        exercise: "Mendokumentasikan langkah closing dari praktik yang berjalan sekarang",
+        tools: "Claude, ChatGPT",
+        output: "SOP closing yang bisa diaudit",
+        check: "Rekan lain menjalankan SOP tanpa bertanya; jejak pemeriksaan lengkap",
+      },
+    ],
+  },
+];

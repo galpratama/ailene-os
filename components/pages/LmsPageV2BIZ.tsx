@@ -1,12 +1,13 @@
 import AppButton from "@/components/buttons/AppButton";
+import ConsultButtonV2BIZ from "@/components/buttons/ConsultButtonV2BIZ";
 import { AcademyAssessmentMockV2BIZ } from "@/components/elements/AcademyMocksV2BIZ";
 import ShellV2BIZ from "@/components/elements/ShellV2BIZ";
 import LmsHeroVisualV2BIZ from "@/components/heroes/LmsHeroVisualV2BIZ";
 import PageHeroV2BIZ from "@/components/heroes/PageHeroV2BIZ";
 import RevealOnScroll from "@/components/motion/RevealOnScroll";
 import LeadFormV2BIZ from "@/components/static-sections/LeadFormV2BIZ";
-import { V2_BODY, V2_FORM_ANCHOR, V2_H2, V2_H3, V2_LEAD, V2_SECTION, V2_WRAP } from "@/lib/biz-home-v2";
-import { IconBrandWhatsapp } from "@tabler/icons-react";
+import RelatedProgramsV2BIZ from "@/components/static-sections/RelatedProgramsV2BIZ";
+import { V2_BODY, V2_H2, V2_H3, V2_LEAD, V2_SECTION, V2_WRAP } from "@/lib/biz-home-v2";
 
 const tracked = [
   ["Band dan level", "Band 1 sampai 5, tingkat kemampuan AI dari baru mengenal sampai memimpin perubahan. Level 1 sampai 3 di jalur belajar."],
@@ -35,10 +36,9 @@ export default function LmsPageV2BIZ() {
         title="LMS perusahaan Anda. Pantau adopsi AI per karyawan dan per divisi."
         lead="Perusahaan Anda, dengan akademi AI sendiri. Karyawan belajar dan naik level seperti di game. Direksi melihat siapa yang benar-benar memakai AI, dan berapa jam yang dihemat."
         actions={
-          <AppButton href={`#${V2_FORM_ANCHOR}`} variant="forestV2" size="cta" trackPlacement="lms">
-            <IconBrandWhatsapp size={18} aria-hidden="true" />
+          <ConsultButtonV2BIZ preselect={{ program: "lms" }} placement="lms">
             Minta demo di konsultasi 20 menit
-          </AppButton>
+          </ConsultButtonV2BIZ>
         }
         aside={<LmsHeroVisualV2BIZ />}
       />
@@ -104,6 +104,7 @@ export default function LmsPageV2BIZ() {
           </div>
         </div>
       </section>
+      <RelatedProgramsV2BIZ current="lms" />
       <LeadFormV2BIZ />
     </ShellV2BIZ>
   );

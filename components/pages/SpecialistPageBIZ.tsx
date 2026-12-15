@@ -4,6 +4,8 @@ import SpecialistDivisionExplorerBIZ from "@/components/elements/SpecialistDivis
 import PageHeroV2BIZ from "@/components/heroes/PageHeroV2BIZ";
 import LeadFormV2BIZ from "@/components/static-sections/LeadFormV2BIZ";
 import NextStepV2BIZ from "@/components/static-sections/NextStepV2BIZ";
+import RelatedProgramsV2BIZ from "@/components/static-sections/RelatedProgramsV2BIZ";
+import SpecialistSyllabusBIZ from "@/components/static-sections/SpecialistSyllabusBIZ";
 import SectionHeadingV2BIZ from "@/components/static-sections/SectionHeadingV2BIZ";
 import { V2_FORM_ANCHOR, V2_H2, V2_LEAD, V2_SECTION, V2_TEXT_LINK, V2_WRAP } from "@/lib/biz-home-v2";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
@@ -69,6 +71,8 @@ export default function SpecialistPageBIZ() {
         </div>
       </section>
 
+      <SpecialistSyllabusBIZ />
+
       <section aria-labelledby="specialist-approach" className={`${V2_SECTION} bg-v2-paper-2`}>
         <div className={`${V2_WRAP} grid items-start gap-10 min-[900px]:grid-cols-[4fr_6fr] min-[900px]:gap-18`}>
           <div>
@@ -99,6 +103,7 @@ export default function SpecialistPageBIZ() {
         preselect={{ interest: "train" }}
         secondary={{ href: "/sprint", label: "Lihat Transformation Sprint" }}
       />
+      <RelatedProgramsV2BIZ current="specialist" />
       <LeadFormV2BIZ />
     </ShellV2BIZ>
   );

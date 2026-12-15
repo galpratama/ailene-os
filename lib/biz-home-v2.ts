@@ -1,3 +1,5 @@
+import type { ProgramInterest } from "@/lib/biz-programs-v2";
+
 // Content and shared classes of the "Make AI stick." home (HomePageV2BIZ).
 
 // Width and gutter come from --v2-wrap / --v2-gutter (globals.css), which grow from xl up.
@@ -33,6 +35,7 @@ export const v2Services = [
 
 export const v2NavLinks: { label: string; hint?: string; href: string; page?: V2Page }[] = [
   { label: "Transformation Sprint", hint: "10 minggu", href: "/sprint", page: "sprint" },
+  { label: "Specialist", hint: "Per divisi", href: "/specialist", page: "specialist" },
   { label: "LMS", hint: "Platform belajar", href: "/lms", page: "lms" },
   { label: "Keamanan data", hint: "UU PDP", href: "/governance", page: "governance" },
   { label: "Artikel", href: "/articles", page: "articles" },
@@ -41,7 +44,6 @@ export const v2NavLinks: { label: string; hint?: string; href: string; page?: V2
 // Additional BIZ pages reachable from the shared header's "Lainnya" menu.
 export const v2Resources: { name: string; hint: string; href: string; page?: V2Page }[] = [
   { name: "Framework", hint: "Peta kemampuan CFTE dan evaluasi Kirkpatrick", href: "/framework", page: "framework" },
-  { name: "Specialist per divisi", hint: "Use case dan hasil lab untuk setiap fungsi", href: "/specialist", page: "specialist" },
 ];
 
 export type RaporStatus = "ok" | "warn" | "risk";
@@ -90,7 +92,7 @@ export type ServiceInterest = (typeof serviceInterests)[number]["value"];
 
 // A CTA elsewhere on the page preselects the matching need before scrolling to the form.
 export const V2_PRESELECT_EVENT = "ailene:v2-preselect";
-export type V2Preselect = { moment?: TriggerMoment; interest?: ServiceInterest };
+export type V2Preselect = { moment?: TriggerMoment; interest?: ServiceInterest; program?: ProgramInterest };
 
 export function preselectLeadForm(detail: V2Preselect) {
   window.dispatchEvent(new CustomEvent<V2Preselect>(V2_PRESELECT_EVENT, { detail }));

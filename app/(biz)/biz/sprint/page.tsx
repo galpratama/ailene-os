@@ -1,4 +1,6 @@
 import SprintPageV2BIZ from "@/components/pages/SprintPageV2BIZ";
+import JsonLd from "@/components/seo/JsonLd";
+import { sprintPageGraph } from "@/lib/structured-data";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -14,5 +16,10 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <SprintPageV2BIZ />;
+  return (
+    <>
+      <JsonLd graph={sprintPageGraph()} />
+      <SprintPageV2BIZ />
+    </>
+  );
 }

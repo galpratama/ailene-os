@@ -1,11 +1,13 @@
-import AppButton from "@/components/buttons/AppButton";
+import ConsultButtonV2BIZ from "@/components/buttons/ConsultButtonV2BIZ";
 import ShellV2BIZ from "@/components/elements/ShellV2BIZ";
 import { SprintPhaseListV2BIZ, SprintWeeksV2BIZ } from "@/components/elements/SprintTimelineV2BIZ";
 import PageHeroV2BIZ from "@/components/heroes/PageHeroV2BIZ";
 import RevealOnScroll from "@/components/motion/RevealOnScroll";
+import CompareProgramsV2BIZ from "@/components/static-sections/CompareProgramsV2BIZ";
+import FAQV2BIZ from "@/components/static-sections/FAQV2BIZ";
 import LeadFormV2BIZ from "@/components/static-sections/LeadFormV2BIZ";
-import { V2_FORM_ANCHOR, V2_H2, V2_SECTION, V2_TEXT_LINK, V2_WRAP } from "@/lib/biz-home-v2";
-import { IconBrandWhatsapp } from "@tabler/icons-react";
+import RelatedProgramsV2BIZ from "@/components/static-sections/RelatedProgramsV2BIZ";
+import { V2_H2, V2_SECTION, V2_TEXT_LINK, V2_WRAP } from "@/lib/biz-home-v2";
 import Image from "next/image";
 
 const phases = [
@@ -84,17 +86,16 @@ export default function SprintPageV2BIZ() {
             ))}
           </div>
           <div className="mt-12 flex flex-wrap items-center gap-3">
-            <AppButton href={`#${V2_FORM_ANCHOR}`} variant="forestV2" size="cta" trackPlacement="programs">
-              <IconBrandWhatsapp size={18} aria-hidden="true" />
-              Jadwalkan konsultasi 20 menit
-            </AppButton>
-            {/* Plain anchor: a full load to / lets the home experiment script run. */}
-            <a href="/#layanan-train" className={`${V2_TEXT_LINK} px-2`}>
+            <ConsultButtonV2BIZ preselect={{ interest: "train", program: "sprint" }} placement="programs" />
+            <a href="#program" className={`${V2_TEXT_LINK} px-2`}>
               Bandingkan dengan program lain
             </a>
           </div>
         </RevealOnScroll>
       </section>
+      <CompareProgramsV2BIZ />
+      <FAQV2BIZ />
+      <RelatedProgramsV2BIZ current="sprint" />
       <LeadFormV2BIZ />
     </ShellV2BIZ>
   );

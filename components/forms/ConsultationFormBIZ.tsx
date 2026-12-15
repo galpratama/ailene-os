@@ -5,6 +5,7 @@ import AppButton from "@/components/buttons/AppButton";
 import { createInboundLead } from "@/lib/actions";
 import { requireApiSuccess } from "@/lib/api-result";
 import { readAttribution } from "@/lib/attribution";
+import { programInterests } from "@/lib/biz-programs-v2";
 import { companySizes, serviceInterests, triggerMoments, V2_PRESELECT_EVENT, V2_TEXT_LINK, type V2Preselect } from "@/lib/biz-home-v2";
 import { trackFormLead, trackWhatsAppLead } from "@/lib/conversion";
 import { leadWhatsAppText } from "@/lib/lead-whatsapp";
@@ -16,7 +17,7 @@ import { useMutation } from "@tanstack/react-query";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
 type Contact = { name: string; company: string; email: string; phone: string; role: string };
-type Needs = { moment: string; interest: string; size: string };
+type Needs = { program: string; moment: string; interest: string; size: string; tools: string };
 
 const contactFields: {
   key: keyof Contact; label: string; type?: string; autoComplete: string; placeholder?: string;
@@ -29,7 +30,9 @@ const contactFields: {
   { key: "role", label: "Jabatan", autoComplete: "organization-title", placeholder: "Contoh: Head of HC", wide: true, error: "", valid: () => true },
 ];
 
-const needFields: { key: keyof Needs; label: string; noteLabel: string; options: readonly { value: string; label: string }[]; wide?: boolean }[] = [
+type SelectNeed = Exclude<keyof Needs, "tools">;
+const needFields: { key: SelectNeed; label: string; noteLabel: string; options: readonly { value: string; label: string }[]; wide?: boolean }[] = [
+  { key: "program", label: "Program yang diminati", noteLabel: "Program", options: programInterests, wide: true },
   { key: "moment", label: "Apa yang ingin Anda selesaikan?", noteLabel: "Pendorong", options: triggerMoments, wide: true },
   { key: "interest", label: "Layanan yang diminati", noteLabel: "Layanan", options: serviceInterests },
   { key: "size", label: "Jumlah karyawan", noteLabel: "Jumlah karyawan", options: companySizes },
@@ -42,7 +45,10 @@ function toPayload(needs: Needs, contact: Contact, submissionId: string, whatsap
   const note = needFields.flatMap((field) => {
     const option = field.options.find((option) => option.value === needs[field.key]);
     return option ? [`${field.noteLabel}: ${option.label}`] : [];
-  }).join("\n");
+  });
+  const tools = needs.tools.trim();
+  if (tools) note.push(`Tools yang sudah dipakai: ${tools}`);
+  const noteText = note.join("\n");
   return {
     company_name: contact.company.trim(),
     submission_id: submissionId,
@@ -52,14 +58,14 @@ function toPayload(needs: Needs, contact: Contact, submissionId: string, whatsap
       job_title: contact.role.trim() || null,
     },
     // Optional context remains readable in the pipeline's first history entry.
-    note: note || null,
+    note: noteText || null,
     attribution: readAttribution(),
   };
 }
 
 export default function ConsultationFormBIZ() {
   const [contact, setContact] = useState<Contact>({ name: "", company: "", email: "", phone: "", role: "" });
-  const [needs, setNeeds] = useState<Needs>({ moment: "", interest: "", size: "" });
+  const [needs, setNeeds] = useState<Needs>({ program: "", moment: "", interest: "", size: "", tools: "" });
   const [errors, setErrors] = useState<Record<string, boolean>>({});
   const formRef = useRef<HTMLFormElement>(null);
   const doneRef = useRef<HTMLDivElement>(null);
@@ -76,8 +82,8 @@ export default function ConsultationFormBIZ() {
 
   useEffect(() => {
     const apply = (event: Event) => {
-      const { moment, interest } = (event as CustomEvent<V2Preselect>).detail;
-      setNeeds((current) => ({ ...current, ...(moment ? { moment } : {}), ...(interest ? { interest } : {}) }));
+      const { moment, interest, program } = (event as CustomEvent<V2Preselect>).detail;
+      setNeeds((current) => ({ ...current, ...(moment ? { moment } : {}), ...(interest ? { interest } : {}), ...(program ? { program } : {}) }));
     };
     window.addEventListener(V2_PRESELECT_EVENT, apply);
     return () => window.removeEventListener(V2_PRESELECT_EVENT, apply);
@@ -163,6 +169,13 @@ export default function ConsultationFormBIZ() {
               </select>
             </div>
           ))}
+          <div className="min-w-0 sm:col-span-2">
+            <label htmlFor="v2-tools" className={labelClass}>
+              Tools AI yang sudah dipakai tim <span className="font-normal text-v2-ink-3">(opsional)</span>
+            </label>
+            <input id="v2-tools" name="tools" type="text" maxLength={200} placeholder="Contoh: Copilot, ChatGPT Enterprise" value={needs.tools}
+              onChange={(event) => setNeeds((current) => ({ ...current, tools: event.target.value }))} className={inputClass} />
+          </div>
         </div>
       </fieldset>
       <label className="mt-5 flex items-start gap-2 text-sm text-v2-ink-2">

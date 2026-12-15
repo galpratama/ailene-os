@@ -45,7 +45,7 @@ function NavMenu({
       {open && (
         <div
           id={id}
-          className={`absolute top-[calc(100%+10px)] grid w-[min(520px,90vw)] grid-cols-2 gap-1 rounded-2xl border border-v2-rule bg-white p-2.5 shadow-[0_30px_60px_-24px_rgb(10_32_22/0.28)] ${
+          className={`absolute top-[calc(100%+10px)] grid gap-1 ${menu.items.length > 1 ? "w-[min(520px,90vw)] grid-cols-2" : "w-[min(300px,90vw)]"} rounded-2xl border border-v2-rule bg-white p-2.5 shadow-[0_30px_60px_-24px_rgb(10_32_22/0.28)] ${
             align === "left" ? "-left-3" : "-right-3"
           }`}
         >
