@@ -23,7 +23,7 @@ export default function RelatedProgramsV2BIZ({ current }: { current: V2Page }) {
               <li key={program.href} className="min-w-0">
                 <a
                   href={program.href}
-                  className="group flex h-full items-start justify-between gap-4 rounded-xl border border-v2-rule bg-white p-5 transition-colors duration-200 hover:border-v2-forest focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-v2-green"
+                  className="group flex h-full items-start justify-between gap-4 rounded-xl border border-v2-rule bg-white p-5 transition-[border-color,scale] duration-200 ease-out-strong hover:border-v2-forest active:scale-[0.99] motion-reduce:scale-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-v2-green"
                 >
                   <span>
                     <b className="block text-[1.05rem]">{program.name}</b>
@@ -32,7 +32,7 @@ export default function RelatedProgramsV2BIZ({ current }: { current: V2Page }) {
                   <IconArrowUpRight
                     size={18}
                     aria-hidden="true"
-                    className="mt-0.5 flex-none text-v2-ink-3 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-v2-forest motion-reduce:transition-none"
+                    className="mt-0.5 flex-none text-v2-ink-3 transition-[translate,color] duration-200 ease-out-strong group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-v2-forest motion-reduce:transition-none"
                   />
                 </a>
               </li>

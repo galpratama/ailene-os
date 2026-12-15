@@ -67,6 +67,8 @@ export default function ConsultationFormBIZ() {
   const [contact, setContact] = useState<Contact>({ name: "", company: "", email: "", phone: "", role: "" });
   const [needs, setNeeds] = useState<Needs>({ program: "", moment: "", interest: "", size: "", tools: "" });
   const [errors, setErrors] = useState<Record<string, boolean>>({});
+  const [programPrefilled, setProgramPrefilled] = useState(false);
+  const programRef = useRef<HTMLSelectElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const doneRef = useRef<HTMLDivElement>(null);
   const submittingRef = useRef(false);
@@ -84,6 +86,15 @@ export default function ConsultationFormBIZ() {
     const apply = (event: Event) => {
       const { moment, interest, program } = (event as CustomEvent<V2Preselect>).detail;
       setNeeds((current) => ({ ...current, ...(moment ? { moment } : {}), ...(interest ? { interest } : {}), ...(program ? { program } : {}) }));
+      if (!program) return;
+      setProgramPrefilled(true);
+      // Restart the one-shot pulse so a second CTA click still shows which field changed.
+      const select = programRef.current;
+      if (select) {
+        select.classList.remove("v2-prefilled");
+        void select.offsetWidth;
+        select.classList.add("v2-prefilled");
+      }
     };
     window.addEventListener(V2_PRESELECT_EVENT, apply);
     return () => window.removeEventListener(V2_PRESELECT_EVENT, apply);
@@ -163,10 +174,15 @@ export default function ConsultationFormBIZ() {
           {needFields.map((field) => (
             <div key={field.key} className={`min-w-0 ${field.wide ? "sm:col-span-2" : ""}`}>
               <label htmlFor={`v2-${field.key}`} className={labelClass}>{field.label}</label>
-              <select id={`v2-${field.key}`} name={field.key} value={needs[field.key]} onChange={(event) => setNeeds((current) => ({ ...current, [field.key]: event.target.value }))} className={`${inputClass} pr-8`}>
+              <select id={`v2-${field.key}`} ref={field.key === "program" ? programRef : undefined} name={field.key} value={needs[field.key]}
+                aria-describedby={field.key === "program" && programPrefilled ? "v2-program-hint" : undefined}
+                onChange={(event) => setNeeds((current) => ({ ...current, [field.key]: event.target.value }))} className={`${inputClass} pr-8`}>
                 <option value="">Pilih jika sudah tahu</option>
                 {field.options.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
               </select>
+              {field.key === "program" && programPrefilled && (
+                <p id="v2-program-hint" className="mt-1.5 text-sm text-v2-ink-3">Dipilih dari tombol yang Anda klik. Bisa diganti.</p>
+              )}
             </div>
           ))}
           <div className="min-w-0 sm:col-span-2">

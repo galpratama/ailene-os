@@ -19,17 +19,17 @@ export default function FAQV2BIZ() {
         <div className="border-t border-v2-rule">
           {v2Faqs.map((faq, index) => (
             <details key={faq.question} name="v2-faq" open={index === 0} className="group border-b border-v2-rule">
-              <summary className="flex min-h-16 cursor-pointer list-none items-start gap-4 py-5 [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-16 cursor-pointer list-none items-start gap-4 py-5 hover:[&_h3]:text-v2-green focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-v2-green [&::-webkit-details-marker]:hidden">
                 <span className="w-7 flex-none pt-0.5 text-sm font-bold text-v2-green tabular-nums">{String(index + 1).padStart(2, "0")}</span>
-                <h3 className="flex-1 text-[1.12rem] leading-snug font-bold tracking-[-0.015em] sm:text-[1.2rem]">{faq.question}</h3>
+                <h3 className="flex-1 text-[1.12rem] transition-colors duration-150 leading-snug font-bold tracking-[-0.015em] sm:text-[1.2rem]">{faq.question}</h3>
                 <IconPlus
                   size={20}
                   stroke={2.2}
                   aria-hidden="true"
-                  className="mt-1 flex-none text-v2-ink-3 transition-transform duration-200 group-open:rotate-45 motion-reduce:transition-none"
+                  className="mt-1 flex-none text-v2-ink-3 transition-transform duration-200 ease-out-strong group-open:rotate-45 motion-reduce:transition-none"
                 />
               </summary>
-              <p className="pr-9 pb-6 pl-11 text-v2-ink-2">{faq.answer}</p>
+              <p className="v2-faq-answer pr-9 pb-6 pl-11 text-v2-ink-2">{faq.answer}</p>
             </details>
           ))}
         </div>

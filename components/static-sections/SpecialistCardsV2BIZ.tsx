@@ -27,7 +27,7 @@ export default function SpecialistCardsV2BIZ() {
             <li key={division.id} className="min-w-0">
               <a
                 href={`/specialist#silabus-${division.id}`}
-                className="group flex h-full flex-col rounded-2xl border border-v2-rule bg-white p-6 transition-[border-color,box-shadow] duration-200 hover:border-v2-forest hover:shadow-[0_24px_48px_-32px_rgb(10_32_22/0.45)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-v2-green sm:p-7"
+                className="group flex h-full flex-col rounded-2xl border border-v2-rule bg-white p-6 transition-[border-color,box-shadow,scale] duration-200 ease-out-strong hover:border-v2-forest active:scale-[0.99] motion-reduce:scale-none hover:shadow-[0_24px_48px_-32px_rgb(10_32_22/0.45)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-v2-green sm:p-7"
               >
                 <span className="text-sm font-bold text-v2-green">{division.name}</span>
                 <span className="mt-4 block font-jakarta text-[1.45rem] leading-[1.15] font-extrabold tracking-[-0.03em] text-balance">
@@ -36,7 +36,7 @@ export default function SpecialistCardsV2BIZ() {
                 <span className="mt-3 block text-[0.95rem] text-v2-ink-2">{division.challenge}</span>
                 <span className="mt-auto flex items-center gap-1.5 pt-6 font-bold text-v2-forest">
                   Lihat silabus {division.short}
-                  <IconArrowRight size={17} aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" />
+                  <IconArrowRight size={17} aria-hidden="true" className="transition-transform duration-200 ease-out-strong group-hover:translate-x-1 motion-reduce:transition-none" />
                 </span>
               </a>
             </li>

@@ -121,11 +121,11 @@ const sizeClasses: Record<AppButtonSize, string> = {
   bare: "",
   dashed: "w-full justify-center gap-1.5 rounded-lg py-2.5 text-xs font-semibold uppercase tracking-wide transition-colors",
   floating: "h-12 rounded-full px-3.5 py-0 text-[15px] tracking-[-0.02em] gap-1.5 font-medium transition-[background-color,box-shadow,transform]",
-  cta: "justify-center px-6 py-3.5 gap-1.5 text-[15px] rounded-xl font-medium transition-transform hover:-translate-y-0.5",
+  cta: "justify-center px-6 py-3.5 gap-1.5 text-[15px] rounded-xl font-medium transition-[translate,scale,background-color,border-color,color] duration-160 ease-out-strong hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] motion-reduce:translate-none motion-reduce:scale-none",
   // Compact CTA for a sticky site header.
   header: "h-11 justify-center px-4.5 gap-2 text-[15px] rounded-lg font-semibold transition-colors",
   // Hero-only step above cta.
-  lg: "h-15 justify-center px-9 gap-2 text-[17px] rounded-xl font-medium transition-transform hover:-translate-y-0.5",
+  lg: "h-15 justify-center px-9 gap-2 text-[17px] rounded-xl font-medium transition-[translate,scale,background-color,border-color,color] duration-160 ease-out-strong hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] motion-reduce:translate-none motion-reduce:scale-none",
   choice: "min-h-13 w-full justify-start gap-3 rounded-xl px-4 py-3.5 text-left text-[15px] leading-snug font-medium transition-colors",
   rating: "h-13 w-full justify-center rounded-xl text-base font-semibold tabular-nums transition-colors",
 };
