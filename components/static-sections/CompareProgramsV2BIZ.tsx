@@ -10,13 +10,13 @@ function ProgramCta({ program }: { program: ProgramFormat }) {
       variant={program.recommended ? "forestV2" : "outlineV2"}
       className="w-full"
     >
-      Bahas {program.name}
+      Bahas {program.short}
     </ConsultButtonV2BIZ>
   );
 }
 
 function RecommendedTag() {
-  return <span className="inline-flex rounded-full bg-v2-lime px-2.5 py-1 text-[0.72rem] font-extrabold text-v2-forest">Direkomendasikan</span>;
+  return <span className="inline-flex rounded-full bg-v2-lime px-2.5 py-1 text-xs font-extrabold text-v2-forest">Direkomendasikan</span>;
 }
 
 // Workshop 1 hari, Workshop 2 hari, and the Sprint side by side; used on / and /sprint so the facts match.
@@ -61,7 +61,7 @@ export default function CompareProgramsV2BIZ({ id = "program" }: { id?: string }
             </thead>
             <tbody>
               {comparisonRows.map(([key, label]) => (
-                <tr key={key} className="border-b border-v2-rule align-top">
+                <tr key={key} className="border-b border-v2-rule align-baseline">
                   <th scope="row" className="px-6 py-4.5 text-sm font-bold text-v2-ink-2">
                     {label}
                   </th>

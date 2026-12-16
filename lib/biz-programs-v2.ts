@@ -1,5 +1,4 @@
-// Program facts shared by the v2 comparison table, FAQ, consultation form, and structured data.
-// Keep one source here so durations and formats stay identical on every route.
+// One source of program facts for the comparison table, FAQ, form, and structured data.
 
 // The form's "Program yang diminati" options; a CTA preselects one, and the visitor can still change it.
 export const programInterests = [
@@ -18,6 +17,8 @@ export type ProgramInterest = (typeof programInterests)[number]["value"];
 export type ProgramFormat = {
   id: "workshop_1" | "workshop_2" | "sprint";
   name: string;
+  // CTA label, kept short so the three table buttons stay on one line.
+  short: string;
   duration: string;
   mode: string;
   // Rows of the comparison table, in display order.
@@ -42,6 +43,7 @@ export const programFormats: ProgramFormat[] = [
   {
     id: "workshop_1",
     name: "Workshop 1 hari",
+    short: "Workshop 1 hari",
     duration: "1 hari",
     mode: "Tatap muka",
     rows: {
@@ -58,6 +60,7 @@ export const programFormats: ProgramFormat[] = [
   {
     id: "workshop_2",
     name: "Workshop 2 hari",
+    short: "Workshop 2 hari",
     duration: "2 hari",
     mode: "Hybrid",
     rows: {
@@ -74,6 +77,7 @@ export const programFormats: ProgramFormat[] = [
   {
     id: "sprint",
     name: "Transformation Sprint",
+    short: "Sprint",
     duration: "10 minggu",
     mode: "Hybrid",
     recommended: true,

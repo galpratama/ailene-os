@@ -73,7 +73,7 @@ export default function SpecialistPageBIZ() {
 
       <SpecialistSyllabusBIZ />
 
-      <section aria-labelledby="specialist-approach" className={`${V2_SECTION} bg-v2-paper-2`}>
+      <section aria-labelledby="specialist-approach" className={`${V2_SECTION} border-t border-v2-rule bg-v2-paper-2`}>
         <div className={`${V2_WRAP} grid items-start gap-10 min-[900px]:grid-cols-[4fr_6fr] min-[900px]:gap-18`}>
           <div>
             <p className="mb-4 text-sm font-bold text-v2-green">Cara program disusun</p>
