@@ -7,10 +7,7 @@ import {
 } from "@/components/elements/SolutionContentBIZ";
 import LeadFormV2BIZ from "@/components/static-sections/LeadFormV2BIZ";
 import SolutionCTABIZ from "@/components/static-sections/SolutionCTABIZ";
-import {
-  HUTAMA_KARYA_CASE_PATH,
-  hutamaKaryaProgramResult,
-} from "@/lib/biz-case-studies";
+import { HUTAMA_KARYA_CASE_PATH } from "@/lib/biz-case-studies";
 import { solutionSchema } from "@/lib/biz-solutions";
 import { absoluteURL } from "@/lib/site";
 
@@ -88,20 +85,20 @@ export default function CaseStudiesPageBIZ() {
                   Konstruksi · Human Capital
                 </p>
                 <h2 className="mt-3 !text-v2-on-forest !text-[clamp(28px,3.4vw,42px)]">
-                  PT Hutama Karya (Persero): program AI Fundamentals untuk
-                  Divisi Human Capital
+                  PT Hutama Karya (Persero): program AI Transformation 2026
+                  untuk Divisi Human Capital
                 </h2>
                 <p className="mt-3.5">
-                  “Sesimpel kayak tata naskah dinas.” Materi dibangun dari
-                  analogi anak magang, latihan memakai pekerjaan HC sendiri.
+                  40+ peserta membangun 20+ alat kerja di tools yang sudah
+                  dipakai kantor, lalu membuktikan hasilnya di Capstone Day.
                 </p>
                 <span className="go mt-5.5">Baca studi kasus</span>
               </div>
               <div className="self-center">
-                <span className="big-num">
-                  {hutamaKaryaProgramResult.value}
-                </span>
-                <p className="mt-2.5">{hutamaKaryaProgramResult.label}</p>
+                <span className="big-num">±1.300</span>
+                <p className="mt-2.5">
+                  Perkiraan jam kerja kembali ke tim HC per tahun
+                </p>
               </div>
             </a>
             <p className="muted small mt-4">

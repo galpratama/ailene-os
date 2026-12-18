@@ -148,7 +148,7 @@ export function SolutionProofBIZ() {
       <span>
         <b>Divisi Human Capital, PT Hutama Karya (Persero)</b>
         <span className="block text-sm">
-          {hutamaKaryaProgramResult.label} pada program AI Fundamentals.
+          {hutamaKaryaProgramResult.label} pada program AI Transformation 2026.
         </span>
       </span>
       <span className="go">Baca studi kasus</span>

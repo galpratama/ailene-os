@@ -74,4 +74,4 @@ Ailene menyediakan konsultasi AI, training corporate per divisi, dan otomasi alu
 ## Studi kasus
 
 - [Studi kasus perusahaan](https://biz.ailene.id/studi-kasus)
-- [Hutama Karya](https://biz.ailene.id/studi-kasus/hutama-karya): AI Fundamentals untuk Divisi Human Capital. Rata-rata skor post-test naik 50% dibanding pretest; ini rata-rata seluruh peserta, bukan kenaikan setiap individu.
+- [Hutama Karya](https://biz.ailene.id/studi-kasus/hutama-karya): AI Transformation 2026, Sevenpreneur × Ailene. Dalam tiga bulan, 40+ peserta Human Capital membangun 20+ alat kerja. Perkiraan penghematan ±1.300 jam per tahun, setara ±160 hari kerja (8 jam per hari). Rata-rata skor post-test naik 50% dibanding pretest. Angka jam kerja adalah perkiraan dari perbandingan sebelum dan sesudah menggunakan alat peserta.
