@@ -1657,8 +1657,14 @@ body {
 }
 
 @keyframes article-popup-enter {
-  from { opacity: 0; transform: translateY(16px) scale(0.98); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1811,4 +1817,20 @@ body {
       opacity: 0;
     }
   }
+}
+
+/* Original output illustrations and glass surfaces from the BIZ v5 reference. */
+@theme {
+  --color-v2-lime-hover: #c9e41d;
+  --color-v2-muted-on-forest: #c9d2c9;
+  --color-v2-forest-line: #2b5a44;
+  --color-v2-caption-on-forest: #a9b6ad;
+  --color-v2-hero-wash: #f3f7ee;
+  --color-v2-checked-ink: #1d5424;
+  --color-v2-mockup-error: #f2c6c6;
+  --color-v2-mockup-leaf: #cfe7c3;
+  --color-v2-mockup-line: #b9c2bb;
+  --color-v2-mockup-olive: #a7b800;
+  --color-v2-mockup-chat: #c4dec8;
+  --color-v2-mockup-selected: #cfe07a;
 }

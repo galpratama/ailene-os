@@ -1,0 +1,1328 @@
+{
+  "divisions": [
+    {
+      "slug": "executive",
+      "name": "Executive & Leadership",
+      "short": "Executive",
+      "kw": "training AI untuk direksi",
+      "title": "Training AI untuk Direksi: Briefing, Skenario, Kebijakan AI | Ailene",
+      "desc": "Cara direksi dan kepala unit memakai AI untuk briefing, analisis skenario, memilih use case, dan menyusun kebijakan AI. Lengkap dengan output dan cara mengeceknya.",
+      "pre": "Training AI untuk direksi dan pimpinan",
+      "h1": "Briefing, skenario, dan kebijakan AI. Siap sebelum rapat direksi.",
+      "answer": "Di level direksi, AI paling berguna untuk empat hal: meringkas laporan panjang jadi briefing, menguji skenario sebelum keputusan, memilih use case AI yang dampaknya terbesar per unit, dan menyusun kebijakan pemakaian AI dan data. Hasilnya diukur dari waktu siap keputusan dan jumlah use case yang benar-benar berjalan.",
+      "who": "Untuk Direksi, Komisaris, VP, dan kepala unit",
+      "acts": [
+        {
+          "id": "briefing-eksekutif",
+          "name": "Briefing eksekutif",
+          "problem": "Laporan bulanan dan notulen terlalu panjang untuk dibaca sebelum rapat.",
+          "ai": "Meringkas laporan jadi satu halaman: angka utama, perubahan, keputusan yang diminta.",
+          "output": "Briefing satu halaman per rapat",
+          "check": "Setiap angka di briefing ditelusuri ke halaman sumbernya.",
+          "tools": "Copilot, Claude"
+        },
+        {
+          "id": "analisis-skenario",
+          "name": "Analisis skenario & risiko",
+          "problem": "Keputusan besar diambil dengan satu skenario dan asumsi yang tidak tertulis.",
+          "ai": "Menyusun tiga skenario dari asumsi yang sama, lalu mencari celah risiko di tiap skenario.",
+          "output": "Memo skenario dengan asumsi tertulis",
+          "check": "Asumsi disetujui pemilik angka sebelum memo dipakai.",
+          "tools": "ChatGPT, Claude"
+        },
+        {
+          "id": "prioritas-use-case",
+          "name": "Memilih use case AI per unit",
+          "problem": "Banyak ide AI, tidak jelas mana yang dikerjakan dulu.",
+          "ai": "Memetakan pekerjaan berulang tiap unit, lalu menilai dampak dan risikonya dengan rubrik yang sama.",
+          "output": "Peta prioritas use case per unit",
+          "check": "Kepala unit menyetujui tiga use case teratas dan pemiliknya.",
+          "tools": "Copilot, ChatGPT"
+        },
+        {
+          "id": "kebijakan-ai",
+          "name": "Kebijakan penggunaan AI & data",
+          "problem": "Karyawan sudah memakai AI, aturannya belum ada.",
+          "ai": "Menyusun draf kebijakan: data apa yang boleh masuk, tools yang disetujui, siapa yang mengecek.",
+          "output": "Draf kebijakan AI selaras UU PDP",
+          "check": "Legal dan IT mereview draf sebelum disahkan.",
+          "tools": "Claude, Copilot"
+        },
+        {
+          "id": "rapat-direksi",
+          "name": "Persiapan & tindak lanjut rapat",
+          "problem": "Hasil rapat tidak tercatat rapi, tindak lanjut hilang.",
+          "ai": "Mengubah rekaman atau catatan rapat jadi notulen, daftar keputusan, dan PIC.",
+          "output": "Notulen dan daftar tindak lanjut",
+          "check": "Sekretaris korporat memverifikasi notulen sebelum dibagikan.",
+          "tools": "Copilot, ChatGPT"
+        }
+      ],
+      "faq": [
+        [
+          "Apakah direksi perlu belajar prompt secara teknis?",
+          "Tidak. Sesi pimpinan fokus pada keputusan: memilih use case, membaca hasil AI dengan kritis, dan menetapkan batas risiko. Latihan memakai laporan dan agenda rapat Anda sendiri yang sudah disamarkan."
+        ],
+        [
+          "Bagaimana dampaknya dilaporkan ke Komisaris?",
+          "Lewat Rapor AI: per divisi, per kuartal. Isinya use case yang berjalan, jam kerja yang dihemat dan sudah diverifikasi, serta divisi yang masih perlu pendampingan."
+        ]
+      ],
+      "industries": [
+        "konstruksi-infrastruktur",
+        "perbankan-keuangan",
+        "pertambangan-energi",
+        "fmcg-fnb-ritel"
+      ],
+      "syllabus": "https://biz.ailene.id/specialist#divisi"
+    },
+    {
+      "slug": "sales",
+      "name": "Sales & Business Development",
+      "short": "Sales",
+      "kw": "training AI untuk tim sales",
+      "title": "Training AI untuk Tim Sales: Riset Akun, Outreach, Proposal | Ailene",
+      "desc": "Use case AI untuk tim sales dan business development: riset akun, pesan outreach, proposal, notulen ke CRM, dan review pipeline. Output dan cara cek per aktivitas.",
+      "pre": "Training AI untuk tim sales",
+      "h1": "Riset akun, pesan outreach, dan proposal. Siap sebelum meeting berikutnya.",
+      "answer": "Tim sales memakai AI untuk riset akun sebelum meeting, menulis pesan outreach yang personal, menyusun proposal dari template, merapikan notulen ke CRM, dan membaca pipeline mingguan. Latihan dilakukan dengan akun yang sedang dikejar, bukan contoh fiktif.",
+      "who": "Untuk account executive, BD, key account, dan sales manager",
+      "acts": [
+        {
+          "id": "riset-akun",
+          "name": "Riset akun & stakeholder",
+          "problem": "Riset sebelum meeting memakan waktu dan hasilnya tersebar.",
+          "ai": "Merangkum laporan tahunan, berita, dan profil publik jadi satu brief akun.",
+          "output": "Brief akun satu halaman",
+          "check": "Setiap fakta punya tautan sumber yang bisa dibuka ulang.",
+          "tools": "Gemini, ChatGPT"
+        },
+        {
+          "id": "outreach",
+          "name": "Pesan outreach personal",
+          "problem": "Pesan pertama terasa template, balasan rendah.",
+          "ai": "Menulis draf pesan per stakeholder dari brief akun dan pemicu bisnis yang nyata.",
+          "output": "Draf pesan WhatsApp, LinkedIn, dan email",
+          "check": "Sales membaca dan mengedit sebelum mengirim; tidak ada kirim otomatis.",
+          "tools": "ChatGPT, Claude"
+        },
+        {
+          "id": "proposal",
+          "name": "Proposal & penawaran",
+          "problem": "Proposal disusun ulang dari nol untuk setiap klien.",
+          "ai": "Mengisi template proposal dari notulen discovery dan katalog layanan.",
+          "output": "Draf proposal siap review",
+          "check": "Harga dan scope dicocokkan dengan price list resmi sebelum dikirim.",
+          "tools": "Copilot, Claude"
+        },
+        {
+          "id": "notulen-crm",
+          "name": "Notulen meeting ke CRM",
+          "problem": "Hasil meeting tidak masuk CRM, manajer buta kondisi deal.",
+          "ai": "Mengubah catatan meeting jadi ringkasan, next step, dan field CRM.",
+          "output": "Update CRM dalam format standar",
+          "check": "Manajer mengecek sampel update setiap minggu.",
+          "tools": "Copilot, ChatGPT"
+        },
+        {
+          "id": "review-pipeline",
+          "name": "Review pipeline mingguan",
+          "problem": "Rapat pipeline habis untuk membacakan angka.",
+          "ai": "Menandai deal yang macet, tanggal close yang bergeser, dan deal tanpa next step.",
+          "output": "Ringkasan pipeline dan daftar deal berisiko",
+          "check": "Angka dicocokkan dengan ekspor CRM sebelum rapat.",
+          "tools": "Copilot in Excel, Gemini"
+        }
+      ],
+      "faq": [
+        [
+          "Apakah data klien aman dipakai saat latihan?",
+          "Latihan memakai data yang sudah disamarkan dan tools yang disetujui IT Anda. Aturan data dibahas di sesi pertama dan dikunci dalam kebijakan tim."
+        ],
+        [
+          "Bisa dipakai untuk sales lapangan, bukan hanya B2B?",
+          "Bisa. Contoh kasus disesuaikan: kunjungan outlet, laporan harian, dan pesan ke distributor untuk sales lapangan."
+        ]
+      ],
+      "industries": [
+        "fmcg-fnb-ritel",
+        "perbankan-keuangan",
+        "konstruksi-infrastruktur"
+      ],
+      "syllabus": "https://biz.ailene.id/specialist#divisi"
+    },
+    {
+      "slug": "marketing",
+      "name": "Marketing & Communications",
+      "short": "Marketing",
+      "kw": "training AI untuk tim marketing",
+      "title": "Training AI untuk Tim Marketing: Iklan, Konten, Video | Ailene",
+      "desc": "Training AI untuk tim marketing perusahaan: materi iklan digital, video pendek dan animasi, konten media sosial, desain dan foto produk, copywriting, dan riset pasar. Output dan cara cek per aktivitas.",
+      "pre": "Training AI untuk tim marketing",
+      "h1": "Satu brief jadi iklan, konten, dan video yang siap tayang.",
+      "answer": "Tim marketing memakai AI di enam pekerjaan: materi iklan digital, video pendek dan animasi, konten media sosial, desain dan foto produk, copywriting dan brand voice, serta riset pasar. Satu brief bisa menjadi beberapa aset siap tayang, dengan brand voice kit sebagai acuan supaya hasilnya tetap terdengar seperti brand Anda.",
+      "who": "Untuk brand, content, social media, performance, dan corporate comms",
+      "acts": [
+        {
+          "id": "iklan-digital",
+          "name": "Iklan digital (Meta, TikTok, Google)",
+          "problem": "Iklan perlu variasi baru setiap minggu, tim desain dan copy kewalahan.",
+          "ai": "Mengubah satu brief jadi variasi headline, copy, dan visual per format iklan, lalu membaca hasilnya untuk putaran berikutnya.",
+          "output": "Set variasi iklan siap uji A/B",
+          "check": "Hasil uji dibaca dari dashboard iklan; setiap iklan melewati review brand dan kebijakan iklan platform.",
+          "tools": "ChatGPT, Gemini, Canva AI"
+        },
+        {
+          "id": "video-pendek",
+          "name": "Video pendek & animasi",
+          "problem": "Video untuk Reels dan TikTok bergantung pada vendor, lama dan mahal.",
+          "ai": "Dari brief ke naskah, storyboard, voice-over, dan animasi sederhana yang dikerjakan tim sendiri.",
+          "output": "Video pendek siap tayang beserta template-nya",
+          "check": "Brand lead mereview; musik, suara, dan visual dipastikan berlisensi.",
+          "tools": "ChatGPT, Gemini, Canva AI"
+        },
+        {
+          "id": "social-media",
+          "name": "Konten media sosial",
+          "problem": "Kalender konten kosong di pertengahan bulan, ide berulang.",
+          "ai": "Menyusun kalender satu bulan dari pilar konten, momen, dan performa post sebelumnya, lengkap dengan caption per kanal.",
+          "output": "Kalender konten satu bulan",
+          "check": "Jumlah post terjadwal dan waktu produksi dibandingkan sebelum kelas.",
+          "tools": "ChatGPT, Canva AI"
+        },
+        {
+          "id": "desain-foto-produk",
+          "name": "Desain & foto produk",
+          "problem": "Foto produk dan materi desain menunggu jadwal studio dan desainer.",
+          "ai": "Membuat variasi latar, komposisi, dan materi desain dari foto asli produk Anda.",
+          "output": "Set foto dan desain produk untuk katalog dan media sosial",
+          "check": "Warna, bentuk, dan label produk dicek dengan produk asli; label konten AI mengikuti aturan platform.",
+          "tools": "Gemini, Canva AI, ChatGPT"
+        },
+        {
+          "id": "copywriting-brand-voice",
+          "name": "Copywriting & brand voice",
+          "problem": "Suara brand melenceng saat konten diproduksi cepat oleh banyak orang.",
+          "ai": "Dari brief nyata, menyusun brand voice kit lalu variasi copy per kanal.",
+          "output": "Brand voice kit",
+          "check": "Brand lead mereview konsistensi tiga draf terhadap brand voice kit.",
+          "tools": "ChatGPT, Claude"
+        },
+        {
+          "id": "riset-audiens",
+          "name": "Riset pasar & kompetitor",
+          "problem": "Riset tersebar di banyak file dan cepat basi.",
+          "ai": "Memetakan audiens dan tiga kompetitor dari riset internal, iklan kompetitor, dan sumber publik.",
+          "output": "Profil audiens dan peta kompetitor",
+          "check": "Setiap klaim punya sumber yang bisa dibuka ulang.",
+          "tools": "Gemini, ChatGPT"
+        }
+      ],
+      "also": [
+        {
+          "id": "seo-geo",
+          "name": "SEO & GEO",
+          "text": "Peta keyword dan brief artikel yang mudah dikutip Google dan mesin AI seperti ChatGPT dan Gemini."
+        },
+        {
+          "id": "komunikasi-korporat",
+          "name": "Komunikasi korporat",
+          "text": "Draf siaran pers, Q&A media, dan pengumuman internal dari fakta yang sudah disetujui corporate secretary."
+        }
+      ],
+      "faq": [
+        [
+          "Apakah konten buatan AI perlu diberi label?",
+          "Platform seperti Meta dapat memberi label konten AI secara otomatis. Pelatihan membahas kapan label muncul dan cara membuat konten yang jujur ke audiens: tidak ada deepfake orang sungguhan, dan produk ditampilkan sesuai aslinya."
+        ],
+        [
+          "Apakah konten buatan AI aman dari masalah hak cipta?",
+          "Pelatihan menekankan tiga aturan: pakai aset milik sendiri atau berlisensi, jangan menyalin karya orang lain sebagai prompt, dan selalu ada review manusia sebelum terbit."
+        ],
+        [
+          "Tim kami kecil dan tanpa desainer. Tetap cocok?",
+          "Cocok. Latihan dimulai dari brief dan aset yang sudah Anda punya, dan output dibuat dengan tools yang bisa dipakai tim non-desainer."
+        ]
+      ],
+      "industries": [
+        "fmcg-fnb-ritel",
+        "perbankan-keuangan",
+        "konstruksi-infrastruktur"
+      ],
+      "syllabus": "https://biz.ailene.id/specialist#divisi"
+    },
+    {
+      "slug": "human-capital",
+      "name": "Human Capital / HR",
+      "short": "HR",
+      "kw": "training AI untuk tim HR",
+      "title": "Training AI untuk Tim HR: Rekrutmen, Onboarding, Kebijakan | Ailene",
+      "desc": "Use case AI untuk divisi HR dan Human Capital: rekrutmen, onboarding, asisten kebijakan, materi learning, laporan HR, dan KPI. Output dan cara cek per aktivitas.",
+      "pre": "Training AI untuk tim HR dan Human Capital",
+      "h1": "JD, onboarding, dan jawaban kebijakan. Pertanyaan berulang dijawab, tim fokus ke orang.",
+      "answer": "Divisi Human Capital memakai AI untuk menyeragamkan JD dan screening, menyiapkan onboarding, menjawab pertanyaan kebijakan dari SOP, membuat materi learning, menyusun laporan HR, dan merumuskan KPI. HC juga biasanya jadi motor adopsi AI untuk seluruh perusahaan.",
+      "who": "Untuk HR ops, talent acquisition, learning, HRBP, dan HC strategy",
+      "acts": [
+        {
+          "id": "rekrutmen",
+          "name": "JD & screening kandidat",
+          "problem": "JD dan kriteria screening berbeda antarposisi.",
+          "ai": "Mengubah satu lowongan aktif jadi JD, rubrik screening, dan pertanyaan interview.",
+          "output": "Paket rekrutmen satu posisi",
+          "check": "Hiring manager menyetujui rubrik; semua kandidat dinilai dengan kriteria yang sama.",
+          "tools": "Copilot, ChatGPT"
+        },
+        {
+          "id": "onboarding",
+          "name": "Onboarding",
+          "problem": "Materi onboarding ditulis ulang setiap kali ada karyawan baru.",
+          "ai": "Menyusun ulang materi onboarding satu divisi jadi modul dan kuis singkat.",
+          "output": "Paket onboarding siap unggah ke LMS",
+          "check": "Fakta dicocokkan dengan kebijakan terbaru sebelum dibagikan.",
+          "tools": "Copilot, LMS Ailene"
+        },
+        {
+          "id": "asisten-kebijakan",
+          "name": "Asisten tanya jawab kebijakan",
+          "problem": "Pertanyaan soal cuti, klaim, dan aturan datang berulang.",
+          "ai": "Membangun asisten yang menjawab dari SOP dan kebijakan perusahaan, dengan rujukan pasal.",
+          "output": "Asisten HR berbasis SOP",
+          "check": "Diuji dengan pertanyaan nyata; setiap jawaban menunjuk pasal sumbernya.",
+          "tools": "Copilot, Claude"
+        },
+        {
+          "id": "learning",
+          "name": "Materi learning internal",
+          "problem": "Materi pelatihan internal lama dan jarang diperbarui.",
+          "ai": "Mengubah SOP dan rekaman sesi jadi modul belajar, studi kasus, dan soal pre-post test.",
+          "output": "Modul belajar dengan pre-test dan post-test",
+          "check": "Skor pre-test dan post-test dibandingkan per peserta.",
+          "tools": "ChatGPT, Claude"
+        },
+        {
+          "id": "laporan-hr",
+          "name": "Laporan HR & survei",
+          "problem": "Komentar survei engagement ribuan baris tidak sempat dibaca.",
+          "ai": "Mengelompokkan komentar survei per tema dan menyusun laporan headcount mingguan.",
+          "output": "Ringkasan tema survei dan laporan HR",
+          "check": "Sampel komentar per tema dicek manual; angka cocok dengan HRIS.",
+          "tools": "Copilot in Excel, Gemini"
+        },
+        {
+          "id": "kpi-kinerja",
+          "name": "KPI & review kinerja",
+          "problem": "KPI tidak terukur, review kinerja penuh kalimat umum.",
+          "ai": "Merumuskan KPI yang terukur per jabatan dan menyusun draf feedback dari catatan atasan.",
+          "output": "Kamus KPI per jabatan",
+          "check": "Atasan dan HRBP menyetujui setiap KPI sebelum dipakai.",
+          "tools": "ChatGPT, Copilot"
+        }
+      ],
+      "faq": [
+        [
+          "Apakah AI boleh dipakai untuk menyaring kandidat?",
+          "AI dipakai untuk menyeragamkan rubrik dan merapikan dokumen. Keputusan lolos atau tidak tetap di tangan manusia, dan data pribadi kandidat diperlakukan sesuai UU PDP."
+        ],
+        [
+          "HC kami yang memimpin adopsi AI. Apa yang didapat?",
+          "Selain skill per orang, HC mendapat Rapor AI per divisi dan dashboard LMS untuk memantau siapa yang sudah memakai AI di pekerjaan nyata."
+        ]
+      ],
+      "industries": [
+        "konstruksi-infrastruktur",
+        "pertambangan-energi",
+        "perbankan-keuangan",
+        "fmcg-fnb-ritel"
+      ],
+      "syllabus": "https://biz.ailene.id/specialist#divisi"
+    },
+    {
+      "slug": "finance",
+      "name": "Finance & Accounting",
+      "short": "Finance",
+      "kw": "training AI untuk tim finance",
+      "title": "Training AI untuk Tim Finance: Laporan Bulanan, Varians, Closing | Ailene",
+      "desc": "Training AI untuk tim finance dan accounting: laporan dan deck bulanan, komentar varians, closing, AP/AR dan rekonsiliasi, serta forecast dan budget. Output dan cara cek per aktivitas.",
+      "pre": "Training AI untuk tim finance",
+      "h1": "Laporan bulanan, varians, dan closing. Lebih cepat, setiap angka tetap bisa ditelusuri.",
+      "answer": "Tim finance memakai AI untuk menyusun laporan dan deck bulanan, menulis komentar varians, merapikan proses closing, memeriksa AP/AR dan rekonsiliasi, serta membangun skenario forecast dan budget. Aturannya satu: setiap angka di output AI harus bisa ditelusuri ke sel sumbernya.",
+      "who": "Untuk controller, FP&A, accounting, dan treasury",
+      "acts": [
+        {
+          "id": "laporan-bulanan",
+          "name": "Laporan & deck bulanan",
+          "problem": "Deck laporan untuk direksi disusun manual dari banyak file setiap bulan.",
+          "ai": "Mengubah tabel laporan jadi deck dan narasi singkat: apa yang berubah, kenapa, dan apa yang perlu diputuskan.",
+          "output": "Template deck laporan bulanan",
+          "check": "Controller mencocokkan setiap angka di deck dengan laporan final.",
+          "tools": "Copilot, Claude"
+        },
+        {
+          "id": "varians",
+          "name": "Komentar varians",
+          "problem": "Komentar varians menyita waktu saat closing.",
+          "ai": "Menulis komentar varians dari laporan bulan lalu yang sudah disamarkan.",
+          "output": "Template analisis varians",
+          "check": "Setiap angka di komentar ditelusuri ke sel sumbernya.",
+          "tools": "Copilot in Excel"
+        },
+        {
+          "id": "closing",
+          "name": "Closing bulanan",
+          "problem": "Langkah closing hanya ada di kepala orang tertentu, checklist tercecer.",
+          "ai": "Mendokumentasikan langkah closing dari praktik yang berjalan jadi SOP dan checklist dengan jejak pemeriksaan.",
+          "output": "SOP dan checklist closing",
+          "check": "Rekan lain menjalankan closing dengan SOP tanpa bertanya; jejak pemeriksaan lengkap.",
+          "tools": "Claude, ChatGPT"
+        },
+        {
+          "id": "ap-ar",
+          "name": "AP/AR & rekonsiliasi",
+          "problem": "Umur piutang, jadwal bayar, dan selisih rekonsiliasi dicek manual.",
+          "ai": "Merapikan daftar umur piutang dan utang, menandai transaksi tidak wajar dan selisih rekonsiliasi, lalu menyusun draf email penagihan.",
+          "output": "Daftar periksa AP/AR dan draf penagihan",
+          "check": "Temuan AI diperiksa manual sebelum koreksi dicatat atau penagihan dikirim.",
+          "tools": "Copilot in Excel, ChatGPT"
+        },
+        {
+          "id": "forecast-budget",
+          "name": "Forecast & budget",
+          "problem": "Forecast hanya punya satu skenario, budget bolak-balik antar unit lewat email.",
+          "ai": "Membangun tiga skenario dari asumsi yang sedang dipakai dan template budget per unit dengan asumsi tertulis.",
+          "output": "Model skenario dan template budget",
+          "check": "Rumus diaudit; asumsi disetujui pemilik forecast.",
+          "tools": "Copilot in Excel, Claude"
+        }
+      ],
+      "faq": [
+        [
+          "Bagaimana dengan data keuangan yang sensitif?",
+          "Latihan memakai data yang sudah disamarkan, di tools enterprise yang disetujui IT Anda. Kebijakan data dibahas sebelum sesi pertama, dan bisa dilengkapi NDA dan DPA."
+        ],
+        [
+          "Apakah AI dipakai untuk menghitung pajak?",
+          "Tidak dalam program ini. Perhitungan pajak tetap dikerjakan tim tax dan konsultan, karena kesalahan berisiko sanksi. AI hanya membantu merangkum dokumen, dengan verifikasi manual."
+        ],
+        [
+          "Kalau tim kami masih pakai Excel biasa, apakah tetap relevan?",
+          "Ya. Sebagian besar latihan dimulai dari file Excel yang sudah ada. Copilot in Excel dipakai jika lisensinya tersedia; jika tidak, ChatGPT atau Claude dengan file yang disamarkan."
+        ]
+      ],
+      "industries": [
+        "perbankan-keuangan",
+        "konstruksi-infrastruktur",
+        "pertambangan-energi",
+        "fmcg-fnb-ritel"
+      ],
+      "syllabus": "https://biz.ailene.id/specialist#divisi"
+    },
+    {
+      "slug": "operations",
+      "name": "Operations & Supply Chain",
+      "short": "Operations",
+      "kw": "training AI untuk tim operasional",
+      "title": "Training AI untuk Tim Operasional: SOP, Laporan Harian, Procurement | Ailene",
+      "desc": "Use case AI untuk tim operasional dan supply chain: dokumentasi SOP, laporan harian, perbandingan vendor, analisis stok, dan laporan insiden. Output dan cara cek per aktivitas.",
+      "pre": "Training AI untuk tim operasional dan supply chain",
+      "h1": "SOP, laporan harian, dan perbandingan vendor. Tanpa rekap manual.",
+      "answer": "Tim operasional memakai AI untuk menulis SOP dari praktik yang berjalan, merangkum laporan harian dari lapangan, membandingkan penawaran vendor, membaca pola stok dan permintaan, serta menyusun laporan insiden dan akar masalahnya.",
+      "who": "Untuk operations, procurement, gudang, logistik, dan plant",
+      "acts": [
+        {
+          "id": "sop",
+          "name": "Dokumentasi SOP",
+          "problem": "Langkah kerja hanya ada di kepala orang tertentu.",
+          "ai": "Mengubah wawancara atau rekaman kerja jadi SOP bertahap dengan titik cek.",
+          "output": "SOP yang bisa diaudit",
+          "check": "Rekan lain menjalankan SOP tanpa bertanya.",
+          "tools": "Claude, Copilot"
+        },
+        {
+          "id": "laporan-harian",
+          "name": "Laporan operasional harian",
+          "problem": "Laporan lapangan datang lewat chat dan foto, direkap manual.",
+          "ai": "Merekap laporan dari format bebas jadi tabel harian dan ringkasan kendala.",
+          "output": "Laporan harian terstruktur",
+          "check": "Supervisor mengecek rekap terhadap laporan asli selama dua minggu pertama.",
+          "tools": "Copilot, ChatGPT"
+        },
+        {
+          "id": "procurement",
+          "name": "Perbandingan penawaran vendor",
+          "problem": "Penawaran vendor beda format, sulit dibandingkan.",
+          "ai": "Mengekstrak harga, spesifikasi, dan syarat dari tiap penawaran ke satu tabel pembanding.",
+          "output": "Tabel evaluasi vendor",
+          "check": "Angka dicek ke dokumen penawaran asli sebelum rekomendasi.",
+          "tools": "Copilot, Claude"
+        },
+        {
+          "id": "inventori",
+          "name": "Analisis stok & permintaan",
+          "problem": "Stok menumpuk di satu gudang, kosong di gudang lain.",
+          "ai": "Membaca data stok dan penjualan untuk menandai item lambat dan risiko kehabisan.",
+          "output": "Daftar item berisiko per lokasi",
+          "check": "Temuan dicocokkan dengan stock opname terakhir.",
+          "tools": "Copilot in Excel, Gemini"
+        },
+        {
+          "id": "insiden",
+          "name": "Laporan insiden & akar masalah",
+          "problem": "Laporan insiden ditulis berbeda-beda, pola tidak terlihat.",
+          "ai": "Menyusun laporan insiden standar dan mengelompokkan insiden serupa untuk analisis akar masalah.",
+          "output": "Template laporan insiden dan ringkasan pola",
+          "check": "Tim HSE atau QA memvalidasi klasifikasi insiden.",
+          "tools": "ChatGPT, Copilot"
+        }
+      ],
+      "faq": [
+        [
+          "Apakah perlu integrasi dengan ERP?",
+          "Tidak untuk pelatihan. Peserta bekerja dengan ekspor data dan dokumen yang sudah ada. Jika setelahnya ingin otomasi yang terhubung ke sistem, itu dibahas sebagai layanan Automate."
+        ],
+        [
+          "Bisa untuk tim di site atau plant dengan koneksi terbatas?",
+          "Bisa. Materi disesuaikan dengan perangkat yang dipakai di lapangan, termasuk ponsel, dan sesi bisa dilakukan onsite."
+        ]
+      ],
+      "industries": [
+        "pertambangan-energi",
+        "fmcg-fnb-ritel",
+        "konstruksi-infrastruktur"
+      ],
+      "syllabus": "https://biz.ailene.id/specialist#divisi"
+    },
+    {
+      "slug": "it",
+      "name": "IT & Engineering",
+      "short": "IT",
+      "kw": "training AI untuk tim IT",
+      "title": "Training AI untuk Tim IT: Helpdesk, Dokumentasi, Coding | Ailene",
+      "desc": "Use case AI untuk tim IT dan engineering: jawaban helpdesk, dokumentasi sistem, coding assistant, query data, dan kebijakan keamanan. Output dan cara cek per aktivitas.",
+      "pre": "Training AI untuk tim IT",
+      "h1": "Tiket helpdesk, dokumentasi, dan kode. Lebih cepat selesai, tetap direview manusia.",
+      "answer": "Tim IT memakai AI untuk menjawab tiket helpdesk berulang, menulis dokumentasi sistem, membantu coding dan code review, menyusun query data, serta merumuskan kebijakan keamanan pemakaian AI. IT juga yang menentukan tools mana yang aman dipakai seluruh perusahaan.",
+      "who": "Untuk IT support, infrastruktur, developer, data, dan keamanan informasi",
+      "acts": [
+        {
+          "id": "helpdesk",
+          "name": "Jawaban tiket helpdesk",
+          "problem": "Tiket yang sama datang setiap hari.",
+          "ai": "Menyusun basis jawaban dari tiket lama dan draf balasan untuk tiket baru.",
+          "output": "Basis jawaban helpdesk",
+          "check": "Agen IT menyetujui setiap balasan sebelum dikirim pada bulan pertama.",
+          "tools": "Copilot, ChatGPT"
+        },
+        {
+          "id": "dokumentasi",
+          "name": "Dokumentasi sistem",
+          "problem": "Dokumentasi tertinggal dari sistem yang sudah berubah.",
+          "ai": "Menyusun dokumentasi dari kode, konfigurasi, dan catatan perubahan.",
+          "output": "Dokumen arsitektur dan runbook",
+          "check": "Pemilik sistem mereview akurasi sebelum dipublikasikan.",
+          "tools": "Claude, Copilot"
+        },
+        {
+          "id": "coding",
+          "name": "Coding assistant & code review",
+          "problem": "Waktu habis untuk kode berulang dan review yang menumpuk.",
+          "ai": "Memakai asisten coding untuk boilerplate, unit test, dan komentar review awal.",
+          "output": "Alur kerja coding dengan AI yang disepakati tim",
+          "check": "Semua kode tetap melewati review manusia dan pipeline test.",
+          "tools": "GitHub Copilot, Claude"
+        },
+        {
+          "id": "query-data",
+          "name": "Query data & laporan",
+          "problem": "Permintaan laporan dari bisnis antre di tim data.",
+          "ai": "Menerjemahkan pertanyaan bisnis jadi SQL dan menjelaskan hasilnya.",
+          "output": "Pustaka query yang sudah diverifikasi",
+          "check": "Hasil query dibandingkan dengan laporan yang sudah ada.",
+          "tools": "ChatGPT, Gemini"
+        },
+        {
+          "id": "keamanan",
+          "name": "Kebijakan & review keamanan AI",
+          "problem": "Karyawan memakai tools AI di luar kendali IT.",
+          "ai": "Menyusun daftar tools yang disetujui, klasifikasi data, dan checklist review vendor AI.",
+          "output": "Kebijakan tools AI dan checklist vendor",
+          "check": "Disahkan bersama Legal dan direksi.",
+          "tools": "Claude, Copilot"
+        }
+      ],
+      "faq": [
+        [
+          "Apakah ada jalur khusus developer?",
+          "Ada, disusun terpisah dari jalur staf umum. Cakupan, bahasa pemrograman, dan tools dibahas di konsultasi awal karena sangat bergantung pada stack tim Anda."
+        ],
+        [
+          "Siapa yang menentukan tools yang boleh dipakai?",
+          "IT dan Legal Anda. Ailene membantu menyusun kriteria dan checklist, lalu materi pelatihan mengikuti tools yang disetujui."
+        ]
+      ],
+      "industries": [
+        "perbankan-keuangan",
+        "konstruksi-infrastruktur",
+        "fmcg-fnb-ritel"
+      ],
+      "syllabus": "https://biz.ailene.id/specialist#divisi"
+    },
+    {
+      "slug": "legal",
+      "name": "Legal & Compliance",
+      "short": "Legal",
+      "kw": "training AI untuk tim legal",
+      "title": "Training AI untuk Tim Legal: Review Kontrak, Regulasi, UU PDP | Ailene",
+      "desc": "Use case AI untuk tim legal dan compliance: review kontrak dengan checklist klausul, riset regulasi, drafting dokumen standar, dan pemetaan data pribadi untuk UU PDP.",
+      "pre": "Training AI untuk tim legal dan compliance",
+      "h1": "Review kontrak, ringkasan regulasi, dan pemetaan UU PDP. AI menandai, Anda memutuskan.",
+      "answer": "Tim legal dan compliance memakai AI untuk mereview kontrak terhadap checklist klausul, merangkum regulasi baru, menyusun draf dokumen standar, dan memetakan alur data pribadi untuk kepatuhan UU PDP. AI menandai, pengacara memutuskan.",
+      "who": "Untuk legal counsel, compliance, corporate secretary, dan tim kontrak",
+      "acts": [
+        {
+          "id": "review-kontrak",
+          "name": "Review kontrak",
+          "problem": "Kontrak vendor menumpuk, review awal makan waktu.",
+          "ai": "Membandingkan kontrak dengan checklist klausul perusahaan dan menandai yang menyimpang.",
+          "output": "Tabel temuan klausul per kontrak",
+          "check": "Pengacara memeriksa setiap temuan; AI tidak memberi opini hukum final.",
+          "tools": "Claude, Copilot"
+        },
+        {
+          "id": "riset-regulasi",
+          "name": "Riset regulasi",
+          "problem": "Regulasi baru terbit, dampaknya ke bisnis harus cepat dijelaskan.",
+          "ai": "Merangkum peraturan dari teks resminya dan memetakan pasal yang berdampak ke unit tertentu.",
+          "output": "Ringkasan regulasi dan peta dampak",
+          "check": "Setiap poin merujuk pasal; dicek ulang ke teks resmi.",
+          "tools": "Claude, Gemini"
+        },
+        {
+          "id": "drafting",
+          "name": "Drafting dokumen standar",
+          "problem": "Surat kuasa, NDA, dan surat resmi disusun ulang dari nol.",
+          "ai": "Menyusun draf dari template perusahaan dan data perkara atau transaksi.",
+          "output": "Pustaka template dan draf siap review",
+          "check": "Legal counsel menyetujui template induk sebelum dipakai tim.",
+          "tools": "Copilot, Claude"
+        },
+        {
+          "id": "pemetaan-data-pribadi",
+          "name": "Pemetaan data pribadi (UU PDP)",
+          "problem": "Belum jelas data pribadi apa yang diproses, di mana, dan oleh siapa.",
+          "ai": "Menyusun inventaris pemrosesan data dari wawancara unit dan dokumen proses.",
+          "output": "Draf record of processing activities",
+          "check": "DPO atau tim compliance memvalidasi per unit.",
+          "tools": "Claude, Copilot"
+        }
+      ],
+      "faq": [
+        [
+          "Apakah AI bisa menggantikan review pengacara?",
+          "Tidak. AI dipakai untuk review awal dan menandai risiko. Keputusan, opini hukum, dan tanda tangan tetap pada tim legal."
+        ],
+        [
+          "Dokumen hukum kami sangat rahasia. Bagaimana latihannya?",
+          "Latihan memakai dokumen yang sudah disamarkan atau contoh publik, di tools enterprise yang disetujui. Ailene menandatangani NDA sebelum menerima materi apa pun."
+        ]
+      ],
+      "industries": [
+        "perbankan-keuangan",
+        "konstruksi-infrastruktur",
+        "pertambangan-energi"
+      ],
+      "syllabus": "https://biz.ailene.id/specialist#divisi"
+    },
+    {
+      "slug": "customer-service",
+      "name": "Customer Service",
+      "short": "Customer Service",
+      "kw": "training AI untuk customer service",
+      "title": "Training AI untuk Customer Service: Template, Knowledge Base, QA | Ailene",
+      "desc": "Use case AI untuk tim customer service: template jawaban, knowledge base, analisis keluhan, QA percakapan, dan ringkasan eskalasi. Output dan cara cek per aktivitas.",
+      "pre": "Training AI untuk tim customer service",
+      "h1": "Template jawaban, knowledge base, dan QA percakapan. Konsisten di setiap agen.",
+      "answer": "Tim customer service memakai AI untuk menyusun template jawaban, merapikan knowledge base, mengelompokkan keluhan per akar masalah, mengecek kualitas percakapan, dan merangkum kasus sebelum eskalasi. Pelanggan tetap dilayani manusia; AI mempercepat persiapannya.",
+      "who": "Untuk agen CS, team leader, QA, dan customer experience",
+      "acts": [
+        {
+          "id": "template-jawaban",
+          "name": "Template jawaban",
+          "problem": "Jawaban agen berbeda-beda untuk pertanyaan yang sama.",
+          "ai": "Menyusun template jawaban dari percakapan terbaik dan kebijakan terbaru.",
+          "output": "Pustaka template per kategori",
+          "check": "Team leader menyetujui template; dipantau lewat skor QA.",
+          "tools": "ChatGPT, Copilot"
+        },
+        {
+          "id": "knowledge-base",
+          "name": "Knowledge base",
+          "problem": "Artikel bantuan usang, agen bertanya ke senior.",
+          "ai": "Menulis ulang artikel bantuan dari SOP dan tiket yang sering muncul.",
+          "output": "Artikel knowledge base yang diperbarui",
+          "check": "Setiap artikel punya pemilik dan tanggal review.",
+          "tools": "Claude, Copilot"
+        },
+        {
+          "id": "analisis-keluhan",
+          "name": "Analisis keluhan",
+          "problem": "Ribuan keluhan, akar masalah tidak terlihat.",
+          "ai": "Mengelompokkan keluhan per tema dan akar masalah dari ekspor tiket.",
+          "output": "Peta keluhan bulanan untuk unit terkait",
+          "check": "Sampel per tema dicek manual sebelum dilaporkan.",
+          "tools": "Gemini, Copilot in Excel"
+        },
+        {
+          "id": "qa-percakapan",
+          "name": "QA percakapan",
+          "problem": "QA hanya sempat mengecek sebagian kecil percakapan.",
+          "ai": "Menilai sampel percakapan dengan rubrik QA yang sama dan menandai yang perlu coaching.",
+          "output": "Skor QA dan daftar coaching",
+          "check": "Tim QA mengkalibrasi skor AI dengan penilaian manual setiap bulan.",
+          "tools": "ChatGPT, Claude"
+        },
+        {
+          "id": "eskalasi",
+          "name": "Ringkasan eskalasi",
+          "problem": "Kasus dieskalasi tanpa konteks, pelanggan ditanya ulang.",
+          "ai": "Merangkum riwayat kasus jadi ringkasan eskalasi satu paragraf.",
+          "output": "Format ringkasan eskalasi",
+          "check": "Unit penerima menilai kelengkapan ringkasan.",
+          "tools": "Copilot, ChatGPT"
+        }
+      ],
+      "faq": [
+        [
+          "Apakah ini berarti membangun chatbot?",
+          "Tidak harus. Pelatihan fokus pada agen dan team leader. Jika setelahnya ingin chatbot atau otomasi WhatsApp, itu dibahas sebagai layanan Automate."
+        ],
+        [
+          "Data pelanggan kami dilindungi UU PDP. Aman?",
+          "Latihan memakai ekspor tiket yang sudah disamarkan. Aturan data pribadi pelanggan menjadi bagian dari materi sesi pertama."
+        ]
+      ],
+      "industries": ["perbankan-keuangan", "fmcg-fnb-ritel"],
+      "syllabus": "https://biz.ailene.id/specialist#divisi"
+    }
+  ],
+  "industries": [
+    {
+      "slug": "konstruksi-infrastruktur",
+      "name": "Konstruksi & BUMN Karya",
+      "short": "Konstruksi",
+      "kw": "training AI untuk BUMN Karya dan konstruksi",
+      "title": "Training AI untuk BUMN Karya & Konstruksi: Use Case per Divisi | Ailene",
+      "desc": "Cara perusahaan konstruksi, BUMN Karya, dan pengembang memakai AI: dokumen tender, laporan proyek, procurement, HSE, dan Human Capital. Dengan studi kasus Hutama Karya.",
+      "pre": "Training AI untuk BUMN Karya dan perusahaan konstruksi",
+      "h1": "Dokumen tender dan laporan proyek, dikerjakan lebih cepat.",
+      "answer": "Perusahaan konstruksi dan infrastruktur paling cepat merasakan AI di pekerjaan dokumen: dokumen tender, laporan kemajuan proyek, perbandingan penawaran subkon, laporan HSE, dan administrasi Human Capital. Ailene melatih tiap divisi dengan dokumen proyek mereka sendiri, lalu melacak pemakaiannya per kuartal.",
+      "context": [
+        "Proyek berjalan di banyak lokasi, laporan datang dalam format berbeda.",
+        "Dokumen tender dan kontrak tebal, tenggatnya ketat.",
+        "Tim pusat dan tim site punya tingkat kesiapan digital yang jauh berbeda."
+      ],
+      "uses": [
+        [
+          "Tender & estimasi",
+          "Dokumen tender ratusan halaman harus dibaca cepat.",
+          "Merangkum syarat, menandai risiko klausul, menyusun checklist kelengkapan.",
+          "Checklist tender dan ringkasan risiko"
+        ],
+        [
+          "Project control",
+          "Laporan kemajuan dari site direkap manual.",
+          "Merekap laporan harian jadi laporan mingguan dan daftar kendala.",
+          "Laporan kemajuan mingguan"
+        ],
+        [
+          "Procurement",
+          "Penawaran subkon dan supplier sulit dibandingkan.",
+          "Mengekstrak harga dan syarat ke satu tabel pembanding.",
+          "Tabel evaluasi vendor"
+        ],
+        [
+          "HSE",
+          "Laporan insiden dan inspeksi tidak seragam.",
+          "Menyusun format standar dan mengelompokkan temuan berulang.",
+          "Ringkasan pola temuan HSE"
+        ],
+        [
+          "Human Capital",
+          "Naskah dinas dan administrasi SDM menyita waktu.",
+          "Menyusun draf naskah dinas, materi onboarding, dan jawaban kebijakan.",
+          "Template naskah dan asisten kebijakan"
+        ],
+        [
+          "Legal & kontrak",
+          "Kontrak subkon direview satu per satu.",
+          "Membandingkan kontrak dengan checklist klausul perusahaan.",
+          "Tabel temuan klausul"
+        ]
+      ],
+      "divisions": [
+        "human-capital",
+        "operations",
+        "legal",
+        "finance",
+        "executive"
+      ],
+      "guard": [
+        "Dokumen proyek dan tender disamarkan sebelum dipakai latihan.",
+        "Tools mengikuti yang disetujui IT; untuk BUMN biasanya lisensi enterprise yang sudah ada.",
+        "Output AI untuk dokumen resmi selalu melewati review pejabat berwenang."
+      ],
+      "faq": [
+        [
+          "Bisa dilatihkan ke tim site, bukan hanya kantor pusat?",
+          "Bisa. Sesi onsite di kantor proyek dan contoh kasus memakai laporan site. Tim pusat dan site bisa dipisah karena kebutuhannya berbeda."
+        ],
+        [
+          "Apakah ada contoh perusahaan konstruksi yang sudah ikut?",
+          "Ada. Divisi Human Capital PT Hutama Karya (Persero) mengikuti program AI Fundamentals. Rata-rata skor post-test peserta naik 50% dibanding pretest. Lihat studi kasusnya."
+        ],
+        [
+          "Pengadaan di BUMN butuh dokumen lengkap. Apa yang disediakan?",
+          "Proposal, rincian kurikulum per sesi, profil trainer, dan format laporan hasil. Kebutuhan dokumen tambahan dibahas di konsultasi awal."
+        ]
+      ],
+      "proof": true
+    },
+    {
+      "slug": "pertambangan-energi",
+      "name": "Pertambangan & Energi",
+      "short": "Pertambangan & energi",
+      "kw": "training AI untuk perusahaan tambang",
+      "title": "Training AI untuk Perusahaan Tambang & Energi: Use Case per Divisi | Ailene",
+      "desc": "Cara perusahaan pertambangan, kontraktor tambang, dan energi memakai AI: laporan produksi, SOP, HSE, procurement, dan laporan manajemen. Pelatihan onsite dan online.",
+      "pre": "Training AI untuk perusahaan tambang dan energi",
+      "h1": "Laporan dari site sampai direksi, tanpa rekap manual.",
+      "answer": "Di pertambangan dan energi, AI paling berguna untuk merekap laporan produksi dan operasional dari site, menulis SOP, menyusun laporan HSE, membandingkan penawaran vendor, dan meringkas laporan untuk manajemen. Pelatihan Ailene bisa onsite di site atau online untuk tim yang tersebar.",
+      "context": [
+        "Site jauh dari kantor pusat, sering dengan koneksi terbatas.",
+        "Keselamatan kerja jadi prioritas, setiap insiden harus terdokumentasi.",
+        "Data produksi dan peralatan banyak, laporannya menumpuk."
+      ],
+      "uses": [
+        [
+          "Operasional site",
+          "Laporan shift dan produksi datang lewat chat dan foto.",
+          "Merekap jadi laporan harian terstruktur dan daftar kendala.",
+          "Laporan produksi harian"
+        ],
+        [
+          "HSE",
+          "Laporan insiden dan inspeksi berbeda format.",
+          "Menyusun format standar dan mengelompokkan temuan berulang.",
+          "Ringkasan pola temuan HSE"
+        ],
+        [
+          "Maintenance",
+          "Riwayat kerusakan alat tersebar di catatan teknisi.",
+          "Merangkum riwayat kerusakan per unit dan menyusun checklist inspeksi.",
+          "Ringkasan riwayat per unit"
+        ],
+        [
+          "Procurement",
+          "Penawaran suku cadang dan jasa sulit dibandingkan.",
+          "Mengekstrak harga, spesifikasi, dan syarat ke satu tabel.",
+          "Tabel evaluasi vendor"
+        ],
+        [
+          "Finance",
+          "Laporan biaya per site disusun manual setiap bulan.",
+          "Menulis komentar variance biaya dan narasi laporan manajemen.",
+          "Narasi laporan biaya"
+        ],
+        [
+          "Human Capital",
+          "Materi induksi dan pelatihan karyawan site jarang diperbarui.",
+          "Mengubah SOP jadi modul induksi dan kuis singkat.",
+          "Modul induksi siap unggah"
+        ]
+      ],
+      "divisions": [
+        "operations",
+        "finance",
+        "human-capital",
+        "executive",
+        "legal"
+      ],
+      "guard": [
+        "SOP keselamatan yang dibantu AI tetap disahkan oleh pejabat HSE yang berwenang.",
+        "Data produksi dan biaya disamarkan sebelum latihan.",
+        "Materi disesuaikan untuk dipakai di ponsel oleh tim site."
+      ],
+      "faq": [
+        [
+          "Apakah trainer bisa datang ke site?",
+          "Bisa. Sesi onsite dilakukan di kantor pusat maupun site, dengan jadwal yang disesuaikan shift."
+        ],
+        [
+          "AI tidak boleh salah di urusan keselamatan. Bagaimana?",
+          "AI dipakai untuk merapikan dan mengelompokkan dokumen, bukan mengambil keputusan keselamatan. Setiap output terkait HSE wajib divalidasi pejabat berwenang."
+        ],
+        [
+          "Tim kami memakai Copilot. Apakah materinya cocok?",
+          "Ya. Materi bersifat tool-agnostic dan latihan memakai tools yang sudah dilisensikan perusahaan Anda."
+        ]
+      ],
+      "proof": false
+    },
+    {
+      "slug": "perbankan-keuangan",
+      "name": "Perbankan & Jasa Keuangan",
+      "short": "Perbankan & keuangan",
+      "kw": "training AI untuk perbankan",
+      "title": "Training AI untuk Bank & Jasa Keuangan: Use Case per Divisi | Ailene",
+      "desc": "Cara bank, asuransi, dan perusahaan pembiayaan memakai AI dengan aman: laporan dan analisis, kepatuhan, customer service, dan kebijakan data sesuai UU PDP.",
+      "pre": "Training AI untuk bank dan jasa keuangan",
+      "h1": "Cepat dipakai, tetap patuh.",
+      "answer": "Bank, asuransi, dan perusahaan pembiayaan memakai AI untuk merangkum laporan dan analisis, membaca regulasi baru, menyusun template jawaban customer service, dan menulis narasi laporan manajemen. Karena datanya sensitif, program Ailene dimulai dari kebijakan data dan tools yang disetujui.",
+      "context": [
+        "Data nasabah dilindungi UU PDP dan kebijakan internal yang ketat.",
+        "Regulasi berubah cepat dan harus dipahami banyak unit.",
+        "Banyak lisensi AI sudah dibeli, pemakaiannya belum merata."
+      ],
+      "uses": [
+        [
+          "Risk & compliance",
+          "Regulasi baru harus cepat dipahami unit terkait.",
+          "Merangkum peraturan dari teks resmi dan memetakan pasal yang berdampak.",
+          "Ringkasan regulasi dan peta dampak"
+        ],
+        [
+          "Credit & analisis",
+          "Memo analisis disusun dari banyak dokumen.",
+          "Merangkum laporan keuangan dan dokumen nasabah yang disamarkan jadi draf memo.",
+          "Draf memo analisis"
+        ],
+        [
+          "Customer service",
+          "Jawaban agen berbeda untuk pertanyaan yang sama.",
+          "Menyusun template jawaban dan memperbarui knowledge base.",
+          "Pustaka template jawaban"
+        ],
+        [
+          "Finance & reporting",
+          "Laporan manajemen penuh tabel.",
+          "Menulis narasi perubahan dan komentar variance.",
+          "Narasi laporan manajemen"
+        ],
+        [
+          "Human Capital",
+          "Pertanyaan kebijakan internal datang berulang.",
+          "Membangun asisten yang menjawab dari SOP dengan rujukan pasal.",
+          "Asisten kebijakan HR"
+        ],
+        [
+          "Board & direksi",
+          "Bahan rapat direksi dan komisaris tebal.",
+          "Meringkas bahan rapat jadi briefing satu halaman.",
+          "Briefing rapat"
+        ]
+      ],
+      "divisions": [
+        "legal",
+        "finance",
+        "customer-service",
+        "executive",
+        "human-capital"
+      ],
+      "guard": [
+        "Tidak ada data nasabah asli dalam latihan; semua contoh disamarkan.",
+        "Program diawali kebijakan penggunaan AI dan klasifikasi data bersama IT dan Compliance.",
+        "NDA dan DPA tersedia sebelum materi internal dibagikan."
+      ],
+      "faq": [
+        [
+          "Apakah program ini bisa lolos review keamanan informasi bank?",
+          "Program dirancang untuk melalui review tersebut: tools mengikuti yang sudah disetujui, data disamarkan, dan dokumen keamanan data disiapkan. Detailnya ada di halaman Keamanan data."
+        ],
+        [
+          "Bisa dimulai dari level direksi atau komisaris?",
+          "Bisa. Banyak program dimulai dari sesi pimpinan untuk menetapkan arah dan batas risiko, lalu turun ke manajer dan staf."
+        ],
+        [
+          "Unit kami berbeda-beda kebutuhannya. Satu kelas untuk semua?",
+          "Tidak. Kurikulum disusun per divisi, misalnya compliance, finance, dan customer service, dengan contoh kasus dari pekerjaan masing-masing."
+        ]
+      ],
+      "proof": false
+    },
+    {
+      "slug": "fmcg-fnb-ritel",
+      "name": "FMCG, F&B & Ritel",
+      "short": "FMCG, F&B & ritel",
+      "kw": "training AI untuk FMCG dan ritel",
+      "title": "Training AI untuk FMCG, F&B & Ritel: Use Case per Divisi | Ailene",
+      "desc": "Cara perusahaan FMCG, F&B, dan ritel memakai AI: konten marketing, laporan penjualan, stok antar outlet, customer service, dan SOP outlet. Use case dan output per divisi.",
+      "pre": "Training AI untuk FMCG, F&B, dan ritel",
+      "h1": "Konten, stok, dan laporan outlet bergerak lebih cepat.",
+      "answer": "Perusahaan FMCG, F&B, dan ritel memakai AI untuk memproduksi konten marketing, membaca laporan penjualan per outlet atau area, menandai risiko stok, menjawab keluhan pelanggan, dan menulis SOP outlet. Pelatihan Ailene mengikuti divisi dan data penjualan Anda sendiri.",
+      "context": [
+        "Banyak outlet, area, atau distributor dengan laporan masing-masing.",
+        "Konten marketing dibutuhkan setiap hari di banyak kanal.",
+        "Margin tipis, stok yang salah tempat langsung terasa."
+      ],
+      "uses": [
+        [
+          "Marketing",
+          "Konten harian untuk banyak kanal dan produk.",
+          "Menyusun kalender konten dan paket konten dari satu brief.",
+          "Kalender dan paket konten"
+        ],
+        [
+          "Sales & distribusi",
+          "Laporan penjualan per area dibaca terlambat.",
+          "Merangkum penjualan per area dan menandai outlet yang turun.",
+          "Ringkasan penjualan mingguan"
+        ],
+        [
+          "Supply chain",
+          "Stok menumpuk di satu lokasi, kosong di lokasi lain.",
+          "Menandai item lambat dan risiko kehabisan per lokasi.",
+          "Daftar item berisiko"
+        ],
+        [
+          "Customer service",
+          "Keluhan pelanggan banyak, pola tidak terlihat.",
+          "Mengelompokkan keluhan per tema dan akar masalah.",
+          "Peta keluhan bulanan"
+        ],
+        [
+          "Operasional outlet",
+          "SOP outlet tidak seragam antar cabang.",
+          "Mengubah praktik terbaik jadi SOP dan materi training crew.",
+          "SOP dan modul training crew"
+        ],
+        [
+          "Human Capital",
+          "Rekrutmen crew dan staf berjalan terus-menerus.",
+          "Menyeragamkan JD, rubrik screening, dan materi onboarding.",
+          "Paket rekrutmen per posisi"
+        ]
+      ],
+      "divisions": [
+        "marketing",
+        "sales",
+        "operations",
+        "customer-service",
+        "human-capital"
+      ],
+      "guard": [
+        "Data penjualan dan pelanggan disamarkan sebelum latihan.",
+        "Konten buatan AI melewati review brand sebelum terbit.",
+        "Aset visual memakai milik sendiri atau berlisensi."
+      ],
+      "faq": [
+        [
+          "Mulai dari divisi mana yang paling cepat terasa?",
+          "Biasanya marketing dan sales, karena outputnya langsung terlihat: jumlah konten dan kecepatan laporan penjualan. Kami petakan bersama di konsultasi 20 menit."
+        ],
+        [
+          "Bisa untuk manajer area dan kepala outlet?",
+          "Bisa. Contoh kasus memakai laporan outlet dan area, dan materi bisa diakses lewat LMS di ponsel."
+        ],
+        [
+          "Kami sudah pakai banyak aplikasi. Perlu tools baru?",
+          "Tidak. Pelatihan memakai tools AI yang sudah tersedia di perusahaan Anda, dan data dari aplikasi yang sudah dipakai lewat ekspor."
+        ]
+      ],
+      "proof": false
+    }
+  ],
+  "activities": {
+    "briefing-eksekutif": [
+      "doc",
+      {
+        "t": "Briefing",
+        "stamp": "1 halaman"
+      },
+      "Angka ditelusuri ke sumber"
+    ],
+    "analisis-skenario": ["chart", {}, "Asumsi disetujui pemilik angka"],
+    "prioritas-use-case": [
+      "quadrant",
+      {
+        "axes": ["Dampak", "Risiko"]
+      },
+      "Disetujui kepala unit"
+    ],
+    "kebijakan-ai": [
+      "checklist",
+      {
+        "n": 5
+      },
+      "Direview Legal dan IT"
+    ],
+    "rapat-direksi": [
+      "doc",
+      {
+        "t": "Notulen",
+        "hl": [3, 5],
+        "stamp": "PIC"
+      },
+      "Diverifikasi sekretaris korporat"
+    ],
+    "riset-akun": [
+      "doc",
+      {
+        "t": "Brief akun",
+        "stamp": "Sumber"
+      },
+      "Setiap fakta ada sumbernya"
+    ],
+    "outreach": [
+      "email",
+      {
+        "tag": "Draf"
+      },
+      "Diedit sales, tanpa kirim otomatis"
+    ],
+    "proposal": [
+      "deck",
+      {
+        "t": "Proposal"
+      },
+      "Harga dicek ke price list"
+    ],
+    "notulen-crm": [
+      "table",
+      {
+        "best": 2
+      },
+      "Sampel dicek manajer"
+    ],
+    "review-pipeline": ["funnel", {}, "Dicocokkan dengan ekspor CRM"],
+    "iklan-digital": ["ads", {}, "Lolos review brand dan kebijakan iklan"],
+    "video-pendek": ["video", {}, "Musik dan visual berlisensi"],
+    "social-media": ["calendar", {}, "Dibandingkan sebelum kelas"],
+    "desain-foto-produk": ["photo", {}, "Produk sesuai aslinya"],
+    "copywriting-brand-voice": ["voice", {}, "Direview brand lead"],
+    "riset-audiens": [
+      "quadrant",
+      {
+        "axes": ["Harga", "Kualitas"]
+      },
+      "Setiap klaim ada sumbernya"
+    ],
+    "rekrutmen": [
+      "table",
+      {
+        "best": 1
+      },
+      "Rubrik disetujui hiring manager"
+    ],
+    "onboarding": [
+      "checklist",
+      {
+        "n": 4
+      },
+      "Dicocokkan dengan kebijakan terbaru"
+    ],
+    "asisten-kebijakan": [
+      "chat",
+      {
+        "src": "Sumber: SOP"
+      },
+      "Setiap jawaban menunjuk pasal"
+    ],
+    "learning": ["kpi", {}, "Skor pre dan post dibandingkan"],
+    "laporan-hr": ["cluster", {}, "Sampel per tema dicek manual"],
+    "kpi-kinerja": [
+      "kpi",
+      {
+        "cards": [
+          [48, "KPI 1"],
+          [72, "KPI 2"],
+          [60, "KPI 3"]
+        ]
+      },
+      "Disetujui atasan dan HRBP"
+    ],
+    "laporan-bulanan": [
+      "deck",
+      {
+        "t": "Laporan bulanan"
+      },
+      "Angka cocok dengan laporan final"
+    ],
+    "varians": [
+      "sheet",
+      {
+        "flags": [7, 14],
+        "note": "Komentar"
+      },
+      "Angka ditelusuri ke sel sumber"
+    ],
+    "closing": [
+      "checklist",
+      {
+        "n": 5
+      },
+      "Jejak pemeriksaan lengkap"
+    ],
+    "ap-ar": [
+      "sheet",
+      {
+        "flags": [3, 11, 16],
+        "ok": [5, 8]
+      },
+      "Temuan dicek manual"
+    ],
+    "forecast-budget": ["chart", {}, "Rumus diaudit"],
+    "sop": ["flow", {}, "Dijalankan rekan tanpa bertanya"],
+    "laporan-harian": [
+      "sheet",
+      {
+        "flags": [12],
+        "ok": [1, 6, 18]
+      },
+      "Dicek supervisor"
+    ],
+    "procurement": [
+      "table",
+      {
+        "best": 2
+      },
+      "Dicek ke penawaran asli"
+    ],
+    "inventori": [
+      "sheet",
+      {
+        "flags": [4, 9, 15]
+      },
+      "Dicocokkan dengan stock opname"
+    ],
+    "insiden": ["cluster", {}, "Divalidasi HSE atau QA"],
+    "helpdesk": [
+      "chat",
+      {
+        "src": "Sumber: basis jawaban"
+      },
+      "Disetujui agen IT"
+    ],
+    "dokumentasi": [
+      "doc",
+      {
+        "t": "Runbook",
+        "hl": [1, 5]
+      },
+      "Direview pemilik sistem"
+    ],
+    "coding": [
+      "code",
+      {
+        "t": "review"
+      },
+      "Tetap lewat code review dan test"
+    ],
+    "query-data": [
+      "code",
+      {
+        "t": "SQL"
+      },
+      "Dibandingkan dengan laporan lama"
+    ],
+    "keamanan": [
+      "checklist",
+      {
+        "n": 5
+      },
+      "Disahkan Legal dan direksi"
+    ],
+    "review-kontrak": [
+      "doc",
+      {
+        "t": "Kontrak",
+        "hl": [2],
+        "red": [4],
+        "stamp": "3 temuan"
+      },
+      "Setiap temuan diperiksa pengacara"
+    ],
+    "riset-regulasi": [
+      "doc",
+      {
+        "t": "Regulasi",
+        "hl": [1, 3, 5]
+      },
+      "Merujuk pasal resmi"
+    ],
+    "drafting": [
+      "email",
+      {
+        "tag": "Template"
+      },
+      "Template induk disetujui"
+    ],
+    "pemetaan-data-pribadi": ["flow", {}, "Divalidasi DPO"],
+    "template-jawaban": [
+      "chat",
+      {
+        "src": "Template"
+      },
+      "Disetujui team leader"
+    ],
+    "knowledge-base": [
+      "doc",
+      {
+        "t": "Artikel bantuan",
+        "hl": [2]
+      },
+      "Ada pemilik dan tanggal review"
+    ],
+    "analisis-keluhan": ["cluster", {}, "Sampel per tema dicek"],
+    "qa-percakapan": [
+      "kpi",
+      {
+        "cards": [
+          [80, "Agen A"],
+          [56, "Agen B"],
+          [70, "Agen C"]
+        ]
+      },
+      "Dikalibrasi tim QA"
+    ],
+    "eskalasi": [
+      "doc",
+      {
+        "t": "Ringkasan",
+        "stamp": "1 paragraf"
+      },
+      "Dinilai unit penerima"
+    ]
+  },
+  "inputs": {
+    "executive": "Laporan & agenda rapat",
+    "sales": "Akun target",
+    "marketing": "Satu brief",
+    "human-capital": "SOP & kebijakan",
+    "finance": "Data bulanan",
+    "operations": "Laporan lapangan",
+    "it": "Tiket & sistem",
+    "legal": "Dokumen & regulasi",
+    "customer-service": "Riwayat tiket"
+  },
+  "areas": {
+    "Tender & estimasi": "checklist",
+    "Project control": "sheet",
+    "Procurement": "table",
+    "HSE": "cluster",
+    "Human Capital": "chat",
+    "Legal & kontrak": "doc",
+    "Operasional site": "sheet",
+    "Maintenance": "flow",
+    "Finance": "deck",
+    "Risk & compliance": "doc",
+    "Credit & analisis": "doc",
+    "Customer service": "chat",
+    "Finance & reporting": "deck",
+    "Board & direksi": "doc",
+    "Marketing": "calendar",
+    "Sales & distribusi": "funnel",
+    "Supply chain": "sheet",
+    "Operasional outlet": "flow"
+  },
+  "updated": "16 Desember 2026",
+  "updatedISO": "2026-12-16"
+}

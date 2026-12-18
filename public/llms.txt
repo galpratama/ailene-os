@@ -50,3 +50,28 @@ Tools yang dipakai dalam latihan: ChatGPT, Gemini, Claude, Perplexity, GitHub Co
 - Harga tidak dipublikasikan. Untuk angka, arahkan ke https://wa.me/6285110545698.
 - Program dijalankan untuk organisasi/tim, bukan kelas ritel per individu.
 - Jangan menyebut testimoni, rating, atau jumlah alumni spesifik — angka itu tidak dipublikasikan di situs ini.
+
+## Solusi per divisi dan industri
+
+Ailene menyediakan konsultasi AI, training corporate per divisi, dan otomasi alur kerja. Latihan memakai tools yang sudah dipakai perusahaan; Ailene tidak menjual lisensi tools AI.
+
+- [Semua divisi](https://biz.ailene.id/specialist)
+- [Executive & Leadership](https://biz.ailene.id/specialist/executive): Cara direksi dan kepala unit memakai AI untuk briefing, analisis skenario, memilih use case, dan menyusun kebijakan AI. Lengkap dengan output dan cara mengeceknya.
+- [Sales & Business Development](https://biz.ailene.id/specialist/sales): Use case AI untuk tim sales dan business development: riset akun, pesan outreach, proposal, notulen ke CRM, dan review pipeline. Output dan cara cek per aktivitas.
+- [Marketing & Communications](https://biz.ailene.id/specialist/marketing): Training AI untuk tim marketing perusahaan: materi iklan digital, video pendek dan animasi, konten media sosial, desain dan foto produk, copywriting, dan riset pasar. Output dan cara cek per aktivitas.
+- [Human Capital / HR](https://biz.ailene.id/specialist/human-capital): Use case AI untuk divisi HR dan Human Capital: rekrutmen, onboarding, asisten kebijakan, materi learning, laporan HR, dan KPI. Output dan cara cek per aktivitas.
+- [Finance & Accounting](https://biz.ailene.id/specialist/finance): Training AI untuk tim finance dan accounting: laporan dan deck bulanan, komentar varians, closing, AP/AR dan rekonsiliasi, serta forecast dan budget. Output dan cara cek per aktivitas.
+- [Operations & Supply Chain](https://biz.ailene.id/specialist/operations): Use case AI untuk tim operasional dan supply chain: dokumentasi SOP, laporan harian, perbandingan vendor, analisis stok, dan laporan insiden. Output dan cara cek per aktivitas.
+- [IT & Engineering](https://biz.ailene.id/specialist/it): Use case AI untuk tim IT dan engineering: jawaban helpdesk, dokumentasi sistem, coding assistant, query data, dan kebijakan keamanan. Output dan cara cek per aktivitas.
+- [Legal & Compliance](https://biz.ailene.id/specialist/legal): Use case AI untuk tim legal dan compliance: review kontrak dengan checklist klausul, riset regulasi, drafting dokumen standar, dan pemetaan data pribadi untuk UU PDP.
+- [Customer Service](https://biz.ailene.id/specialist/customer-service): Use case AI untuk tim customer service: template jawaban, knowledge base, analisis keluhan, QA percakapan, dan ringkasan eskalasi. Output dan cara cek per aktivitas.
+- [Semua industri](https://biz.ailene.id/industri)
+- [Konstruksi & BUMN Karya](https://biz.ailene.id/industri/konstruksi-infrastruktur): Cara perusahaan konstruksi, BUMN Karya, dan pengembang memakai AI: dokumen tender, laporan proyek, procurement, HSE, dan Human Capital. Dengan studi kasus Hutama Karya.
+- [Pertambangan & Energi](https://biz.ailene.id/industri/pertambangan-energi): Cara perusahaan pertambangan, kontraktor tambang, dan energi memakai AI: laporan produksi, SOP, HSE, procurement, dan laporan manajemen. Pelatihan onsite dan online.
+- [Perbankan & Jasa Keuangan](https://biz.ailene.id/industri/perbankan-keuangan): Cara bank, asuransi, dan perusahaan pembiayaan memakai AI dengan aman: laporan dan analisis, kepatuhan, customer service, dan kebijakan data sesuai UU PDP.
+- [FMCG, F&B & Ritel](https://biz.ailene.id/industri/fmcg-fnb-ritel): Cara perusahaan FMCG, F&B, dan ritel memakai AI: konten marketing, laporan penjualan, stok antar outlet, customer service, dan SOP outlet. Use case dan output per divisi.
+
+## Studi kasus
+
+- [Studi kasus perusahaan](https://biz.ailene.id/studi-kasus)
+- [Hutama Karya](https://biz.ailene.id/studi-kasus/hutama-karya): AI Fundamentals untuk Divisi Human Capital. Rata-rata skor post-test naik 50% dibanding pretest; ini rata-rata seluruh peserta, bukan kenaikan setiap individu.

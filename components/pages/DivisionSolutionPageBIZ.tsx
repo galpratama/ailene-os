@@ -1,0 +1,249 @@
+import "@/app/biz-solutions.css";
+import AppButton from "@/components/buttons/AppButton";
+import ShellV2BIZ from "@/components/elements/ShellV2BIZ";
+import SolutionFanBIZ from "@/components/elements/SolutionFanBIZ";
+import SolutionMockupBIZ from "@/components/elements/SolutionMockupBIZ";
+import SolutionStatusLabelBIZ from "@/components/labels/SolutionStatusLabelBIZ";
+import {
+  SolutionAnswerBIZ,
+  SolutionCrumbsBIZ,
+  SolutionFAQBIZ,
+  SolutionSchemaBIZ,
+  SolutionSectionBIZ,
+  SolutionServicesBIZ,
+} from "@/components/elements/SolutionContentBIZ";
+import SolutionCTABIZ from "@/components/static-sections/SolutionCTABIZ";
+import LeadFormV2BIZ from "@/components/static-sections/LeadFormV2BIZ";
+import {
+  solutionActivities,
+  solutionDivisions,
+  solutionIndustries,
+  solutionInputs,
+  solutionSchema,
+  solutionServiceSchema,
+  type DivisionSolution,
+} from "@/lib/biz-solutions";
+
+export default function DivisionSolutionPageBIZ({
+  division: d,
+}: {
+  division: DivisionSolution;
+}) {
+  const path = `/specialist/${d.slug}`;
+  const syllabusAnchor = ["human-capital", "marketing", "finance"].includes(
+    d.slug,
+  )
+    ? `silabus-${d.slug === "human-capital" ? "hr" : d.slug}`
+    : d.slug;
+  const crumbs: [string, string][] = [
+    ["Per divisi", "/specialist"],
+    [d.short, path],
+  ];
+  return (
+    <ShellV2BIZ page="specialist">
+      <div className="biz-solutions">
+        <SolutionSchemaBIZ
+          data={solutionSchema(
+            path,
+            d.title,
+            d.desc,
+            crumbs,
+            solutionServiceSchema(d, path),
+          )}
+        />
+        <section className="hero liquid">
+          <div className="wrap">
+            <SolutionCrumbsBIZ items={crumbs} />
+            <div className="hero-grid">
+              <div>
+                <h1>
+                  <span className="h1-pre">{d.pre}</span>
+                  {d.h1}
+                </h1>
+                <p className="who">{d.who}</p>
+                <div className="btns">
+                  <AppButton
+                    href="#konsultasi"
+                    variant="forestV2"
+                    size="cta"
+                    className="btn"
+                    trackPlacement="hero"
+                    ctaId={`div_${d.slug}_hero_konsultasi`}
+                  >
+                    Bahas kebutuhan tim {d.short}
+                  </AppButton>
+                  <AppButton
+                    href="#aktivitas"
+                    variant="outlineV2"
+                    size="cta"
+                    className="btn ghost"
+                  >
+                    Lihat {d.acts.length} aktivitas
+                  </AppButton>
+                </div>
+              </div>
+              <SolutionFanBIZ
+                title={`Dari ${solutionInputs[d.slug].toLowerCase()} jadi ${d.acts.length} output`}
+                input={solutionInputs[d.slug]}
+                inputKind={solutionActivities[d.acts[0].id][0]}
+                items={d.acts.map((a) => ({
+                  href: `#${a.id}`,
+                  kind: solutionActivities[a.id][0],
+                  label: a.name,
+                }))}
+                foot="Dipakai, dicek, lalu dilaporkan per kuartal di Rapor AI."
+              />
+            </div>
+          </div>
+        </section>
+        <section className="band tight !pt-0">
+          <div className="wrap">
+            <SolutionAnswerBIZ>{d.answer}</SolutionAnswerBIZ>
+          </div>
+        </section>
+        <section className="band alt" id="aktivitas" aria-labelledby="act-h">
+          <div className="wrap">
+            <div className="sec-head">
+              <h2 id="act-h">Pekerjaan {d.short} yang bisa dibantu AI</h2>
+              <p>
+                Sebelum, lalu sesudah. Detail cara kerja dan cara mengecek
+                hasilnya ada di setiap kartu.
+              </p>
+            </div>
+            <div className="acts2">
+              {d.acts.map((a) => {
+                const [kind, params, check] = solutionActivities[a.id];
+                return (
+                  <article className="act2" id={a.id} key={a.id}>
+                    <div className="txt">
+                      <h3>{a.name}</h3>
+                      <p className="prob">
+                        <SolutionStatusLabelBIZ tone="problem">
+                          Masalah
+                        </SolutionStatusLabelBIZ>
+                        {a.problem}
+                      </p>
+                      <p className="out">{a.output}</p>
+                      <SolutionStatusLabelBIZ tone="checked">
+                        {check}
+                      </SolutionStatusLabelBIZ>
+                    </div>
+                    <div className="stage" aria-hidden="true">
+                      <div className="before">
+                        <i />
+                        <i />
+                        <i />
+                        <b>Sebelum</b>
+                      </div>
+                      <div className="arrow">
+                        <svg viewBox="0 0 74 40" preserveAspectRatio="none">
+                          <path d="M2 20 H72" />
+                        </svg>
+                        <span className="pill">Tim + AI</span>
+                      </div>
+                      <div className="after">
+                        <SolutionMockupBIZ kind={kind} params={params} />
+                      </div>
+                    </div>
+                    <details className="more-d">
+                      <summary>Lihat detail</summary>
+                      <dl>
+                        {[
+                          ["Yang dikerjakan tim dengan AI", a.ai],
+                          ["Cara mengecek hasil", a.check],
+                          ["Output yang dibawa pulang", a.output],
+                          [
+                            "Tools",
+                            `${a.tools} (lisensi milik perusahaan Anda)`,
+                          ],
+                        ].map(([label, text]) => (
+                          <div key={label}>
+                            <dt>{label}</dt>
+                            <dd>{text}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                    </details>
+                  </article>
+                );
+              })}
+            </div>
+            {d.also && (
+              <div className="also">
+                <h3>Juga dibahas</h3>
+                <div>
+                  {d.also.map((a) => (
+                    <p id={a.id} key={a.id}>
+                      <b>{a.name}</b> {a.text}
+                    </p>
+                  ))}
+                </div>
+              </div>
+            )}
+            <p className="muted small mt-5.5">
+              Silabus dan jalur per divisi ada di{" "}
+              <a href={`/specialist#${syllabusAnchor}`}>halaman Specialist</a>.
+              Durasi dan contoh kasus disesuaikan dari diagnostik awal.
+            </p>
+          </div>
+        </section>
+        <SolutionSectionBIZ
+          title={`${d.short} di industri Anda`}
+          copy="Contoh kasus disesuaikan dengan cara kerja industri masing-masing."
+          id="ind-h"
+        >
+          <div className="tiles">
+            {d.industries.slice(0, 3).map((slug) => {
+              const industry = solutionIndustries.find((i) => i.slug === slug)!;
+              return (
+                <a className="tile" key={slug} href={`/industri/${slug}`}>
+                  <h3>{industry.name}</h3>
+                  <p>
+                    {industry.uses.find((u) =>
+                      u[0]
+                        .toLowerCase()
+                        .includes(d.short.split(" ")[0].toLowerCase()),
+                    )?.[3] ?? industry.uses[0][3]}
+                  </p>
+                  <span className="go">Lihat use case {industry.short}</span>
+                </a>
+              );
+            })}
+          </div>
+        </SolutionSectionBIZ>
+        <SolutionSectionBIZ
+          title={`Cara Ailene membantu tim ${d.short}`}
+          copy="Konsultasi untuk memilih apa yang dikerjakan dulu, training agar tim bisa melakukannya sendiri, dan otomasi untuk yang sudah terbukti."
+          id="prog-h"
+          tone="alt"
+          split
+        >
+          <div>
+            <SolutionServicesBIZ team={d.short} />
+          </div>
+        </SolutionSectionBIZ>
+        <SolutionFAQBIZ faq={d.faq} />
+        <SolutionCTABIZ
+          title={`Pekerjaan ${d.short} mana yang ingin diperbaiki dulu?`}
+          body="Kita petakan satu proses yang paling cepat memberi hasil, dalam konsultasi 20 menit bersama AI Adoption Consultant kami."
+          ctaId={`div_${d.slug}`}
+        />
+        <section className="band tight" aria-label="Divisi lain">
+          <div className="wrap">
+            <p className="kicker mb-3.5">Divisi lain</p>
+            <nav className="chips" aria-label="Divisi lain">
+              {solutionDivisions
+                .filter((o) => o.slug !== d.slug)
+                .map((o) => (
+                  <a key={o.slug} href={`/specialist/${o.slug}`}>
+                    {o.short}
+                  </a>
+                ))}
+            </nav>
+          </div>
+        </section>
+      </div>
+      <LeadFormV2BIZ />
+    </ShellV2BIZ>
+  );
+}
