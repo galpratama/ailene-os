@@ -54,10 +54,16 @@ export default function RevenueGoogleAdsOS({ period, enabled }: RevenueTabProps)
   const now = data?.current;
   const gaps = new Set((data?.data_gaps ?? []).map((gap) => gap.code));
   const daily = data?.daily ?? [];
+  // GA4 can log Paid Search visits on days the synced account had no delivery, so clicks are compared on ad days only.
+  const adDaySessions = !now || now.paid_search_sessions === null ? null : daily.filter((day) => day.impressions > 0).reduce((sum, day) => sum + (day.paid_search_sessions ?? 0), 0);
   const notes: string[] = [];
   if (gaps.has("google_ads_spend")) notes.push("Google Ads spend could not be loaded from the warehouse, so costs are empty. OS leads are still counted.");
   if (gaps.has("google_ads_campaign_id")) {
     notes.push("Some Google Ads leads have no stored campaign ID and sit in the “No campaign ID” row. Check that auto-tagging is on in Google Ads and that the biz form keeps gad_campaignid.");
+  }
+  if (gaps.has("web_sessions")) notes.push("Paid Search sessions could not be loaded from GA4, so clicks cannot be compared with visits.");
+  if (now && adDaySessions !== null && now.clicks >= 20 && adDaySessions < now.clicks * 0.7) {
+    notes.push(`On days with ads, GA4 recorded ${count(adDaySessions)} Paid Search sessions for ${count(now.clicks)} Google Ads clicks. Some visitors leave before the page loads, decline analytics, or land without the Google Ads tag.`);
   }
   if (now && now.clicks > 0 && now.platform_conversions === 0) {
     notes.push("Google Ads recorded no conversions this period. If leads did come in, the Google Ads conversion tag is probably not firing, so bidding has no lead signal.");
@@ -76,10 +82,11 @@ export default function RevenueGoogleAdsOS({ period, enabled }: RevenueTabProps)
     >
       {data && now && (
         <div className="flex flex-col gap-4">
-          <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
+          <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-7">
             {[
               ["Spend", money(now.spend_idr), `${count(now.active_days)} active days · prev ${money(data.previous.spend_idr)}`],
               ["Clicks", count(now.clicks), `CTR ${percent(now.ctr, 1)} · ${count(now.impressions)} impr.`],
+              ["Paid Search sessions", count(now.paid_search_sessions), `GA4 · ${count(adDaySessions)} on ad days`],
               ["Cost per click", money(now.cpc_idr), `prev ${money(data.previous.cpc_idr)}`],
               ["Leads · SQL", `${count(now.leads)} · ${count(now.sqls)}`, `SQL rate ${percent(now.lead_to_sql_rate)}`],
               ["Cost per SQL", money(now.cost_per_sql_idr), `per lead ${money(now.cost_per_lead_idr)}`],
@@ -93,7 +100,7 @@ export default function RevenueGoogleAdsOS({ period, enabled }: RevenueTabProps)
             ))}
           </dl>
 
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <WarehouseTrendChartOS
               label="Spend"
               headline={money(now.spend_idr)}
@@ -108,6 +115,14 @@ export default function RevenueGoogleAdsOS({ period, enabled }: RevenueTabProps)
               points={daily.map((day) => ({ date: day.date, value: day.clicks }))}
               format={count}
               color="var(--viz-2)"
+              syncId="google-ads"
+            />
+            <WarehouseTrendChartOS
+              label="Paid Search sessions (GA4)"
+              headline={count(now.paid_search_sessions)}
+              points={daily.map((day) => ({ date: day.date, value: day.paid_search_sessions }))}
+              format={count}
+              color="var(--viz-4)"
               syncId="google-ads"
             />
             <WarehouseTrendChartOS

@@ -72,6 +72,10 @@ import {
   getRevenueDataHealth as getRevenueDataHealthApi,
   getRevenueFunnel as getRevenueFunnelApi,
   getRevenueGoogleAds as getRevenueGoogleAdsApi,
+  getRevenueGtmChannels as getRevenueGtmChannelsApi,
+  getRevenueGtmCreatives as getRevenueGtmCreativesApi,
+  getRevenueGtmMonthly as getRevenueGtmMonthlyApi,
+  getRevenueGtmPaid as getRevenueGtmPaidApi,
   getRevenueLeadFlow as getRevenueLeadFlowApi,
   getRevenueOpenPipeline as getRevenueOpenPipelineApi,
   getRevenueOutcomeReasons as getRevenueOutcomeReasonsApi,
@@ -950,6 +954,22 @@ export async function getRevenueAdDetail(payload: RevenuePeriodPayload & { ad_id
 
 export async function getRevenueGoogleAds(payload: RevenuePeriodPayload) {
   return getRevenueGoogleAdsApi(payload);
+}
+
+export async function getRevenueGtmChannels(payload: RevenuePeriodPayload) {
+  return getRevenueGtmChannelsApi(payload);
+}
+
+export async function getRevenueGtmPaid(payload: RevenuePeriodPayload) {
+  return getRevenueGtmPaidApi(payload);
+}
+
+export async function getRevenueGtmMonthly(payload: RevenuePeriodPayload) {
+  return getRevenueGtmMonthlyApi(payload);
+}
+
+export async function getRevenueGtmCreatives(payload: RevenuePeriodPayload) {
+  return getRevenueGtmCreativesApi(payload);
 }
 
 export async function getRevenueSDR(payload: RevenuePeriodPayload) {

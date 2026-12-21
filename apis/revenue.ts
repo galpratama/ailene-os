@@ -190,10 +190,204 @@ export type RevenueGoogleAdsCampaign = RevenueGoogleAdsMetrics & {
 
 export type RevenueGoogleAds = {
   period: ReportPeriod;
-  current: RevenueGoogleAdsMetrics & { active_days: number };
-  previous: RevenueGoogleAdsMetrics & { active_days: number };
+  // paid_search_sessions is GA4's Paid Search channel, null when it could not be read.
+  current: RevenueGoogleAdsMetrics & { active_days: number; paid_search_sessions: number | null };
+  previous: RevenueGoogleAdsMetrics & { active_days: number; paid_search_sessions: number | null };
   campaigns: RevenueGoogleAdsCampaign[];
-  daily: (RevenueGoogleAdsMetrics & { date: string })[];
+  daily: (RevenueGoogleAdsMetrics & { date: string; paid_search_sessions: number | null })[];
+  data_gaps: RevenueGap[];
+};
+
+// Go-to-market reports follow the leads created in the period to the furthest stage they have reached so far.
+export type GtmCohort = {
+  leads: number;
+  untouched: number;
+  disqualified: number;
+  engaged: number;
+  sqls: number;
+  meetings: number;
+  proposals: number;
+  won: number;
+  decision_makers: number;
+};
+
+export type GtmChannelKey = "meta_ads" | "google_ads" | "seo" | "organic_social" | "referral" | "direct" | "outbound" | "other";
+export type GtmChannelKind = "paid" | "owned" | "earned" | "outbound" | "other";
+export type GtmMediaKind = "meta_form" | "meta_traffic" | "google";
+export type GtmCreativeGroupKey = "poster_founder" | "poster_other" | "video" | "carousel" | "traffic";
+
+// spend_idr is null without media cost; sessions is null for channels the website does not see.
+export type GtmChannel = GtmCohort & {
+  channel: GtmChannelKey;
+  kind: GtmChannelKind;
+  sql_rate: number | null;
+  lead_share: number | null;
+  sql_share: number | null;
+  sessions: number | null;
+  spend_idr: number | null;
+  cost_per_sql_idr: number | null;
+};
+
+export type RevenueGtmChannels = {
+  period: ReportPeriod;
+  totals: GtmCohort & { sql_rate: number | null; spend_idr: number | null; sessions: number | null };
+  channels: GtmChannel[];
+  data_gaps: RevenueGap[];
+};
+
+export type GtmPaidMetrics = GtmCohort & {
+  spend_idr: number | null;
+  impressions: number;
+  clicks: number;
+  sql_rate: number | null;
+  cost_per_lead_idr: number | null;
+  cost_per_sql_idr: number | null;
+  spend_share: number | null;
+  lead_share: number | null;
+  sql_share: number | null;
+};
+
+// A null campaign_id holds paid leads that no campaign could be matched to.
+export type GtmCampaign = GtmPaidMetrics & {
+  platform: "meta_ads" | "google_ads";
+  kind: GtmMediaKind | null;
+  campaign_id: string | null;
+  campaign: string | null;
+  active: boolean | null;
+  first_date: string | null;
+  last_date: string | null;
+};
+
+export type GtmCampaignWeek = {
+  week_start: string;
+  partial: boolean;
+  spend_idr: number;
+  impressions: number;
+  link_clicks: number;
+  meta_leads: number;
+  link_ctr: number | null;
+  cost_per_lead_idr: number | null;
+};
+
+export type RevenueGtmPaid = {
+  period: ReportPeriod;
+  totals: GtmPaidMetrics;
+  kinds: (GtmPaidMetrics & { kind: GtmMediaKind })[];
+  campaigns: GtmCampaign[];
+  top_campaign: { campaign_id: string; campaign: string | null; weeks: GtmCampaignWeek[] } | null;
+  data_gaps: RevenueGap[];
+};
+
+export type GtmMonth = {
+  month: string;
+  partial: boolean;
+  meta_form_spend_idr: number | null;
+  meta_traffic_spend_idr: number | null;
+  google_spend_idr: number | null;
+  spend_idr: number | null;
+  leads: number;
+  outbound_leads: number;
+  meta_leads: number;
+  google_leads: number;
+  other_inbound_leads: number;
+  unattributed_leads: number;
+  sqls: number;
+  meta_sqls: number;
+  google_sqls: number;
+  sql_rate: number | null;
+  meetings: number;
+  proposals: number;
+  won: number;
+  won_value: number;
+  open_proposal_value: number;
+  meta_cost_per_lead_idr: number | null;
+  google_cost_per_lead_idr: number | null;
+  spend_per_sql_idr: number | null;
+};
+
+// Averages cover whole months only and are null when no whole month qualifies.
+export type GtmMonthlyAverage = { months: number; leads: number | null; sqls: number | null; spend_idr: number | null };
+
+// Runs from 1 January of the selected end date's year, regardless of the selected start date.
+export type RevenueGtmMonthly = {
+  start_date: string;
+  end_date: string;
+  first_lead_month: string | null;
+  first_ad_month: string | null;
+  year_to_date: {
+    leads: number;
+    sqls: number;
+    sql_rate: number | null;
+    meetings: number;
+    proposals: number;
+    won: number;
+    won_value: number;
+    open_proposal_value: number;
+    meta_form_spend_idr: number | null;
+    meta_traffic_spend_idr: number | null;
+    google_spend_idr: number | null;
+    spend_idr: number | null;
+  };
+  before_ads: GtmMonthlyAverage;
+  since_ads: GtmMonthlyAverage;
+  months: GtmMonth[];
+  data_gaps: RevenueGap[];
+};
+
+export type GtmCreativeVerdict = "winning" | "promising" | "weak" | "unread";
+
+export type GtmCreative = {
+  ad_id: string;
+  ad_name: string | null;
+  active: boolean;
+  campaign: string | null;
+  kind: GtmMediaKind;
+  group: GtmCreativeGroupKey;
+  format: string | null;
+  headline: string | null;
+  image_url: string | null;
+  image_width: number | null;
+  image_height: number | null;
+  video_seconds: number | null;
+  preview_url: string | null;
+  spend_idr: number;
+  impressions: number;
+  link_clicks: number;
+  link_ctr: number | null;
+  hook_rate: number | null;
+  hold_rate: number | null;
+  leads: number;
+  sqls: number;
+  decision_makers: number;
+  cost_per_lead_idr: number | null;
+  running_expired_promo: boolean;
+  // Written by staff in the marketing warehouse; null until someone reviews the ad.
+  review: {
+    reviewed_on: string | null;
+    verdict: GtmCreativeVerdict | null;
+    has_person: boolean | null;
+    names_founder: boolean | null;
+    has_client_proof: boolean | null;
+    offer: string | null;
+    promo_ends_on: string | null;
+    note: string | null;
+  } | null;
+};
+
+export type GtmCreativeGroup = {
+  group: GtmCreativeGroupKey;
+  ads: number;
+  spend_idr: number;
+  leads: number;
+  sqls: number;
+  cost_per_lead_idr: number | null;
+  cost_per_sql_idr: number | null;
+};
+
+export type RevenueGtmCreatives = {
+  period: ReportPeriod;
+  groups: GtmCreativeGroup[];
+  creatives: GtmCreative[];
   data_gaps: RevenueGap[];
 };
 
@@ -456,6 +650,22 @@ export async function getRevenueAdDetail(payload: RevenuePeriodPayload & { ad_id
 
 export async function getRevenueGoogleAds(payload: RevenuePeriodPayload) {
   return post<RevenueGoogleAds>("google-ads", payload);
+}
+
+export async function getRevenueGtmChannels(payload: RevenuePeriodPayload) {
+  return post<RevenueGtmChannels>("gtm/channels", payload);
+}
+
+export async function getRevenueGtmPaid(payload: RevenuePeriodPayload) {
+  return post<RevenueGtmPaid>("gtm/paid", payload);
+}
+
+export async function getRevenueGtmMonthly(payload: RevenuePeriodPayload) {
+  return post<RevenueGtmMonthly>("gtm/monthly", payload);
+}
+
+export async function getRevenueGtmCreatives(payload: RevenuePeriodPayload) {
+  return post<RevenueGtmCreatives>("gtm/creatives", payload);
 }
 
 export async function getRevenueSDR(payload: RevenuePeriodPayload) {

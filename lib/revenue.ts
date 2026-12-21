@@ -1,4 +1,4 @@
-import type { IntakeMethod, LeadGroup } from "@/apis/revenue";
+import type { GtmChannelKind, GtmCreativeGroupKey, GtmMediaKind, IntakeMethod, LeadGroup } from "@/apis/revenue";
 import { getShortRupiahCurrency } from "@/lib/currency";
 
 export const PENDING_LABEL = "(Backend belum siap)";
@@ -64,7 +64,54 @@ const channelLabels: Record<string, string> = {
   thread: "Threads",
   instagram: "Instagram",
   facebook: "Facebook",
+  outbound: "Outbound",
+  other: "Other",
 };
+
+export const gtmChannelKinds: GtmChannelKind[] = ["paid", "owned", "earned", "outbound", "other"];
+
+export const gtmChannelKindLabels: Record<GtmChannelKind, string> = {
+  paid: "Paid",
+  owned: "Owned",
+  earned: "Referral and direct",
+  outbound: "Outbound",
+  other: "Other",
+};
+
+// Follows leadGroupColors, so paid, organic, referral, and outreach keep their colors across tabs.
+export const gtmChannelKindColors: Record<GtmChannelKind, string> = {
+  paid: "var(--viz-3)",
+  owned: "var(--viz-4)",
+  earned: "var(--viz-1)",
+  outbound: "var(--viz-5)",
+  other: "var(--viz-other)",
+};
+
+export const gtmMediaKindLabels: Record<GtmMediaKind, string> = {
+  meta_form: "Meta Instant Form",
+  meta_traffic: "Meta traffic",
+  google: "Google Search",
+};
+
+export const gtmMediaKindColors: Record<GtmMediaKind, string> = {
+  meta_form: "var(--viz-2)",
+  meta_traffic: "var(--viz-6)",
+  google: "var(--viz-1)",
+};
+
+export const gtmCreativeGroupLabels: Record<GtmCreativeGroupKey, string> = {
+  poster_founder: "Poster with founder",
+  poster_other: "Poster without founder",
+  video: "Video",
+  carousel: "Carousel",
+  traffic: "Traffic ads, any format",
+};
+
+// Text on a filled chart segment: the darker fills take white in light mode only.
+export function vizInk(color: string) {
+  if (color === "var(--viz-other)") return "text-gray-900 dark:text-white";
+  return ["var(--viz-1)", "var(--viz-2)", "var(--viz-4)"].includes(color) ? "text-white dark:text-gray-900" : "text-gray-900";
+}
 
 export function channelLabel(channel: string | null) {
   if (!channel) return "No channel";

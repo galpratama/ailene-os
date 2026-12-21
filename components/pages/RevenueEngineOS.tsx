@@ -6,6 +6,7 @@ import RevenueDateRangeOS from "@/components/fields/RevenueDateRangeOS";
 import RevenueAfterSalePanelOS from "@/components/pages/RevenueAfterSalePanelOS";
 import RevenueBDRPanelOS from "@/components/pages/RevenueBDRPanelOS";
 import RevenueDataHealthPanelOS from "@/components/pages/RevenueDataHealthPanelOS";
+import RevenueGtmPanelOS from "@/components/pages/RevenueGtmPanelOS";
 import RevenueHomeExperimentPanelOS from "@/components/pages/RevenueHomeExperimentPanelOS";
 import RevenueLeadGenPanelOS from "@/components/pages/RevenueLeadGenPanelOS";
 import RevenueOverviewPanelOS from "@/components/pages/RevenueOverviewPanelOS";
@@ -16,7 +17,7 @@ import RevenueTeamTasksPanelOS from "@/components/pages/RevenueTeamTasksPanelOS"
 import RevenueWeeklyTrendPanelOS from "@/components/pages/RevenueWeeklyTrendPanelOS";
 import { revenuePeriodLabel, revenuePresetRange, revenueRangeError } from "@/lib/revenue";
 import { useIsFetching, useQueryClient } from "@tanstack/react-query";
-import { Banknote, CalendarRange, Database, FlaskConical, Handshake, LayoutDashboard, ListChecks, Megaphone, PhoneCall, RefreshCw, Sparkles, Table2, type LucideIcon } from "lucide-react";
+import { Banknote, CalendarRange, Database, FlaskConical, Handshake, LayoutDashboard, ListChecks, Megaphone, PhoneCall, RefreshCw, Route, Sparkles, Table2, type LucideIcon } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 
@@ -25,6 +26,7 @@ export type RevenueTabProps = { period: RevenuePeriodPayload; periodLabel: strin
 const tabs: { key: string; label: string; icon: LucideIcon }[] = [
   { key: "overview", label: "Overview", icon: LayoutDashboard },
   { key: "leads", label: "Lead generation", icon: Megaphone },
+  { key: "gtm", label: "Go-to-market", icon: Route },
   { key: "sdr", label: "SDR", icon: PhoneCall },
   { key: "bdr", label: "BDR", icon: Handshake },
   { key: "targets", label: "Targets & cash", icon: Banknote },
@@ -135,6 +137,7 @@ export default function RevenueEngineOS({ sessionToken, today }: { sessionToken:
       <div id="revenue-panel" role="tabpanel" aria-labelledby={`revenue-tab-${tab}`} className="flex flex-col gap-4">
         {tab === "overview" && <RevenueOverviewPanelOS {...props} />}
         {tab === "leads" && <RevenueLeadGenPanelOS {...props} />}
+        {tab === "gtm" && <RevenueGtmPanelOS {...props} />}
         {tab === "sdr" && <RevenueSDRPanelOS {...props} />}
         {tab === "bdr" && <RevenueBDRPanelOS {...props} />}
         {tab === "targets" && <RevenueTargetsPanelOS {...props} />}

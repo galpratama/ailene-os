@@ -37,7 +37,7 @@ export default function WarehouseRankedBarsOS({ items, color = "var(--viz-1)", m
                 </span>
               </div>
               <div className="mt-1 h-2 rounded-r-full">
-                <div className="h-full rounded-r-full" style={{ width: `${top > 0 ? Math.max((item.value / top) * 100, 0.5) : 0}%`, backgroundColor: item.color ?? color }} />
+                <div className="h-full rounded-r-full" style={{ width: `${top > 0 && item.value > 0 ? Math.max((item.value / top) * 100, 0.5) : 0}%`, backgroundColor: item.color ?? color }} />
               </div>
             </div>
           </ChartHoverOS>
