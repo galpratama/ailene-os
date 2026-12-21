@@ -4,10 +4,11 @@ import {
   hkTransformationImage,
 } from "@/lib/biz-hutama-karya";
 import { solutionMetadata } from "@/lib/biz-solutions";
-import { HUTAMA_KARYA_CASE_PATH } from "@/lib/biz-case-studies";
+import { CASE_STUDY_PUBLISHED, HUTAMA_KARYA_CASE_PATH } from "@/lib/biz-case-studies";
 
 export const metadata = {
   ...solutionMetadata(hk.title, hk.description, HUTAMA_KARYA_CASE_PATH),
+  robots: { index: CASE_STUDY_PUBLISHED, follow: CASE_STUDY_PUBLISHED },
   openGraph: {
     title: hk.title,
     description: hk.description,

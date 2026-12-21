@@ -6,6 +6,7 @@ import {
   type DivisionSolution,
 } from "@/lib/biz-solutions";
 import {
+  CASE_STUDY_PUBLISHED,
   HUTAMA_KARYA_CASE_PATH,
   hutamaKaryaProgramResult,
 } from "@/lib/biz-case-studies";
@@ -142,6 +143,8 @@ export function SolutionDivisionTileBIZ({
 }
 
 export function SolutionProofBIZ() {
+  if (!CASE_STUDY_PUBLISHED) return null;
+
   return (
     <a className="proof" href={HUTAMA_KARYA_CASE_PATH}>
       <span className="num">{hutamaKaryaProgramResult.value}</span>

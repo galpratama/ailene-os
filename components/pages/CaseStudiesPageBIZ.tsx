@@ -7,7 +7,7 @@ import {
 } from "@/components/elements/SolutionContentBIZ";
 import LeadFormV2BIZ from "@/components/static-sections/LeadFormV2BIZ";
 import SolutionCTABIZ from "@/components/static-sections/SolutionCTABIZ";
-import { HUTAMA_KARYA_CASE_PATH } from "@/lib/biz-case-studies";
+import { CASE_STUDY_PUBLISHED, HUTAMA_KARYA_CASE_PATH } from "@/lib/biz-case-studies";
 import { solutionSchema } from "@/lib/biz-solutions";
 import { absoluteURL } from "@/lib/site";
 
@@ -53,9 +53,9 @@ export default function CaseStudiesPageBIZ() {
                 "@type": "CollectionPage",
                 name: caseStudiesTitle,
                 url: absoluteURL("/studi-kasus"),
-                hasPart: [
+                hasPart: CASE_STUDY_PUBLISHED ? [
                   { "@id": absoluteURL(`${HUTAMA_KARYA_CASE_PATH}#article`) },
-                ],
+                ] : undefined,
               },
             ],
           )}
@@ -79,7 +79,7 @@ export default function CaseStudiesPageBIZ() {
         </section>
         <section className="band tight !pt-0" aria-label="Studi kasus klien">
           <div className="wrap">
-            <a className="tile dark feat" href={HUTAMA_KARYA_CASE_PATH}>
+            {CASE_STUDY_PUBLISHED && <a className="tile dark feat" href={HUTAMA_KARYA_CASE_PATH}>
               <div>
                 <p className="kicker !text-v2-lime">
                   Konstruksi · Human Capital
@@ -100,7 +100,7 @@ export default function CaseStudiesPageBIZ() {
                   Perkiraan jam kerja kembali ke tim HC per tahun
                 </p>
               </div>
-            </a>
+            </a>}
             <p className="muted small mt-4">
               Studi kasus berikutnya sedang disusun bersama klien. Sebagian
               klien meminta namanya tidak dipublikasikan.

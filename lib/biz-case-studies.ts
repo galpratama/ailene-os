@@ -1,7 +1,7 @@
 const PHOTO_DIR = "/biz/case-studies/hutama-karya";
 
-// The v5 handoff confirms consent; the +50% program result was confirmed by Akmal.
-export const CASE_STUDY_PUBLISHED = true;
+// Keep discovery links hidden until Akmal finalizes the case-study page.
+export const CASE_STUDY_PUBLISHED = false;
 export const HUTAMA_KARYA_CASE_PATH = "/studi-kasus/hutama-karya";
 export const hutamaKaryaProgramResult = {
   value: "+50%",
