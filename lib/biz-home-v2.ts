@@ -29,6 +29,7 @@ export type V2Page =
   | "home"
   | "sprint"
   | "lms"
+  | "rapor"
   | "governance"
   | "articles"
   | "framework"
@@ -94,6 +95,12 @@ export const v2Resources: {
   href: string;
   page?: V2Page;
 }[] = [
+  {
+    name: "Demo Rapor AI",
+    hint: "Telusuri assessment, bukti kerja, dan hasil per divisi",
+    href: "/rapor-ai",
+    page: "rapor",
+  },
   {
     name: "Artikel",
     hint: "Tulisan tim Ailene",

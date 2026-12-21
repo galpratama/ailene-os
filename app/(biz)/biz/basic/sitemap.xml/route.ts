@@ -29,8 +29,9 @@ export function GET() {
       lastModified: new Date(SOLUTIONS_UPDATED_ISO),
     })),
     { path: "/studi-kasus", lastModified: new Date(SOLUTIONS_UPDATED_ISO) },
-    { path: "/sprint", lastModified: new Date("2026-11-25") },
-    { path: "/lms", lastModified: new Date("2026-11-25") },
+    { path: "/sprint", lastModified: new Date("2026-12-21") },
+    { path: "/lms", lastModified: new Date("2026-12-21") },
+    { path: "/rapor-ai", lastModified: new Date("2026-12-21") },
     { path: "/governance", lastModified: new Date("2026-11-25") },
     ...(CASE_STUDY_PUBLISHED
       ? [

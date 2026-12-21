@@ -78,8 +78,8 @@ export default function FooterV2BIZ({ page }: { page: V2Page }) {
               Langkah berikutnya untuk AI di tim Anda.
             </h2>
             <AppButton
-              href={`${page === "articles" || page === "join-trainer" ? "/" : ""}#${V2_FORM_ANCHOR}`}
-              variant="forestV2"
+              href={`${page === "articles" || page === "join-trainer" || page === "rapor" ? "/" : ""}#${V2_FORM_ANCHOR}`}
+              variant={page === "rapor" ? "black" : "forestV2"}
               size="cta"
               reloadDocument
               onClick={() => trackCTAClick({ placement: "footer_nav" })}

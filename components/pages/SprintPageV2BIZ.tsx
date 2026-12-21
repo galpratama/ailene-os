@@ -7,6 +7,7 @@ import CompareProgramsV2BIZ from "@/components/static-sections/CompareProgramsV2
 import FAQV2BIZ from "@/components/static-sections/FAQV2BIZ";
 import LeadFormV2BIZ from "@/components/static-sections/LeadFormV2BIZ";
 import RelatedProgramsV2BIZ from "@/components/static-sections/RelatedProgramsV2BIZ";
+import RaporDemoTeaserBIZ from "@/components/static-sections/RaporDemoTeaserBIZ";
 import { V2_H2, V2_SECTION, V2_TEXT_LINK, V2_WRAP } from "@/lib/biz-home-v2";
 import Image from "next/image";
 
@@ -93,6 +94,7 @@ export default function SprintPageV2BIZ() {
           </div>
         </RevealOnScroll>
       </section>
+      <RaporDemoTeaserBIZ source="sprint" />
       <CompareProgramsV2BIZ />
       <FAQV2BIZ />
       <RelatedProgramsV2BIZ current="sprint" />

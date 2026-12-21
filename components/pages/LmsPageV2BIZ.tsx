@@ -7,6 +7,7 @@ import PageHeroV2BIZ from "@/components/heroes/PageHeroV2BIZ";
 import RevealOnScroll from "@/components/motion/RevealOnScroll";
 import LeadFormV2BIZ from "@/components/static-sections/LeadFormV2BIZ";
 import RelatedProgramsV2BIZ from "@/components/static-sections/RelatedProgramsV2BIZ";
+import RaporDemoTeaserBIZ from "@/components/static-sections/RaporDemoTeaserBIZ";
 import { V2_BODY, V2_H2, V2_H3, V2_LEAD, V2_SECTION, V2_WRAP } from "@/lib/biz-home-v2";
 
 const tracked = [
@@ -104,6 +105,7 @@ export default function LmsPageV2BIZ() {
           </div>
         </div>
       </section>
+      <RaporDemoTeaserBIZ source="lms" />
       <RelatedProgramsV2BIZ current="lms" />
       <LeadFormV2BIZ />
     </ShellV2BIZ>

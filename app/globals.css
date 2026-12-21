@@ -121,6 +121,24 @@
   --v2-red-soft: #f6e1e1;
   --v2-gold: #e8a317;
   --v2-lime-wash: #eef6d3;
+  /* Rapor AI demo: off-white surfaces with a light sage tint. */
+  --rapor-canvas: #f3f7f1;
+  --rapor-sage: #eef5ec;
+  --rapor-purple: #7848df;
+  --rapor-purple-deep: #5d34bd;
+  --rapor-ink: #282433;
+  --rapor-copy: #575263;
+  --rapor-muted: #817b8f;
+  --rapor-line: #dfe8dc;
+  --rapor-blue: #1084f4;
+  --rapor-success: #24b65b;
+  --rapor-orange: #fa8b40;
+  --rapor-gold: #e8b84d;
+  --rapor-danger: #df6977;
+  --rapor-mint: #e9f7ed;
+  --rapor-peach: #fff0e4;
+  --rapor-cream: #fffaf2;
+  --rapor-white: #ffffff;
   /* v2 page container (max width incl. gutters) and desktop gutter; grown on wide screens below */
   --v2-wrap: 1200px;
   --v2-gutter: 48px;
@@ -972,6 +990,43 @@ body {
 .v2-rise {
   animation: v2-rise 700ms cubic-bezier(0.23, 1, 0.32, 1) both;
 }
+@keyframes rapor-enter {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes rapor-bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes rapor-wordmark-wave {
+  0%,
+  40%,
+  100% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  15% {
+    translate: 0 -7px;
+    rotate: -4deg;
+  }
+  28% {
+    translate: 0 1px;
+    rotate: 1deg;
+  }
+}
+
 @keyframes v2-rise {
   from {
     opacity: 0;

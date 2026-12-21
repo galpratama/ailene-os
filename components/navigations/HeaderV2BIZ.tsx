@@ -212,7 +212,7 @@ export default function HeaderV2BIZ({ page }: { page: V2Page }) {
         <div className="ml-auto hidden flex-none whitespace-nowrap sm:block min-[1360px]:ml-0">
           <AppButton
             href={contactHref}
-            variant="forestV2"
+            variant={page === "rapor" ? "black" : "forestV2"}
             size="header"
             trackPlacement="header"
             ctaId="nav_konsultasi"
@@ -296,7 +296,7 @@ export default function HeaderV2BIZ({ page }: { page: V2Page }) {
             <div className="mt-5 grid">
               <AppButton
                 href={contactHref}
-                variant="forestV2"
+                variant={page === "rapor" ? "black" : "forestV2"}
                 size="cta"
                 trackPlacement="header_mobile"
                 ctaId="nav_konsultasi_mobile"
