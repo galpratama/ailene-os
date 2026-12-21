@@ -106,6 +106,8 @@
   --v2-paper: #ffffff;
   --v2-paper-2: #f6f7f2;
   --v2-paper-3: #eceee6;
+  --v2-footer: #e2e7da;
+  --v2-footer-rule: #c7d0bf;
   --v2-hero-top: #edf0e7;
   --v2-rule: #dde1d6;
   --v2-ink: #111e18;
@@ -363,6 +365,8 @@
   --color-v2-paper: var(--v2-paper);
   --color-v2-paper-2: var(--v2-paper-2);
   --color-v2-paper-3: var(--v2-paper-3);
+  --color-v2-footer: var(--v2-footer);
+  --color-v2-footer-rule: var(--v2-footer-rule);
   --color-v2-hero-top: var(--v2-hero-top);
   --color-v2-rule: var(--v2-rule);
   --color-v2-ink: var(--v2-ink);

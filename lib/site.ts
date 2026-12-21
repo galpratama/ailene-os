@@ -8,6 +8,8 @@ export const WHATSAPP_URL = "https://wa.me/6285110545698";
 // The Ailene number connected to the OS WhatsApp inbox (Incredium); chats sent here appear in OS Chat.
 export const INBOX_WHATSAPP_URL = "https://wa.me/6281299579777";
 export const ARTICLE_WHATSAPP_URL = INBOX_WHATSAPP_URL;
+export const BUSINESS_INSTAGRAM_URL = "https://www.instagram.com/ailene.business/";
+export const BUSINESS_PHONE = "+62 812-9957-9777";
 
 export const siteProfile = {
   name: "Ailene",
