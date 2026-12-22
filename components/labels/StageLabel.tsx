@@ -5,6 +5,7 @@ import type { PipelineStage } from "@/apis/sales";
 import { usePipelineStages } from "@/hooks/usePipelineStages";
 import { pipelineStageName } from "@/lib/sales";
 import {
+  BellRing,
   CalendarCheck,
   CalendarClock,
   CheckCircle2,
@@ -12,6 +13,7 @@ import {
   MessagesSquare,
   PhoneCall,
   Reply,
+  Send,
   Sparkles,
   Target,
   XCircle,
@@ -30,6 +32,8 @@ const stageStyles: Record<
   meeting_booked: { variant: "pink", icon: CalendarCheck },
   disqualified: { variant: "merah", icon: XCircle },
   discovery_done: { variant: "kuning", icon: CheckCircle2 },
+  needs_follow_up: { variant: "oranye", icon: BellRing },
+  proposal_sent: { variant: "ungu", icon: Send },
   proposal_negotiation: { variant: "pink", icon: MessagesSquare },
   closed_won: { variant: "hijau", icon: CheckCircle2 },
   closed_lost: { variant: "merah", icon: XCircle },
