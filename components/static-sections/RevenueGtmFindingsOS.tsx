@@ -34,6 +34,23 @@ function channelFindings(data: RevenueGtmChannels): Finding[] {
       detail: `${count(best.sqls)} of ${plural(best.leads, "lead")} became SQL (${percent(best.sql_rate)})${best.leads < 20 ? ", still a small sample" : ""}.`,
     });
   }
+  const free = data.channels.filter((row) => row.kind !== "paid");
+  const freeLeads = free.reduce((sum, row) => sum + row.leads, 0);
+  const freeSqls = free.reduce((sum, row) => sum + row.sqls, 0);
+  if (freeSqls > 0 && freeLeads < data.totals.leads) {
+    findings.push({
+      key: "unpaid",
+      title: `Channels without media cost bring ${percent(freeSqls / data.totals.sqls)} of SQL from ${percent(freeLeads / data.totals.leads)} of leads`,
+      detail: `${count(freeSqls)} SQL from ${plural(freeLeads, "lead")}. Team time is not counted as a cost here.`,
+    });
+  }
+  if (data.totals.untouched > 0) {
+    findings.push({
+      key: "untouched",
+      title: `${plural(data.totals.untouched, "lead has", "leads have")} not been contacted`,
+      detail: `${percent(data.totals.untouched / data.totals.leads)} of the leads in this period are still waiting for a first attempt.`,
+    });
+  }
   return findings;
 }
 

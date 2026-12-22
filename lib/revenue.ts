@@ -95,7 +95,7 @@ export const gtmMediaKindLabels: Record<GtmMediaKind, string> = {
 
 export const gtmMediaKindColors: Record<GtmMediaKind, string> = {
   meta_form: "var(--viz-2)",
-  meta_traffic: "var(--viz-6)",
+  meta_traffic: "var(--viz-3)",
   google: "var(--viz-1)",
 };
 
@@ -178,6 +178,10 @@ export function revenuePeriodLabel(start: string, end: string) {
 
 export function monthName(value: string) {
   return new Date(`${value.length === 7 ? `${value}-01` : value}T00:00:00Z`).toLocaleDateString("en-GB", { month: "short", timeZone: "UTC" });
+}
+
+export function nextMonth(value: string) {
+  return shiftMonths(`${value.slice(0, 7)}-01`, 1).slice(0, 7);
 }
 
 export function shortDate(value: string | null | undefined) {

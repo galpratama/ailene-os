@@ -11,6 +11,17 @@ import { useRevenue } from "@/hooks/useRevenue";
 import { getRevenueGtmChannels } from "@/lib/actions";
 import { channelLabel, count, gtmChannelKindColors, gtmChannelKindLabels, gtmChannelKinds, money, percent, vizInk } from "@/lib/revenue";
 
+function ShareCell({ value, color }: { value: number | null; color: string }) {
+  return (
+    <span className="flex items-center justify-end gap-2">
+      <span aria-hidden="true" className="flex w-12 justify-end">
+        <span className="h-2.5" style={{ width: `${(value ?? 0) * 100}%`, backgroundColor: color }} />
+      </span>
+      <span className="w-9">{percent(value)}</span>
+    </span>
+  );
+}
+
 const channelColumns: AnalyticsColumn<GtmChannel>[] = [
   {
     key: "channel",
@@ -28,7 +39,9 @@ const channelColumns: AnalyticsColumn<GtmChannel>[] = [
   },
   { key: "sessions", label: "Sessions", value: (row) => row.sessions, render: (row) => count(row.sessions), align: "right" },
   { key: "leads", label: "Leads", value: (row) => row.leads, render: (row) => count(row.leads), align: "right" },
+  { key: "lead_share", label: "% of leads", value: (row) => row.lead_share, render: (row) => <ShareCell value={row.lead_share} color={gtmChannelKindColors[row.kind]} />, align: "right" },
   { key: "sqls", label: "SQL", value: (row) => row.sqls, render: (row) => count(row.sqls), align: "right" },
+  { key: "sql_share", label: "% of SQL", value: (row) => row.sql_share, render: (row) => <ShareCell value={row.sql_share} color={gtmChannelKindColors[row.kind]} />, align: "right" },
   { key: "rate", label: "SQL rate", value: (row) => row.sql_rate, render: (row) => percent(row.sql_rate, 1), align: "right" },
   { key: "spend", label: "Ad spend", value: (row) => row.spend_idr, render: (row) => money(row.spend_idr), align: "right" },
   { key: "cps", label: "Cost per SQL", value: (row) => row.cost_per_sql_idr, render: (row) => money(row.cost_per_sql_idr), align: "right" },
