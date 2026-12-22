@@ -12,7 +12,7 @@ import InboundLeadFieldsBIZ, {
 import { Check, Clock, X } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
-type SubmitState = "idle" | "sending" | "sent" | "error";
+type SubmitState = "idle" | "sending" | "sent" | "randomText" | "error";
 
 function getCurrentJakartaMonth(): string {
   return new Intl.DateTimeFormat("id-ID", {
@@ -91,7 +91,7 @@ export default function ScrollLeadModalBIZ({
       return;
     }
 
-    setSubmitState("error");
+    setSubmitState(result.randomText ? "randomText" : "error");
   };
 
   if (!isOpen) return null;
@@ -188,6 +188,11 @@ export default function ScrollLeadModalBIZ({
                 >
                   {submitState === "sending" ? "Mengirim..." : "Kirim kebutuhan"}
                 </AppButton>
+                {submitState === "randomText" && (
+                  <p role="alert" className="text-xs font-semibold text-biz-forest">
+                    Nama, perusahaan, atau posisi terbaca seperti teks acak. Tulis sesuai aslinya, lalu kirim ulang.
+                  </p>
+                )}
                 {submitState === "error" && (
                   <p className="text-xs text-biz-muted">
                     Pengiriman belum berhasil. Coba lagi sebentar lagi.

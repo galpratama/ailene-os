@@ -909,6 +909,8 @@ export async function createInboundLead(payload: InboundLeadPayload) {
     status: result.status,
     message: "Formulir belum terkirim. Coba lagi atau hubungi kami lewat WhatsApp.",
     duplicateCompany: result.message === "A company with this name already exists.",
+    // The API's spam filter: a retry with the same text is refused again, so the form asks for corrections instead.
+    randomText: result.message === "Lead fields must not contain random text.",
   };
 }
 

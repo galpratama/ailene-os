@@ -38,6 +38,10 @@ const needFields: { key: SelectNeed; label: string; noteLabel: string; options: 
   { key: "size", label: "Jumlah karyawan", noteLabel: "Jumlah karyawan", options: companySizes },
 ];
 
+// The API rejects a lead when these identity fields read as machine-generated text.
+const identityFields = ["name", "company", "role"] as const;
+class RandomTextError extends Error {}
+
 const inputClass = "min-h-12 w-full min-w-0 rounded-lg border border-v2-rule bg-white px-3.5 text-base text-v2-ink outline-none placeholder:text-v2-ink-3/80 hover:border-v2-ink-3 focus:border-v2-forest focus:ring-3 focus:ring-v2-green/22 aria-invalid:border-v2-red aria-invalid:ring-3 aria-invalid:ring-v2-red/12";
 const labelClass = "mb-1.5 block text-sm font-bold";
 
@@ -74,13 +78,33 @@ export default function ConsultationFormBIZ() {
   const submittingRef = useRef(false);
   const submissionId = useRef<string | null>(null);
   const [whatsappUrl, setWhatsappUrl] = useState<string | null>(null);
+  const [randomText, setRandomText] = useState(false);
   useLeadWhatsAppRedirect(whatsappUrl);
   const mutation = useMutation({
-    mutationFn: async (payload: InboundLeadPayload) => requireApiSuccess(await createInboundLead(payload)),
+    mutationFn: async (payload: InboundLeadPayload) => {
+      const result = await createInboundLead(payload);
+      if (!result.success && result.randomText) throw new RandomTextError();
+      requireApiSuccess(result);
+    },
     retry: false,
     onSuccess: () => trackFormLead({ placement: "lead_form" }),
-    onError: () => showErrorToast("Formulir belum terkirim. Coba lagi atau hubungi kami lewat WhatsApp."),
+    onError: (error) => {
+      if (!(error instanceof RandomTextError)) {
+        showErrorToast("Formulir belum terkirim. Coba lagi atau hubungi kami lewat WhatsApp.");
+        return;
+      }
+      setRandomText(true);
+      setErrors((current) => ({
+        ...current,
+        ...Object.fromEntries(identityFields.filter((key) => contact[key].trim()).map((key) => [key, true])),
+      }));
+    },
   });
+
+  // The fieldset stays disabled until the mutation settles, so focus waits for it.
+  useEffect(() => {
+    if (randomText && !mutation.isPending) formRef.current?.querySelector<HTMLElement>("#v2-name")?.focus();
+  }, [randomText, mutation.isPending]);
 
   useEffect(() => {
     const apply = (event: Event) => {
@@ -118,6 +142,7 @@ export default function ConsultationFormBIZ() {
       return;
     }
     submittingRef.current = true;
+    setRandomText(false);
     try {
       const whatsappOptIn = new FormData(event.currentTarget).has("whatsapp_opt_in");
       submissionId.current ??= crypto.randomUUID();
@@ -163,7 +188,9 @@ export default function ConsultationFormBIZ() {
                 setContact((current) => ({ ...current, [field.key]: event.target.value }));
                 setErrors((current) => ({ ...current, [field.key]: false }));
               }} className={inputClass} />
-            {errors[field.key] && <p id={`v2-err-${field.key}`} className="mt-1.5 text-sm font-semibold text-v2-red">{field.error}</p>}
+            {errors[field.key] && <p id={`v2-err-${field.key}`} className="mt-1.5 text-sm font-semibold text-v2-red">
+              {randomText && identityFields.some((key) => key === field.key) ? "Tulis sesuai aslinya, bukan teks uji atau ketikan acak." : field.error}
+            </p>}
           </div>
         ))}
       </fieldset>
@@ -199,7 +226,12 @@ export default function ConsultationFormBIZ() {
         Saya bersedia dihubungi Ailene lewat WhatsApp terkait permintaan ini.
       </label>
       <p className="mt-3 text-xs leading-relaxed text-v2-ink-3">Data Anda hanya kami pakai untuk menghubungi Anda soal konsultasi ini, sesuai UU PDP.</p>
-      {mutation.isError && (
+      {mutation.isError && randomText && (
+        <p role="alert" className="mt-4 rounded-lg bg-v2-red-soft px-4 py-3.5 text-sm font-semibold text-v2-red">
+          Nama, perusahaan, atau jabatan terbaca seperti teks acak. Periksa lagi isian yang ditandai, lalu kirim ulang.
+        </p>
+      )}
+      {mutation.isError && !randomText && (
         <p role="alert" className="mt-4 rounded-lg bg-v2-red-soft px-4 py-3.5 text-sm font-semibold text-v2-red">
           Formulir belum terkirim. Coba kirim lagi, atau hubungi kami lewat{" "}
           <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" onClick={() => trackWhatsAppLead({ placement: "lead_form" })} className="underline">WhatsApp di {siteProfile.phone}</a>.

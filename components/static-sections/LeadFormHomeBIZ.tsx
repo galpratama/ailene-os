@@ -13,7 +13,7 @@ import { useRef, useState, type FormEvent } from "react";
 import PageMargin from "@/components/layouts/PageMargin";
 import { V2_FORM_ANCHOR } from "@/lib/biz-home-v2";
 
-type SubmitState = "idle" | "sending" | "sent" | "duplicate" | "error";
+type SubmitState = "idle" | "sending" | "sent" | "duplicate" | "randomText" | "error";
 
 export default function LeadFormHomeBIZ() {
   const [submitState, setSubmitState] = useState<SubmitState>("idle");
@@ -36,7 +36,7 @@ export default function LeadFormHomeBIZ() {
       setSubmitState("sent");
       return;
     }
-    setSubmitState(result.duplicateCompany ? "duplicate" : "error");
+    setSubmitState(result.duplicateCompany ? "duplicate" : result.randomText ? "randomText" : "error");
   };
 
   return (
@@ -100,6 +100,11 @@ export default function LeadFormHomeBIZ() {
                   <p className="mt-3 text-xs text-biz-muted">
                     Data Anda sudah pernah kami terima. Tim kami akan
                     menindaklanjuti lewat kontak yang sudah ada.
+                  </p>
+                )}
+                {submitState === "randomText" && (
+                  <p role="alert" className="mt-3 text-xs font-semibold text-biz-forest">
+                    Nama, perusahaan, atau posisi terbaca seperti teks acak. Tulis sesuai aslinya, lalu kirim ulang.
                   </p>
                 )}
                 {submitState === "error" && (
