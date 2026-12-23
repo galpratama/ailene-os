@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { attributionQueryString } from "./attribution";
+import { attributionQueryString, shouldReplaceTouch } from "./attribution";
 
 test("forwards UTM, Google/Meta click IDs and Ads context without unrelated params", () => {
   const result = attributionQueryString({
@@ -30,4 +30,20 @@ test("keeps repeated values and does not invent SEO attribution for untagged vis
   assert.deepEqual(query.getAll("utm_content"), ["one", "two"]);
   assert.equal(attributionQueryString({}), "");
   assert.equal(attributionQueryString({ utm_source: " ", preview: "true" }), "");
+});
+
+test("a paid ad click replaces an unpaid first touch, but nothing else does", () => {
+  const organicSocial = { utm_source: "threads", utm_medium: "social", utm_campaign: "ailene_awareness_nov26" };
+  const googleAds = { utm_source: "google", utm_medium: "cpc", gclid: "click", gad_source: "1" };
+  const metaAds = { utm_source: "ig", utm_medium: "paid" };
+  assert.equal(shouldReplaceTouch(organicSocial, googleAds), true);
+  assert.equal(shouldReplaceTouch(organicSocial, { gbraid: "app-click" }), true);
+  assert.equal(shouldReplaceTouch(organicSocial, metaAds), true);
+  assert.equal(shouldReplaceTouch(googleAds, metaAds), false);
+  assert.equal(shouldReplaceTouch(googleAds, organicSocial), false);
+  assert.equal(shouldReplaceTouch(organicSocial, { fbclid: "meta-organic" }), false);
+  assert.equal(shouldReplaceTouch(organicSocial, { referrer: "https://www.linkedin.com/" }), false);
+  assert.equal(shouldReplaceTouch(organicSocial, {}), false);
+  assert.equal(shouldReplaceTouch({ landing_page: "/" }, organicSocial), true);
+  assert.equal(shouldReplaceTouch(null, {}), true);
 });

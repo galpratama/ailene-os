@@ -6,6 +6,8 @@ const CAMPAIGN_PARAMS = ["utm_source", "utm_medium", "utm_campaign", "utm_conten
 const CLICK_ID_PARAMS = ["gclid", "gbraid", "wbraid", "fbclid"] as const;
 // Google Ads auto-tagging context; the campaign ID covers ads that carry no utm_campaign.
 const GOOGLE_AD_PARAMS = ["gad_source", "gad_campaignid"] as const;
+// Mirrors the API's paid media list; fbclid alone is not paid because Meta also tags organic links.
+const PAID_MEDIA = ["cpc", "ppc", "paid", "paid_search", "paid_social", "paidsocial"];
 
 type StoredTouch = LeadAttribution & { expires_at: number };
 
@@ -28,6 +30,20 @@ function hasSignal(touch: LeadAttribution): boolean {
   return [...CAMPAIGN_PARAMS, ...CLICK_ID_PARAMS, ...GOOGLE_AD_PARAMS, "referrer" as const].some((key) => Boolean(touch[key]));
 }
 
+function isPaid(touch: LeadAttribution): boolean {
+  return (
+    (["gclid", "gbraid", "wbraid", "gad_source"] as const).some((key) => Boolean(touch[key])) ||
+    PAID_MEDIA.includes(touch.utm_medium?.toLowerCase() ?? "")
+  );
+}
+
+// A stored touch with a signal wins, except that a paid ad click replaces an unpaid one so ad spend gets its leads.
+export function shouldReplaceTouch(stored: LeadAttribution | null, touch: LeadAttribution): boolean {
+  if (!stored) return true;
+  if (!hasSignal(touch)) return false;
+  return !hasSignal(stored) || (isPaid(touch) && !isPaid(stored));
+}
+
 function readStored(): StoredTouch | null {
   const raw = window.localStorage.getItem(STORAGE_KEY);
   if (!raw) return null;
@@ -43,7 +59,7 @@ function externalReferrer(): string | undefined {
   return `${referrer.origin}${referrer.pathname}`.slice(0, 2048);
 }
 
-// First marketing touch wins for 90 days; a stored direct visit gives way to a later campaign or referral.
+// First marketing touch wins for 90 days; a stored direct visit gives way to a later campaign or referral, and an unpaid touch to a paid click.
 export function captureAttribution() {
   try {
     const url = new URL(window.location.href);
@@ -63,8 +79,7 @@ export function captureAttribution() {
     const referrer = externalReferrer();
     if (referrer) touch.referrer = referrer;
 
-    const stored = readStored();
-    if (stored && (hasSignal(stored) || !hasSignal(touch))) return;
+    if (!shouldReplaceTouch(readStored(), touch)) return;
     touch.landing_page = url.pathname.slice(0, 2048);
     touch.first_seen_at = new Date().toISOString();
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...touch, expires_at: Date.now() + TTL_MS }));
