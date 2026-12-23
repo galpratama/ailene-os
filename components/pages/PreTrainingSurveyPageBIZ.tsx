@@ -699,7 +699,7 @@ export default function PreTrainingSurveyPageBIZ({
 
             <div className="flex flex-col gap-2.5 rounded-2xl border border-ink-line bg-white p-4">
               <p className="text-sm font-bold">C3. Biasanya untuk apa? (Opsional, boleh pilih lebih dari satu)</p>
-              <div className="flex flex-wrap gap-2">
+              <div className="grid grid-cols-1 gap-2 min-[380px]:grid-cols-2">
                 {C3_USE_CASE_OPTIONS.map((opt) => {
                   const selected = answers.C3.includes(opt.value);
                   const description = "description" in opt ? opt.description : undefined;
@@ -708,7 +708,7 @@ export default function PreTrainingSurveyPageBIZ({
                       key={opt.value}
                       type="button"
                       variant={selected ? "choiceBizActive" : "choiceBiz"}
-                      size={description ? "choice" : "md"}
+                      size="choice"
                       aria-pressed={selected}
                       onClick={() =>
                         setAnswers((p) => ({
@@ -717,12 +717,12 @@ export default function PreTrainingSurveyPageBIZ({
                         }))
                       }
                     >
-                      {description ? (
-                        <span className="flex flex-col gap-0.5">
-                          <span>{opt.label}</span>
+                      <span className="flex min-w-0 flex-col gap-0.5 self-start wrap-break-word">
+                        <span>{opt.label}</span>
+                        {description && (
                           <span className="text-xs font-normal text-ink-soft">{description}</span>
-                        </span>
-                      ) : opt.label}
+                        )}
+                      </span>
                     </AppButton>
                   );
                 })}
