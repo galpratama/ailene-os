@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { createSurveyVoiceUploader, type RecordedVoiceNote } from "./survey-voice-upload";
+import { createSurveyVoiceUploader, type RecordedVoiceNote } from "@/lib/survey-voice-upload";
 
 function note(mimeType = "audio/webm;codecs=opus"): RecordedVoiceNote { return { questionId: "B2", mimeType, durationSec: 12, previewUrl: "blob:preview", blob: new Blob(["voice-bytes"], { type: mimeType }) }; }
 

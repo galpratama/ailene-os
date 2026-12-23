@@ -6,7 +6,7 @@ import {
   formatDemoNumber,
   INITIAL_BUSINESS_CASE,
   reportCsv,
-} from "./biz-rapor-demo";
+} from "@/lib/biz-rapor-demo";
 
 test("the Demo Day example is 40 hours and keeps capacity value distinct from cost", () => {
   const result = calculateBusinessCase(INITIAL_BUSINESS_CASE)!;

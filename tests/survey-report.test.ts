@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import type { SurveyCampaign, SurveyResponseItem, SurveySummary } from "@/apis/pre-training-survey";
-import { createEmptyAnswers } from "./pre-training-survey";
-import { buildSurveyReport, surveyReportFilename } from "./survey-report";
+import { createEmptyAnswers } from "@/lib/pre-training-survey";
+import { buildSurveyReport, surveyReportFilename } from "@/lib/survey-report";
 
 const campaign = { id: 1, client_name: "PT Contoh", pic_name: "PIC", expected_participants: 4, training_date: "2026-12-18", deadline: "2026-12-15", status: "open" } as SurveyCampaign;
 const responses = [

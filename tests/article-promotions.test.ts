@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { parseFragment, serialize } from "parse5";
-import { splitArticleForPromotions } from "./article-promotions";
+import { splitArticleForPromotions } from "@/lib/article-promotions";
 
 test("places two slots around thirds of the article without losing content", () => {
   const content = Array.from({ length: 9 }, (_, index) => `<p>Paragraph ${index} with equal length.</p>`).join("");

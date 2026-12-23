@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { attributionQueryString, shouldReplaceTouch } from "./attribution";
+import { attributionQueryString, shouldReplaceTouch } from "@/lib/attribution";
 
 test("forwards UTM, Google/Meta click IDs and Ads context without unrelated params", () => {
   const result = attributionQueryString({

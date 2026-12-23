@@ -1,4 +1,4 @@
-import content from "@/lib/biz-solutions-content.json";
+import content from "@/data/biz-solutions-content.json";
 import type { Metadata } from "next";
 import { absoluteURL } from "@/lib/site";
 

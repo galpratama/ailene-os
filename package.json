@@ -10,7 +10,8 @@
     "lint": "eslint",
     "test:session": "node --test tests/session.test.mjs",
     "test:whatsapp-agents": "node --experimental-strip-types --test tests/whatsapp-agent.test.mjs",
-    "test:lead-whatsapp": "node --experimental-strip-types --test tests/lead-whatsapp.test.mjs"
+    "test:lead-whatsapp": "node --experimental-strip-types --test tests/lead-whatsapp.test.mjs",
+    "test:lib": "node --experimental-strip-types --import ./tests/ts-resolve.mjs --test tests/article-promotions.test.ts tests/attribution.test.ts tests/biz-rapor-demo.test.ts tests/survey-report.test.ts tests/survey-voice-upload.test.ts"
   },
   "dependencies": {
     "@neon/realtime": "^0.1.2",
