@@ -129,12 +129,24 @@ import {
   deleteArticleCategory as deleteArticleCategoryApi,
   getArticleDetails as getArticleDetailsApi,
   listArticleCategories as listArticleCategoriesApi,
+  listArticles as listArticlesApi,
   updateArticle as updateArticleApi,
   updateArticleCategory as updateArticleCategoryApi,
   type ArticleCategoryPayload,
   type CreateArticlePayload,
   type UpdateArticlePayload,
 } from "@/apis/articles";
+import {
+  createKnowledgeDivision as createKnowledgeDivisionApi,
+  createKnowledgeItem as createKnowledgeItemApi,
+  deleteKnowledgeDivision as deleteKnowledgeDivisionApi,
+  deleteKnowledgeItem as deleteKnowledgeItemApi,
+  updateKnowledgeDivision as updateKnowledgeDivisionApi,
+  updateKnowledgeItem as updateKnowledgeItemApi,
+  type CreateKnowledgeItemPayload,
+  type KnowledgeDivisionPayload,
+  type UpdateKnowledgeItemPayload,
+} from "@/apis/knowledge";
 import {
   getTrackingAileneReferrals as getTrackingAileneReferralsApi,
   getTrackingFunnel as getTrackingFunnelApi,
@@ -741,6 +753,37 @@ export async function updateArticle(payload: UpdateArticlePayload) {
 
 export async function deleteArticle(id: number) {
   return deleteArticleApi(id);
+}
+
+// Article picker for knowledge items: title search, every status.
+export async function searchArticles(keyword: string, page: number) {
+  return listArticlesApi({ keyword: keyword || undefined, page, page_size: 20 });
+}
+
+export async function createKnowledgeDivision(payload: KnowledgeDivisionPayload) {
+  return createKnowledgeDivisionApi(payload);
+}
+
+export async function updateKnowledgeDivision(
+  payload: KnowledgeDivisionPayload & { id: number }
+) {
+  return updateKnowledgeDivisionApi(payload);
+}
+
+export async function deleteKnowledgeDivision(id: number) {
+  return deleteKnowledgeDivisionApi(id);
+}
+
+export async function createKnowledgeItem(payload: CreateKnowledgeItemPayload) {
+  return createKnowledgeItemApi(payload);
+}
+
+export async function updateKnowledgeItem(payload: UpdateKnowledgeItemPayload) {
+  return updateKnowledgeItemApi(payload);
+}
+
+export async function deleteKnowledgeItem(id: number) {
+  return deleteKnowledgeItemApi(id);
 }
 
 export async function createLmsGroup(payload: {
