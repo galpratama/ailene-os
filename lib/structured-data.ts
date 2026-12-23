@@ -212,3 +212,62 @@ export function articlePageGraph(article: {
     ]),
   ];
 }
+
+export function knowledgeIndexGraph() {
+  return [
+    organizationSchema(),
+    websiteSchema(),
+    {
+      "@type": "CollectionPage",
+      "@id": `${SITE_URL}/knowledge-center#webpage`,
+      url: `${SITE_URL}/knowledge-center`,
+      name: "Knowledge Center Ailene",
+      description: "Kumpulan prompt AI dan file SKILL.md untuk Claude yang siap dipakai di pekerjaan.",
+      inLanguage: "id-ID",
+      isPartOf: { "@id": WEBSITE_ID },
+      about: { "@id": ORGANIZATION_ID },
+    },
+    breadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: "Knowledge Center", path: "/knowledge-center" },
+    ]),
+  ];
+}
+
+export function knowledgeItemGraph(item: {
+  title: string;
+  summary: string;
+  meta_description: string | null;
+  slug: string;
+  published_at: string | null;
+  updated_at: string;
+  division: { name: string };
+  author: { full_name: string } | null;
+}) {
+  const path = `/knowledge-center/${item.slug}`;
+  return [
+    organizationSchema(),
+    websiteSchema(),
+    {
+      "@type": "TechArticle",
+      "@id": `${SITE_URL}${path}#article`,
+      mainEntityOfPage: `${SITE_URL}${path}`,
+      headline: item.title,
+      description: item.meta_description || item.summary,
+      articleSection: item.division.name,
+      datePublished: item.published_at ?? item.updated_at,
+      dateModified: item.updated_at,
+      inLanguage: "id-ID",
+      author: item.author
+        ? { "@type": "Person", name: item.author.full_name }
+        : { "@id": ORGANIZATION_ID },
+      publisher: { "@id": ORGANIZATION_ID },
+      isPartOf: { "@id": WEBSITE_ID },
+    },
+    breadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: "Knowledge Center", path: "/knowledge-center" },
+      { name: item.title, path },
+    ]),
+  ];
+}

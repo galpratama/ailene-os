@@ -1,4 +1,5 @@
 import type { ArticleData, ArticleListItem } from "@/apis/articles";
+import type { KnowledgeItemListItem } from "@/apis/knowledge";
 import AppButton from "@/components/buttons/AppButton";
 import ArticleCardBIZ from "@/components/elements/ArticleCardBIZ";
 import HeroGlowV2BIZ from "@/components/heroes/HeroGlowV2BIZ";
@@ -9,6 +10,7 @@ import ArticleConsultationPopupBIZ from "@/components/modals/ArticleConsultation
 import ArticleBodyBIZ from "@/components/pages/ArticleBodyBIZ";
 import ArticleBannerBIZ from "@/components/static-sections/ArticleBannerBIZ";
 import { articleURL, formatArticleDate, slugify } from "@/lib/article";
+import { KNOWLEDGE_TYPE_LABELS, knowledgeItemPath } from "@/lib/knowledge";
 import { splitArticleForPromotions } from "@/lib/article-promotions";
 import { attributionQueryString } from "@/lib/attribution";
 import { V2_FORM_FIELDS_ANCHOR } from "@/lib/biz-home-v2";
@@ -47,7 +49,7 @@ function AuthorAvatar({ name, avatar }: { name: string; avatar: string | null })
   );
 }
 
-export default function ArticleDetailsPageBIZ({ article, related, searchParams = {} }: { article: ArticleData; related: ArticleListItem[]; searchParams?: Record<string, string | string[] | undefined> }) {
+export default function ArticleDetailsPageBIZ({ article, related, knowledgeItems = [], searchParams = {} }: { article: ArticleData; related: ArticleListItem[]; knowledgeItems?: KnowledgeItemListItem[]; searchParams?: Record<string, string | string[] | undefined> }) {
   const url = articleURL(article.slug_url, article.id);
   const summary = article.insight
     .split(/\.\s+/)
@@ -136,6 +138,24 @@ export default function ArticleDetailsPageBIZ({ article, related, searchParams =
                       </li>
                     ))}
                   </ol>
+                </nav>
+              )}
+              {knowledgeItems.length > 0 && (
+                <nav aria-label="Prompt dan skill terkait" className="mt-8 border-t border-biz-line pt-5">
+                  <h2 className="text-xs font-semibold tracking-[0.14em] text-biz-forest-light uppercase">Siap pakai</h2>
+                  <ul className="mt-4 space-y-3">
+                    {knowledgeItems.map((item) => (
+                      <li key={item.id}>
+                        <Link href={knowledgeItemPath(item.slug)} className="block text-sm leading-snug text-biz-copy hover:text-biz-forest focus-visible:outline-2 focus-visible:outline-biz-forest">
+                          <span className="text-xs font-semibold text-biz-forest-light">{KNOWLEDGE_TYPE_LABELS[item.type]}</span>
+                          <span className="block">{item.title}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                  <Link href="/knowledge-center" className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-biz-forest underline decoration-biz-lime decoration-2 underline-offset-4 hover:decoration-biz-forest">
+                    Lihat Knowledge Center <ArrowUpRight size={15} aria-hidden="true" />
+                  </Link>
                 </nav>
               )}
               <div className="mt-8 rounded-2xl bg-biz-forest p-6 text-white">

@@ -1,6 +1,6 @@
 import "server-only";
 
-import { callApi, type ApiEnvelope, type ApiList } from "./api";
+import { callApi, clientSecret, type ApiEnvelope, type ApiList } from "./api";
 import { getSessionToken } from "./session";
 
 export type KnowledgeItemType = "prompt" | "skill";
@@ -182,5 +182,38 @@ export async function deleteKnowledgeItem(
   return callApi("/api/v2/knowledge-items/delete", {
     token: await token(),
     body: { id },
+  });
+}
+
+// Public biz site: the client secret only ever sees published items in active divisions.
+const PUBLIC_REVALIDATE_SECONDS = 300;
+
+export async function listPublishedKnowledgeItems(
+  options: Omit<ListKnowledgeItemsOptions, "status"> = {}
+): Promise<ApiEnvelope<ApiList<KnowledgeItemListItem>>> {
+  return callApi("/api/v2/knowledge-items", {
+    token: clientSecret(),
+    body: options,
+    revalidate: PUBLIC_REVALIDATE_SECONDS,
+  });
+}
+
+export async function getPublishedKnowledgeItem(
+  slug: string
+): Promise<ApiEnvelope<KnowledgeItemData>> {
+  return callApi("/api/v2/knowledge-items/details", {
+    token: clientSecret(),
+    body: { slug },
+    revalidate: PUBLIC_REVALIDATE_SECONDS,
+  });
+}
+
+export async function listActiveKnowledgeDivisions(): Promise<
+  ApiEnvelope<ApiList<KnowledgeDivisionData>>
+> {
+  return callApi("/api/v2/knowledge-divisions", {
+    token: clientSecret(),
+    body: { page: 1, page_size: 100 },
+    revalidate: PUBLIC_REVALIDATE_SECONDS,
   });
 }

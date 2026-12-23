@@ -5,5 +5,6 @@ export function GET() {
   return sitemapIndexResponse([
     { path: "/basic/sitemap.xml" },
     { path: "/articles/sitemap.xml" },
+    { path: "/knowledge-center/sitemap.xml" },
   ]);
 }

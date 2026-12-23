@@ -1,4 +1,5 @@
 import { getPublishedArticle, listPublishedArticles } from "@/apis/articles";
+import { listPublishedKnowledgeItems } from "@/apis/knowledge";
 import ArticleDetailsPageBIZ from "@/components/pages/ArticleDetailsPageBIZ";
 import JsonLd from "@/components/seo/JsonLd";
 import { articlePath } from "@/lib/article";
@@ -70,13 +71,16 @@ export default async function Page({ params, searchParams }: ArticlePageProps) {
     permanentRedirect(`${articlePath(article.slug_url, article.id)}${attributionQueryString(query)}`);
   }
 
-  const related = await listPublishedArticles({ page: 1, page_size: 4 });
+  const [related, knowledge] = await Promise.all([
+    listPublishedArticles({ page: 1, page_size: 4 }),
+    listPublishedKnowledgeItems({ article_id: article.id, page: 1, page_size: 3 }),
+  ]);
   const others = (related.data?.list ?? []).filter((item) => item.id !== article.id).slice(0, 3);
 
   return (
     <>
       <JsonLd graph={articlePageGraph(article)} />
-      <ArticleDetailsPageBIZ article={article} related={others} searchParams={query} />
+      <ArticleDetailsPageBIZ article={article} related={others} knowledgeItems={knowledge.data?.list ?? []} searchParams={query} />
     </>
   );
 }

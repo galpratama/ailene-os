@@ -32,6 +32,7 @@ export type V2Page =
   | "rapor"
   | "governance"
   | "articles"
+  | "knowledge"
   | "framework"
   | "specialist"
   | "industry"
@@ -106,6 +107,12 @@ export const v2Resources: {
     hint: "Tulisan tim Ailene",
     href: "/articles",
     page: "articles",
+  },
+  {
+    name: "Knowledge Center",
+    hint: "Prompt dan SKILL.md siap pakai",
+    href: "/knowledge-center",
+    page: "knowledge",
   },
   {
     name: "Framework",

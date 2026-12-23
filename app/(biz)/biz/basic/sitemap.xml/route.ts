@@ -16,6 +16,7 @@ export function GET() {
   return urlsetResponse([
     { path: "/", lastModified: CONTENT_UPDATED_AT },
     { path: "/articles", lastModified: CONTENT_UPDATED_AT },
+    { path: "/knowledge-center", lastModified: new Date("2026-12-23") },
     { path: "/join-trainer", lastModified: CONTENT_UPDATED_AT },
     { path: "/framework", lastModified: new Date("2026-11-06") },
     { path: "/specialist", lastModified: new Date(SOLUTIONS_UPDATED_ISO) },

@@ -55,3 +55,19 @@ function normalize(key: keyof EditableFields, value: unknown) {
   if (key === "article_ids" && Array.isArray(value)) return [...value].sort((a, b) => a - b);
   return value ?? "";
 }
+
+export const BIZ_KNOWLEDGE_PAGE_SIZE = 24;
+
+export const KNOWLEDGE_TYPE_LABELS: Record<KnowledgeItemType, string> = {
+  prompt: "Prompt",
+  skill: "Skill",
+};
+
+export function knowledgeItemPath(slug: string) {
+  return `/knowledge-center/${slug}`;
+}
+
+// A skill downloads as SKILL.md; a prompt keeps its slug so several saved prompts don't overwrite each other.
+export function knowledgeFileName(item: Pick<KnowledgeItemData, "type" | "slug">) {
+  return item.type === "skill" ? "SKILL.md" : `${item.slug}.txt`;
+}
