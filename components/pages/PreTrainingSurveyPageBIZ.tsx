@@ -702,12 +702,13 @@ export default function PreTrainingSurveyPageBIZ({
               <div className="flex flex-wrap gap-2">
                 {C3_USE_CASE_OPTIONS.map((opt) => {
                   const selected = answers.C3.includes(opt.value);
+                  const description = "description" in opt ? opt.description : undefined;
                   return (
                     <AppButton
                       key={opt.value}
                       type="button"
                       variant={selected ? "choiceBizActive" : "choiceBiz"}
-                      size="md"
+                      size={description ? "choice" : "md"}
                       aria-pressed={selected}
                       onClick={() =>
                         setAnswers((p) => ({
@@ -716,7 +717,12 @@ export default function PreTrainingSurveyPageBIZ({
                         }))
                       }
                     >
-                      {opt.label}
+                      {description ? (
+                        <span className="flex flex-col gap-0.5">
+                          <span>{opt.label}</span>
+                          <span className="text-xs font-normal text-ink-soft">{description}</span>
+                        </span>
+                      ) : opt.label}
                     </AppButton>
                   );
                 })}

@@ -78,6 +78,21 @@ export const C3_USE_CASE_OPTIONS = [
   { value: "Membuat presentasi", label: "Membuat presentasi" },
   { value: "Rumus/coding", label: "Rumus/coding" },
   { value: "Otomasi", label: "Otomasi" },
+  {
+    value: "SKILL MD",
+    label: "SKILL MD",
+    description: "Pakai instruksi yang bisa digunakan ulang untuk tugas rutin.",
+  },
+  {
+    value: "MCP",
+    label: "MCP",
+    description: "Hubungkan AI ke aplikasi kerja seperti Google Drive atau Notion.",
+  },
+  {
+    value: "Vibe coding",
+    label: "Vibe coding",
+    description: "Buat aplikasi sederhana dengan menjelaskan idenya ke AI.",
+  },
   { value: "Belum pernah", label: "Belum pernah", exclusive: true },
 ] as const;
 
