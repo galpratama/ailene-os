@@ -4,9 +4,9 @@ export const SITE_URL =
     ? "https://biz.example.com:3000"
     : "https://biz.ailene.id";
 
-export const WHATSAPP_URL = "https://wa.me/6285110545698";
-// The Ailene number connected to the OS WhatsApp inbox (Incredium); chats sent here appear in OS Chat.
-export const INBOX_WHATSAPP_URL = "https://wa.me/6281299579777";
+// The only Ailene WhatsApp number, connected to the OS inbox (Incredium); chats sent here appear in OS Chat.
+export const WHATSAPP_URL = "https://wa.me/6281299579777";
+export const INBOX_WHATSAPP_URL = WHATSAPP_URL;
 export const ARTICLE_WHATSAPP_URL = INBOX_WHATSAPP_URL;
 export const BUSINESS_INSTAGRAM_URL = "https://www.instagram.com/ailene.business/";
 export const BUSINESS_PHONE = "+62 812-9957-9777";
@@ -16,7 +16,7 @@ export const siteProfile = {
   tagline: "AI Adoption Training for Organizations",
   description:
     "Ailene membantu organisasi bergerak dari AI training menuju adopsi yang terlihat, terukur, dan berlanjut di pekerjaan sehari-hari.",
-  phone: "+62-851-1054-5698",
+  phone: BUSINESS_PHONE,
   areaServed: "ID",
   locale: "id_ID",
   logo: `${SITE_URL}/android-chrome-512x512.png`,

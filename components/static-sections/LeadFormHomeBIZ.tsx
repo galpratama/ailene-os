@@ -12,6 +12,7 @@ import { Check } from "lucide-react";
 import { useRef, useState, type FormEvent } from "react";
 import PageMargin from "@/components/layouts/PageMargin";
 import { V2_FORM_ANCHOR } from "@/lib/biz-home-v2";
+import { WHATSAPP_URL } from "@/lib/site";
 
 type SubmitState = "idle" | "sending" | "sent" | "duplicate" | "randomText" | "error";
 
@@ -111,7 +112,7 @@ export default function LeadFormHomeBIZ() {
                   <p className="mt-3 text-xs text-biz-muted">
                     Pengiriman belum berhasil. Coba lagi sebentar lagi, atau{" "}
                     <a
-                      href="https://wa.me/6285110545698"
+                      href={WHATSAPP_URL}
                       target="_blank"
                       rel="noreferrer"
                       onClick={() =>

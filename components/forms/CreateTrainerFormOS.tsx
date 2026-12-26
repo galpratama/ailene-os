@@ -117,7 +117,7 @@ export default function CreateTrainerFormOS({
           <AppInput
             inputId="candidate-phone"
             label="WhatsApp"
-            placeholder="+6285110545698"
+            placeholder="+6281299579777"
             value={phone}
             onChange={(event) => setPhone(event.target.value)}
           />
