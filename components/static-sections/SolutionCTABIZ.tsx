@@ -1,7 +1,7 @@
 "use client";
 
 import AppButton from "@/components/buttons/AppButton";
-import { pushGTMEvent } from "@/lib/gtm";
+import { trackCtaId } from "@/lib/conversion";
 import { WHATSAPP_URL } from "@/lib/site";
 
 export default function SolutionCTABIZ({
@@ -13,11 +13,7 @@ export default function SolutionCTABIZ({
   body: string;
   ctaId: string;
 }) {
-  const track = (suffix: string) =>
-    pushGTMEvent("cta_click", {
-      cta_id: `${ctaId}_${suffix}`,
-      page_path: window.location.pathname,
-    });
+  const track = (suffix: string) => trackCtaId(`${ctaId}_${suffix}`);
   return (
     <section className="band tight" aria-labelledby="cta-h">
       <div className="wrap">

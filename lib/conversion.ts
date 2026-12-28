@@ -29,6 +29,15 @@ export function trackFormSubmit(params: { placement: BizBlock }) {
   trackFeatureClick({ name: "form_submit", block: params.placement });
 }
 
+// Buttons named by id: GA4 through GTM, and PostHog once its idle loader has run.
+export function trackCtaId(ctaId: string) {
+  const payload = { cta_id: ctaId, page_path: window.location.pathname };
+  pushGTMEvent("cta_click", payload);
+  void import("posthog-js").then(({ default: posthog }) => {
+    if (posthog.__loaded) posthog.capture("cta_click", payload);
+  });
+}
+
 // Navigational CTAs (anchors, section jumps): funnel signal, not a conversion.
 export function trackCTAClick(params: { placement: BizBlock }) {
   trackFeatureClick({ name: "anchor_cta", block: params.placement });

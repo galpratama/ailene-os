@@ -1,7 +1,6 @@
 "use client";
 
-import { trackCTAClick, trackWhatsAppLead } from "@/lib/conversion";
-import { pushGTMEvent } from "@/lib/gtm";
+import { trackCTAClick, trackCtaId, trackWhatsAppLead } from "@/lib/conversion";
 import type { BizBlock } from "@/lib/feature-tracking";
 import Link from "next/link";
 import { ComponentPropsWithRef, MouseEvent, ReactNode } from "react";
@@ -200,11 +199,7 @@ export default function AppButton({
     ...anchorProps
   } = rest;
   const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
-    if (ctaId)
-      pushGTMEvent("cta_click", {
-        cta_id: ctaId,
-        page_path: window.location.pathname,
-      });
+    if (ctaId) trackCtaId(ctaId);
     if (trackPlacement) {
       if (href.includes("wa.me")) {
         trackWhatsAppLead({ placement: trackPlacement });
