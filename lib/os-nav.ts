@@ -6,6 +6,7 @@ import {
   ClipboardList,
   FileText,
   GraduationCap,
+  Images,
   LayoutGrid,
   Library,
   ListOrdered,
@@ -112,6 +113,13 @@ export const osMainNav: OSNavItem[] = [
     icon: GraduationCap,
     segment: "B2B",
     group: "Operations",
+  },
+  {
+    href: "/creatives",
+    label: "Creatives",
+    icon: Images,
+    segment: "B2B",
+    group: "Marketing",
   },
   {
     href: "/articles",

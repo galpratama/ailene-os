@@ -138,7 +138,7 @@ export function jakartaToday() {
 
 export type RevenueRangePreset = "7d" | "14d" | "30d" | "3m" | "6m";
 
-function shiftDate(value: string, days: number) {
+export function shiftDate(value: string, days: number) {
   const date = new Date(`${value}T00:00:00Z`);
   date.setUTCDate(date.getUTCDate() + days);
   return date.toISOString().slice(0, 10);

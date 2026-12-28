@@ -3,14 +3,9 @@ import AppButton from "@/components/buttons/AppButton";
 import AdThumbnailOS from "@/components/elements/AdThumbnailOS";
 import CreativeReviewLabelOS from "@/components/labels/CreativeReviewLabelOS";
 import Label from "@/components/labels/Label";
+import { creativeReviewTraits } from "@/lib/creatives";
 import { count, gtmCreativeGroupLabels, money, percent, shortDate } from "@/lib/revenue";
 import { ExternalLink } from "lucide-react";
-
-const offerLabels: Record<string, string> = { discount: "Discount", free_consultation: "Free consultation", consultation: "Consultation" };
-
-function offerLabel(offer: string) {
-  return offerLabels[offer] ?? offer.charAt(0).toUpperCase() + offer.slice(1).replaceAll("_", " ");
-}
 
 // One ad: the creative itself, what it cost and brought in, and the staff review of why.
 export default function AdCreativeCardOS({ creative }: { creative: GtmCreative }) {
@@ -24,14 +19,7 @@ export default function AdCreativeCardOS({ creative }: { creative: GtmCreative }
     ["Link CTR", percent(creative.link_ctr, 1)],
     creative.format === "video" ? ["Hook / hold", `${percent(creative.hook_rate)} / ${percent(creative.hold_rate)}`] : ["Decision makers", count(creative.decision_makers)],
   ];
-  const traits = review
-    ? [
-        review.names_founder ? "Names the founder" : review.has_person ? "Shows a person" : null,
-        review.has_client_proof ? "Client proof" : null,
-        review.offer ? `Offer: ${offerLabel(review.offer)}` : null,
-        review.promo_ends_on ? `Promo ends ${shortDate(review.promo_ends_on)}` : null,
-      ].filter((trait): trait is string => trait !== null)
-    : [];
+  const traits = creativeReviewTraits(review);
 
   return (
     <li className="flex min-w-0 flex-col gap-3 rounded-lg border border-line-soft p-3">

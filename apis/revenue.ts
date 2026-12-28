@@ -391,6 +391,51 @@ export type RevenueGtmCreatives = {
   data_gaps: RevenueGap[];
 };
 
+export type CreativeRating = "good" | "average" | "weak" | "too_early" | "no_data";
+export type CreativeResult = "lead" | "landing_page_view";
+
+export type CreativeSlide = { image_url: string | null; video_file_url: string | null };
+
+// Covers the ad's whole delivery history; results are Meta leads on form ads and landing page views on traffic ads.
+export type LibraryCreative = Omit<GtmCreative, "kind"> & {
+  kind: Exclude<GtmMediaKind, "google">;
+  status: string | null;
+  primary_text: string | null;
+  instagram_url: string | null;
+  // Signed MP4 link that expires about four days after the last warehouse sync.
+  video_file_url: string | null;
+  // Carousel slides in order; empty for other formats.
+  slides: CreativeSlide[];
+  first_date: string | null;
+  last_date: string | null;
+  landing_page_views: number;
+  meta_leads: number;
+  results: number;
+  cost_per_result_idr: number | null;
+  cost_per_sql_idr: number | null;
+  rating: CreativeRating;
+};
+
+// Medians of the ads with at least min_results results; null while too few ads qualify.
+export type CreativeBenchmark = {
+  kind: LibraryCreative["kind"];
+  result: CreativeResult;
+  min_results: number;
+  ads: number;
+  cost_per_result_idr: number | null;
+  link_ctr: number | null;
+  hook_rate: number | null;
+  hold_rate: number | null;
+};
+
+export type CreativeLibrary = {
+  coverage_start: string | null;
+  coverage_end: string | null;
+  benchmarks: CreativeBenchmark[];
+  creatives: LibraryCreative[];
+  data_gaps: RevenueGap[];
+};
+
 export type AdVerdict = "no_spend" | "no_leads" | "too_little_data" | "scale" | "keep" | "cut";
 
 export type RevenueAd = {
@@ -666,6 +711,10 @@ export async function getRevenueGtmMonthly(payload: RevenuePeriodPayload) {
 
 export async function getRevenueGtmCreatives(payload: RevenuePeriodPayload) {
   return post<RevenueGtmCreatives>("gtm/creatives", payload);
+}
+
+export async function getCreativeLibrary() {
+  return post<CreativeLibrary>("creatives", {});
 }
 
 export async function getRevenueSDR(payload: RevenuePeriodPayload) {

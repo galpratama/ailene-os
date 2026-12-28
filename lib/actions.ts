@@ -65,6 +65,7 @@ import {
   type SurveySummaryStatus,
 } from "@/apis/pre-training-survey";
 import {
+  getCreativeLibrary as getCreativeLibraryApi,
   getRevenueAdDetail as getRevenueAdDetailApi,
   getRevenueAds as getRevenueAdsApi,
   getRevenueBDR as getRevenueBDRApi,
@@ -978,6 +979,10 @@ export async function getRevenueGtmMonthly(payload: RevenuePeriodPayload) {
 
 export async function getRevenueGtmCreatives(payload: RevenuePeriodPayload) {
   return getRevenueGtmCreativesApi(payload);
+}
+
+export async function getCreativeLibrary() {
+  return getCreativeLibraryApi();
 }
 
 export async function getRevenueSDR(payload: RevenuePeriodPayload) {

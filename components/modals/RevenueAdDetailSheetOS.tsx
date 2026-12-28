@@ -1,6 +1,6 @@
 "use client";
 
-import type { RevenueAd, RevenueAdDay, RevenueAdDetail, RevenueAdMetrics, RevenueAdPipeline, RevenuePeriodPayload } from "@/apis/revenue";
+import type { AdVerdict, RevenueAd, RevenueAdDay, RevenueAdDetail, RevenueAdMetrics, RevenueAdPipeline, RevenuePeriodPayload } from "@/apis/revenue";
 import AppButton from "@/components/buttons/AppButton";
 import WarehouseTrendChartOS from "@/components/charts/WarehouseTrendChartOS";
 import AdThumbnailOS from "@/components/elements/AdThumbnailOS";
@@ -170,19 +170,25 @@ function Section({ title, description, action, children }: { title: string; desc
   );
 }
 
-// Opens from a Meta ad card: the ad's creative, its period totals against the previous period, and every day of the period.
+type SheetAd = Pick<RevenueAd, "ad_id" | "ad_name" | "campaign"> & { verdict?: AdVerdict };
+
+// Opens from a Meta ad card: the ad's creative, its period totals against the previous period, and every day; `lifetime` drops the comparison.
 export default function RevenueAdDetailSheetOS({
   ad,
-  benchmarkCostPerSQL,
+  benchmarkCostPerSQL = null,
   period,
+  lifetime = false,
   enabled,
   onClose,
+  children,
 }: {
-  ad: RevenueAd | null;
-  benchmarkCostPerSQL: number | null;
+  ad: SheetAd | null;
+  benchmarkCostPerSQL?: number | null;
   period: RevenuePeriodPayload;
+  lifetime?: boolean;
   enabled: boolean;
   onClose: () => void;
+  children?: ReactNode;
 }) {
   const adID = ad?.ad_id ?? "";
   const detail = useRevenue<RevenueAdDetail>("ads/detail", { ...period, ad_id: adID }, () => getRevenueAdDetail({ ...period, ad_id: adID }), enabled && !!ad);
@@ -191,6 +197,7 @@ export default function RevenueAdDetailSheetOS({
   return (
     <SheetOS title={ad?.ad_name ?? ad?.ad_id ?? "Ad detail"} description={ad?.campaign ?? undefined} isOpen={!!ad} onClose={onClose} extraWide>
       <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto px-6 py-5">
+        {children}
         {detail.isLoading ? (
           <div className="flex flex-1 items-center justify-center py-20">
             <Loader2 size={20} className="animate-spin text-gray-400" aria-label="Loading ad detail" />
@@ -198,14 +205,14 @@ export default function RevenueAdDetailSheetOS({
         ) : detail.isError || !data || !ad ? (
           <RevenueErrorOS error={detail.error} onRetry={() => detail.refetch()} />
         ) : (
-          <AdDetailBody ad={ad} data={data} benchmarkCostPerSQL={benchmarkCostPerSQL} />
+          <AdDetailBody ad={ad} data={data} benchmarkCostPerSQL={benchmarkCostPerSQL} lifetime={lifetime} />
         )}
       </div>
     </SheetOS>
   );
 }
 
-function AdDetailBody({ ad, data, benchmarkCostPerSQL }: { ad: RevenueAd; data: RevenueAdDetail; benchmarkCostPerSQL: number | null }) {
+function AdDetailBody({ ad, data, benchmarkCostPerSQL, lifetime }: { ad: SheetAd; data: RevenueAdDetail; benchmarkCostPerSQL: number | null; lifetime: boolean }) {
   const profile = data.ad;
   const kind = profile.destination_kind;
   const previousLabel = revenuePeriodLabel(data.period.previous_start_date, data.period.previous_end_date);
@@ -218,7 +225,7 @@ function AdDetailBody({ ad, data, benchmarkCostPerSQL }: { ad: RevenueAd; data: 
         <AdThumbnailOS url={profile.thumbnail_url} size={96} />
         <div className="flex min-w-0 flex-1 flex-col gap-2">
           <div className="flex flex-wrap items-center gap-1.5">
-            <AdVerdictLabelOS verdict={ad.verdict} />
+            {ad.verdict && <AdVerdictLabelOS verdict={ad.verdict} />}
             {profile.status && <Label variant={profile.status === "ACTIVE" ? "hijau" : "gray"}>{titleCase(profile.status)}</Label>}
             <Label variant="gray">{kindLabels[kind]}</Label>
             {profile.creative_type && <Label variant="gray">{titleCase(profile.creative_type)}</Label>}
@@ -252,10 +259,12 @@ function AdDetailBody({ ad, data, benchmarkCostPerSQL }: { ad: RevenueAd; data: 
               </AppButton>
             )}
           </div>
-          <p className="text-xs text-gray-500 dark:text-zinc-400">
-            Cost per SQL <span className="font-semibold text-gray-800 dark:text-zinc-200">{money(data.current.cost_per_sql_idr)}</span> against the{" "}
-            <span className="font-semibold text-gray-800 dark:text-zinc-200">{money(benchmarkCostPerSQL)}</span> average of all ads with SQLs in this period.
-          </p>
+          {!lifetime && (
+            <p className="text-xs text-gray-500 dark:text-zinc-400">
+              Cost per SQL <span className="font-semibold text-gray-800 dark:text-zinc-200">{money(data.current.cost_per_sql_idr)}</span> against the{" "}
+              <span className="font-semibold text-gray-800 dark:text-zinc-200">{money(benchmarkCostPerSQL)}</span> average of all ads with SQLs in this period.
+            </p>
+          )}
         </div>
       </div>
 
@@ -271,7 +280,7 @@ function AdDetailBody({ ad, data, benchmarkCostPerSQL }: { ad: RevenueAd; data: 
       )}
 
       {metricGroups.map((group) => (
-        <Section key={group.title} title={group.title} description={`${group.description} Perubahan dibandingkan ${previousLabel}.`}>
+        <Section key={group.title} title={group.title} description={lifetime ? group.description : `${group.description} Perubahan dibandingkan ${previousLabel}.`}>
           <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
             {group.metrics
               .filter((metric) => !metric.shows || metric.shows(kind, data.current))
@@ -283,10 +292,10 @@ function AdDetailBody({ ad, data, benchmarkCostPerSQL }: { ad: RevenueAd; data: 
                     label={metric.label}
                     info={metric.info}
                     value={metric.format(current)}
-                    change={relativeChange(current, metric.value(data.previous))}
+                    change={lifetime ? undefined : relativeChange(current, metric.value(data.previous))}
                     changeLabel="previous period"
                     invertChange={metric.lowerIsBetter}
-                    lines={[<span key="previous">Previous: {metric.format(metric.value(data.previous))}</span>]}
+                    lines={lifetime ? [] : [<span key="previous">Previous: {metric.format(metric.value(data.previous))}</span>]}
                   />
                 );
               })}
