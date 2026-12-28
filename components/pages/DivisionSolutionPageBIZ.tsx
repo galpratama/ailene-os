@@ -1,5 +1,8 @@
 import "@/app/biz-solutions.css";
+import "@/app/biz-finance.css";
+import FinanceApproachBIZ from "@/components/static-sections/FinanceApproachBIZ";
 import AppButton from "@/components/buttons/AppButton";
+import FinanceTickerBIZ from "@/components/elements/FinanceTickerBIZ";
 import ShellV2BIZ from "@/components/elements/ShellV2BIZ";
 import SolutionFanBIZ from "@/components/elements/SolutionFanBIZ";
 import SolutionMockupBIZ from "@/components/elements/SolutionMockupBIZ";
@@ -23,6 +26,8 @@ import {
   solutionServiceSchema,
   type DivisionSolution,
 } from "@/lib/biz-solutions";
+import { hostGrotesk } from "@/lib/biz-fonts";
+import Image from "next/image";
 
 export default function DivisionSolutionPageBIZ({
   division: d,
@@ -39,8 +44,25 @@ export default function DivisionSolutionPageBIZ({
     ["Per divisi", "/specialist"],
     [d.short, path],
   ];
+  const finance = d.slug === "finance";
+  const fan = (
+    <SolutionFanBIZ
+      title={`Dari ${solutionInputs[d.slug].toLowerCase()} jadi ${d.acts.length} output`}
+      input={solutionInputs[d.slug]}
+      inputKind={solutionActivities[d.acts[0].id][0]}
+      items={d.acts.map((a) => ({
+        href: `#${a.id}`,
+        kind: solutionActivities[a.id][0],
+        label: a.name,
+      }))}
+      foot="Dipakai, dicek, lalu dilaporkan per kuartal di Rapor AI."
+    />
+  );
   return (
-    <ShellV2BIZ page="specialist">
+    <ShellV2BIZ
+      page="specialist"
+      className={finance ? `biz-theme-finance ${hostGrotesk.variable}` : ""}
+    >
       <div className="biz-solutions">
         <SolutionSchemaBIZ
           data={solutionSchema(
@@ -52,6 +74,7 @@ export default function DivisionSolutionPageBIZ({
           )}
         />
         <section className="hero liquid">
+          {finance && <div className="grain" aria-hidden="true" />}
           <div className="wrap">
             <SolutionCrumbsBIZ items={crumbs} />
             <div className="hero-grid">
@@ -82,25 +105,29 @@ export default function DivisionSolutionPageBIZ({
                   </AppButton>
                 </div>
               </div>
-              <SolutionFanBIZ
-                title={`Dari ${solutionInputs[d.slug].toLowerCase()} jadi ${d.acts.length} output`}
-                input={solutionInputs[d.slug]}
-                inputKind={solutionActivities[d.acts[0].id][0]}
-                items={d.acts.map((a) => ({
-                  href: `#${a.id}`,
-                  kind: solutionActivities[a.id][0],
-                  label: a.name,
-                }))}
-                foot="Dipakai, dicek, lalu dilaporkan per kuartal di Rapor AI."
-              />
+              {finance ? (
+                <Image
+                  className="hero-art"
+                  src="/biz/finance-hero-3d.webp"
+                  alt=""
+                  width={960}
+                  height={1168}
+                  preload
+                />
+              ) : (
+                fan
+              )}
             </div>
           </div>
         </section>
+        {finance && <FinanceTickerBIZ acts={d.acts} />}
         <section className="band tight !pt-0">
-          <div className="wrap">
+          <div className={`wrap ${finance ? "answer-split" : ""}`}>
             <SolutionAnswerBIZ>{d.answer}</SolutionAnswerBIZ>
+            {finance && <div className="glow-frame">{fan}</div>}
           </div>
         </section>
+        {finance && <FinanceApproachBIZ />}
         <section className="band alt" id="aktivitas" aria-labelledby="act-h">
           <div className="wrap">
             <div className="sec-head">

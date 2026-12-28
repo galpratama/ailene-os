@@ -1,0 +1,501 @@
+@layer components {
+  /* Near-black theme with grainy brand light, after nalarx.com. Finance page only. */
+  .biz-theme-finance {
+    color-scheme: dark;
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .9 0 0 0 -.25'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+    --surface: #1a1c1a;
+    --v2-forest: #f4f5ef;
+    --v2-forest-mid: #d9ddd5;
+    --v2-green: #62d8a0;
+    --v2-green-soft: #17291f;
+    --v2-leaf: #49d494;
+    --v2-lime: #49d494;
+    --v2-lime-ink: #06170f;
+    --v2-lime-wash: #18231c;
+    --v2-paper: #111311;
+    --v2-paper-2: #161816;
+    --v2-paper-3: #2a2d2a;
+    --v2-footer: #0c0e0c;
+    --v2-footer-rule: #2a2d2a;
+    --v2-hero-top: #111311;
+    --v2-rule: #2c302c;
+    --v2-ink: #f4f5ef;
+    --v2-ink-2: #bcc2ba;
+    --v2-ink-3: #949c93;
+    --v2-faded: #565c55;
+    --v2-on-forest: #111311;
+    --v2-amber: #f2b866;
+    --v2-amber-soft: #302412;
+    --v2-red: #ff9d92;
+    --v2-red-soft: #371b18;
+    --color-white: #1a1c1a;
+    --color-v2-lime-hover: #6be3ab;
+    --color-v2-muted-on-forest: #bcc2ba;
+    --color-v2-forest-line: #2c302c;
+    --color-v2-caption-on-forest: #a3aaa2;
+    --color-v2-hero-wash: #111311;
+    --color-v2-checked-ink: #8be3b8;
+    --color-v2-mockup-line: #4a514a;
+    --color-v2-mockup-leaf: #1f4a35;
+    --color-v2-mockup-olive: #d8f329;
+    --color-v2-mockup-selected: #2f7a55;
+    /* AppButton and the lead form still use the older biz-* tokens. */
+    --biz-forest: #06170f;
+    --biz-lime: #49d494;
+    --radius-xl: 999px;
+  }
+  .biz-theme-finance .biz-solutions {
+    --r: 10px;
+    --r-lg: 16px;
+  }
+  .biz-theme-finance .biz-solutions h3 {
+    font-weight: 600;
+  }
+  .biz-theme-finance .biz-solutions :is(h1, .sec-head h2, .cta h2),
+  .biz-theme-finance .trace-head h2 {
+    font-family: var(--font-host-grotesk), sans-serif;
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  .biz-theme-finance .biz-solutions h1 {
+    font-size: clamp(34px, 4.1vw, 56px);
+  }
+  .biz-theme-finance .biz-solutions .h1-pre {
+    font-family: var(--font-plus-jakarta), sans-serif;
+    font-weight: 600;
+  }
+
+  /* Cards that the shared stylesheet paints white. */
+  .biz-theme-finance
+    .biz-solutions
+    :is(
+      .tile,
+      .chips a,
+      .prog a,
+      .faq details,
+      .act2,
+      .before i,
+      .mk-deck .slide,
+      .mk-sheet .g,
+      .mk-check .cb:not(.on)
+    ) {
+    background: var(--surface);
+  }
+  .biz-theme-finance .biz-solutions .before i:nth-child(3) {
+    background: repeating-linear-gradient(
+      180deg,
+      var(--surface) 0 10px,
+      var(--v2-paper-3) 10px 13px
+    );
+  }
+  .biz-theme-finance .biz-solutions .before i {
+    border-color: var(--v2-faded);
+  }
+  .biz-theme-finance .biz-solutions .after {
+    background:
+      radial-gradient(
+        120% 90% at 50% 125%,
+        color-mix(in srgb, var(--v2-leaf) 26%, transparent),
+        transparent 70%
+      ),
+      var(--v2-paper);
+  }
+  .biz-theme-finance .biz-solutions .mk-chart .lg span {
+    color: var(--v2-lime-ink);
+  }
+  .biz-theme-finance .biz-solutions .tile::after {
+    background: linear-gradient(
+      115deg,
+      transparent 30%,
+      color-mix(in srgb, var(--v2-leaf) 12%, transparent) 48%,
+      transparent 66%
+    );
+  }
+
+  /* The hero gradient is the brand signature: Ailene greens with a hint of lime, as soft light on black. */
+  .biz-theme-finance .biz-solutions .liquid {
+    background: var(--v2-paper);
+  }
+  .biz-theme-finance .biz-solutions :is(.liquid, .cta)::before,
+  .biz-theme-finance .biz-solutions .liquid::after {
+    --v2-green: #2e7a36;
+    --v2-leaf: #71bb56;
+    --v2-lime: #d8f329;
+  }
+  .biz-theme-finance .biz-solutions .liquid::before {
+    width: min(1200px, 130vw);
+    background:
+      radial-gradient(
+        closest-side at 44% 46%,
+        color-mix(in srgb, var(--v2-green) 52%, transparent),
+        color-mix(in srgb, var(--v2-green) 20%, transparent) 55%,
+        transparent
+      ),
+      radial-gradient(
+        closest-side at 62% 58%,
+        color-mix(in srgb, var(--v2-leaf) 34%, transparent),
+        color-mix(in srgb, var(--v2-leaf) 12%, transparent) 55%,
+        transparent
+      ),
+      radial-gradient(
+        closest-side at 60% 36%,
+        color-mix(in srgb, var(--v2-lime) 13%, transparent),
+        transparent
+      );
+    filter: blur(48px);
+  }
+  .biz-theme-finance .biz-solutions .liquid::after {
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--v2-leaf) 20%, transparent),
+      color-mix(in srgb, var(--v2-green) 12%, transparent) 50%,
+      transparent
+    );
+    filter: blur(48px);
+  }
+  .biz-theme-finance .biz-solutions .grain {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--grain);
+    mix-blend-mode: overlay;
+    opacity: 0.4;
+    pointer-events: none;
+  }
+  .biz-theme-finance .biz-solutions .hero {
+    padding-bottom: 0;
+  }
+  .biz-theme-finance .biz-solutions .hero-grid {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: center;
+  }
+  .biz-theme-finance .biz-solutions .hero-grid > div {
+    padding-bottom: 72px;
+  }
+  .biz-theme-finance .biz-solutions .hero .who {
+    margin-top: 20px;
+  }
+  .biz-theme-finance .biz-solutions .hero-art {
+    align-self: end;
+    justify-self: center;
+    width: min(100%, 420px);
+    margin-top: -56px;
+    animation: hero-art-rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  @keyframes hero-art-rise {
+    from {
+      transform: translateY(56px);
+    }
+  }
+
+  .biz-theme-finance .ticker {
+    overflow: hidden;
+    padding: 16px 0;
+    border-block: 1px solid var(--v2-rule);
+    mask-image: linear-gradient(
+      90deg,
+      transparent,
+      black 8%,
+      black 92%,
+      transparent
+    );
+  }
+  .biz-theme-finance .ticker > div {
+    display: flex;
+    width: max-content;
+    animation: biz-marquee 60s linear infinite;
+  }
+  .biz-theme-finance .ticker:hover > div {
+    animation-play-state: paused;
+  }
+  .biz-theme-finance .ticker span {
+    display: flex;
+    flex: none;
+    gap: 10px;
+    padding-right: 10px;
+  }
+  .biz-theme-finance .ticker :is(b, i) {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 20px;
+    border: 1px solid var(--v2-rule);
+    border-radius: 999px;
+    font: 500 13px / 1 var(--font-geist-mono), ui-monospace, monospace;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--v2-ink-3);
+  }
+  .biz-theme-finance .ticker b {
+    border-color: color-mix(in srgb, var(--v2-leaf) 55%, transparent);
+    background: color-mix(in srgb, var(--v2-leaf) 10%, transparent);
+    color: var(--v2-ink);
+  }
+  .biz-theme-finance .ticker .gl {
+    width: 18px;
+    height: 18px;
+    color: var(--v2-leaf);
+  }
+
+  .biz-theme-finance .biz-solutions .ticker + .band {
+    padding-top: 72px !important;
+  }
+  .biz-theme-finance .biz-solutions .answer-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 48px;
+    align-items: center;
+  }
+  .biz-theme-finance .biz-solutions .answer-split .answer {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    gap: 16px;
+    padding: 0;
+    background: none;
+  }
+  .biz-theme-finance .biz-solutions .answer-split .answer > * {
+    grid-column: 1;
+  }
+  .biz-theme-finance .biz-solutions .answer h2 {
+    color: var(--v2-green);
+  }
+  .biz-theme-finance .glow-frame {
+    padding: 11px;
+    border-radius: 22px;
+    background:
+      var(--grain),
+      linear-gradient(
+        150deg,
+        #d8f329,
+        #71bb56 28%,
+        #2e7a36 52%,
+        #0f6b62 74%,
+        #49d494
+      );
+    background-blend-mode: overlay;
+    box-shadow: 0 30px 90px -30px
+      color-mix(in srgb, var(--v2-leaf) 45%, transparent);
+  }
+  .biz-theme-finance .biz-solutions .fan {
+    border: 4px solid #2f332f;
+    border-radius: 14px;
+    background: var(--surface);
+    box-shadow: none;
+  }
+  .biz-theme-finance .biz-solutions .fan .ui-head {
+    border-color: var(--v2-rule);
+  }
+  .biz-theme-finance .biz-solutions .fan .ui-foot {
+    border-top: 1px solid var(--v2-rule);
+    background: none;
+    color: var(--v2-green);
+  }
+  .biz-theme-finance .biz-solutions .fan-in {
+    border: 1px solid color-mix(in srgb, var(--v2-leaf) 60%, transparent);
+    background: var(--v2-green-soft);
+    color: var(--v2-ink);
+  }
+  .biz-theme-finance .biz-solutions .fan-out a {
+    border-color: var(--v2-rule);
+    background: #222522;
+  }
+  .biz-theme-finance .biz-solutions .fan-out a:is(:hover, :focus-visible) {
+    border-color: var(--v2-leaf);
+    background: var(--v2-green-soft);
+  }
+  @media (max-width: 900px) {
+    .biz-theme-finance .biz-solutions .hero-grid,
+    .biz-theme-finance .biz-solutions .answer-split {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .biz-theme-finance .biz-solutions .hero-grid > div {
+      padding-bottom: 0;
+    }
+    .biz-theme-finance .biz-solutions .hero-art {
+      width: min(100%, 300px);
+      margin-top: 0;
+    }
+  }
+
+  .biz-theme-finance .biz-solutions .cta {
+    --color-white: #fff;
+    --on-forest: #f4f5ef;
+    border: 1px solid var(--v2-rule);
+    background: #0c120d;
+  }
+  .biz-theme-finance .biz-solutions .cta p a {
+    color: var(--v2-leaf);
+  }
+
+  .biz-theme-finance .trace {
+    border-top: 1px solid var(--v2-rule);
+    padding: 96px 0;
+  }
+  .biz-theme-finance .trace-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: end;
+    margin-bottom: 48px;
+  }
+  .biz-theme-finance .trace-eyebrow {
+    margin-bottom: 24px;
+    font-size: 13px;
+    text-transform: uppercase;
+    color: var(--v2-green);
+  }
+  .biz-theme-finance .trace-head h2 {
+    max-width: 14em;
+    font-size: clamp(34px, 4.6vw, 56px);
+  }
+  .biz-theme-finance .trace-head > p {
+    max-width: 36ch;
+    justify-self: end;
+    color: var(--v2-ink-3);
+  }
+  .biz-theme-finance .trace-cards {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    overflow: hidden;
+    border: 1px solid var(--v2-rule);
+    border-radius: 16px;
+    background: var(--v2-rule);
+  }
+  .biz-theme-finance .trace-cards li {
+    --light: #2e9a6c;
+    display: flex;
+    flex-direction: column;
+    background: var(--v2-paper-2);
+  }
+  .biz-theme-finance .trace-cards li:nth-child(2) {
+    --light: #5fa83f;
+  }
+  .biz-theme-finance .trace-cards li:nth-child(3) {
+    --light: #b7d021;
+  }
+  .biz-theme-finance .trace-cards li > div {
+    padding: 28px 32px 36px;
+  }
+  .biz-theme-finance .trace-cards h3 {
+    margin-bottom: 14px;
+  }
+  .biz-theme-finance .trace-cards p {
+    font-size: 15px;
+    color: var(--v2-ink-3);
+  }
+  .biz-theme-finance .trace-cards svg {
+    display: block;
+    width: 100%;
+    aspect-ratio: 420 / 204;
+    color: var(--v2-forest);
+    background:
+      var(--grain),
+      radial-gradient(
+        75% 85% at 50% 118%,
+        color-mix(in srgb, var(--light) 62%, transparent),
+        transparent
+      ),
+      linear-gradient(
+          color-mix(in srgb, var(--v2-forest) 5%, transparent) 1px,
+          transparent 1px
+        )
+        0 0 / 100% 32px,
+      linear-gradient(
+          90deg,
+          color-mix(in srgb, var(--v2-forest) 5%, transparent) 1px,
+          transparent 1px
+        )
+        0 0 / 32px 100%,
+      var(--v2-paper);
+    background-blend-mode: overlay, normal, normal, normal, normal;
+  }
+  .biz-theme-finance .trace-cards svg svg {
+    width: auto;
+    background: none;
+    aspect-ratio: auto;
+  }
+  .biz-theme-finance .trace :is(.wire, .node, .sheet) {
+    stroke: color-mix(in srgb, var(--v2-forest) 34%, transparent);
+    stroke-width: 1;
+  }
+  .biz-theme-finance .trace :is(.node, .sheet) {
+    fill: var(--surface);
+  }
+  .biz-theme-finance .trace .hub {
+    fill: color-mix(in srgb, var(--v2-leaf) 28%, var(--v2-paper));
+    stroke: var(--v2-leaf);
+  }
+  .biz-theme-finance .trace .sweep {
+    fill: color-mix(in srgb, var(--v2-leaf) 18%, transparent);
+    transform-origin: 210px 102px;
+  }
+  .biz-theme-finance .trace .area {
+    fill: color-mix(in srgb, var(--v2-leaf) 14%, transparent);
+  }
+  .biz-theme-finance .trace .trend {
+    stroke: var(--v2-green);
+    stroke-width: 2;
+    stroke-dasharray: 1;
+  }
+  .biz-theme-finance .trace li:hover .sweep {
+    animation: trace-sweep 4s linear infinite;
+  }
+  .biz-theme-finance .trace li:hover .flow {
+    stroke: var(--v2-green);
+    stroke-dasharray: 5 5;
+    animation: trace-flow 0.7s linear infinite;
+  }
+  .biz-theme-finance .trace li:hover .trend {
+    animation: trace-draw 1.4s ease-out;
+  }
+  @keyframes trace-sweep {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes trace-flow {
+    to {
+      stroke-dashoffset: 10;
+    }
+  }
+  @keyframes trace-draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+  @media (max-width: 900px) {
+    .biz-theme-finance .trace {
+      padding: 60px 0;
+    }
+    .biz-theme-finance .trace-head {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+    .biz-theme-finance .trace-head > p {
+      justify-self: start;
+    }
+    .biz-theme-finance .trace-cards {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
+
+/* Outside the layer: these have to win over Tailwind utilities. */
+.biz-theme-finance #v2-book {
+  font-family: var(--font-host-grotesk), sans-serif;
+  font-weight: 300;
+}
+.biz-theme-finance header .bg-v2-forest {
+  border-radius: 999px;
+}
+.biz-theme-finance .bg-v2-lime {
+  color: var(--v2-lime-ink);
+}
