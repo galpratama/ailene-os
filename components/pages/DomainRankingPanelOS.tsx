@@ -4,7 +4,6 @@ import type { RankingSource, TrackedOptions } from "@/apis/domain-ranking";
 import AppButton from "@/components/buttons/AppButton";
 import AppInput from "@/components/fields/AppInput";
 import AppSelect from "@/components/fields/AppSelect";
-import PageHeaderOS from "@/components/navigations/PageHeaderOS";
 import RankingColumnHeaderOS from "@/components/navigations/RankingColumnHeaderOS";
 import DomainRankingSourcesPanelOS from "@/components/pages/DomainRankingSourcesPanelOS";
 import KeywordRankingsPanelOS from "@/components/pages/KeywordRankingsPanelOS";
@@ -31,7 +30,8 @@ function DomainLink({ domain }: { domain: string }) {
   );
 }
 
-export default function DomainRankingPageOS({ sessionToken }: { sessionToken: string }) {
+// The Domain ranking tab on the OS home; each domain's own page stays at /domain-ranking/<domain>.
+export default function DomainRankingPanelOS({ sessionToken }: { sessionToken: string }) {
   const router = useRouter();
   const [view, setView] = useState<View>("tracked");
   const [source, setSource] = useState<RankingSource>("radar");
@@ -90,9 +90,7 @@ export default function DomainRankingPageOS({ sessionToken }: { sessionToken: st
   }
 
   return (
-    <div className="flex flex-col gap-5 px-4 py-6 sm:px-8">
-      <PageHeaderOS title="Domain Ranking" description="Rank and compare the domains your team tracks." />
-
+    <div className="flex flex-col gap-5">
       <div className="rounded-2xl border border-line bg-card-bg p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>

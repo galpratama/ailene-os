@@ -152,11 +152,11 @@ import {
   getTrackingFunnel as getTrackingFunnelApi,
   getTrackingOverview as getTrackingOverviewApi,
   getTrackingSources as getTrackingSourcesApi,
-  getWarehouseAnalytics as getWarehouseAnalyticsApi,
+  getWarehouseFunnel as getWarehouseFunnelApi,
   getHomeExperiment as getHomeExperimentApi,
+  type AnalyticsPeriodPayload,
   type HomeExperimentPayload,
   type TrackingPeriodPayload,
-  type WarehouseAnalyticsPayload,
 } from "@/apis/analytics";
 import { loginWithGoogle as loginWithGoogleApi } from "@/apis/auth";
 import { listLmsDemoDaySubmissions as listLmsDemoDaySubmissionsApi, type LmsDemoDayFilters } from "@/apis/lms-demo-day";
@@ -273,19 +273,6 @@ import {
   type UpdateTrainerPayload,
 } from "@/apis/trainers";
 import { createTeam as createTeamApi, listTeams as listTeamsApi } from "@/apis/teams";
-import {
-  listTrendingKeywords as listTrendingKeywordsApi,
-  refreshTrendingKeywords as refreshTrendingKeywordsApi,
-  type ListTrendingKeywordsOptions,
-} from "@/apis/trending-keywords";
-import {
-  deleteSignal as deleteSignalApi,
-  generateLinkedInSignals as generateLinkedInSignalsApi,
-  listSignals as listSignalsApi,
-  updateSignal as updateSignalApi,
-  type ListSignalsOptions,
-  type UpdateSignalPayload,
-} from "@/apis/signals";
 import {
   approveOutreachLeads as approveOutreachLeadsApi,
   getOutreachLeadDetails as getOutreachLeadDetailsApi,
@@ -612,8 +599,8 @@ export async function getTrackingAileneReferrals(payload: TrackingPeriodPayload)
   return getTrackingAileneReferralsApi(payload);
 }
 
-export async function getWarehouseAnalytics(payload: WarehouseAnalyticsPayload) {
-  return getWarehouseAnalyticsApi(payload);
+export async function getWarehouseFunnel(payload: AnalyticsPeriodPayload) {
+  return getWarehouseFunnelApi(payload);
 }
 
 export async function getHomeExperiment(payload: HomeExperimentPayload) {
@@ -897,22 +884,6 @@ export async function deleteLmsMember(payload: {
   return deleteLmsMemberApi(payload);
 }
 
-export async function listTrendingKeywords(options: ListTrendingKeywordsOptions = {}) {
-  return listTrendingKeywordsApi(options);
-}
-
-export async function refreshTrendingKeywords() {
-  return refreshTrendingKeywordsApi();
-}
-
-export async function listSignals(options: ListSignalsOptions = {}) {
-  return listSignalsApi(options);
-}
-
-export async function generateLinkedInSignals() {
-  return generateLinkedInSignalsApi();
-}
-
 export async function listOutreachLeads(options: ListOutreachLeadsOptions = {}) {
   return listOutreachLeadsApi(options);
 }
@@ -931,14 +902,6 @@ export async function approveOutreachLeads(payload: { ids: number[]; with_note?:
 
 export async function rejectOutreachLeads(payload: { ids: number[]; reason?: string }) {
   return rejectOutreachLeadsApi(payload);
-}
-
-export async function updateSignal(payload: UpdateSignalPayload) {
-  return updateSignalApi(payload);
-}
-
-export async function deleteSignal(id: number) {
-  return deleteSignalApi(id);
 }
 
 // Public landing page: only a classified outcome crosses back, never the API's own wording.

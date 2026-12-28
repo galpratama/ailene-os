@@ -13,12 +13,6 @@ export type ReportPeriod = {
 
 export type AnalyticsPeriodPayload = { start_date: string; end_date: string };
 
-export type WarehouseAnalyticsPayload = AnalyticsPeriodPayload & {
-  host?: string;
-  channel?: string;
-  campaign_id?: string;
-};
-
 // --- Product sites (GA4 "Tracking") ---
 
 export type TrackingWebsiteId =
@@ -122,15 +116,6 @@ export async function getTrackingAileneReferrals(payload: TrackingPeriodPayload)
   return post<TrackingAileneReferrals>("tracking/ailene-referrals", payload);
 }
 
-export type WarehouseMetricSet = {
-  spend_idr: number;
-  total_leads: number;
-  cpl_idr: number | null;
-  sessions: number;
-  engaged_rate: number | null;
-  conversion_rate: number | null;
-};
-
 export type WarehouseFunnelStep = {
   lane: "paid" | "web" | "outcome";
   key: string;
@@ -139,170 +124,10 @@ export type WarehouseFunnelStep = {
   from_previous_rate: number | null;
 };
 
-export type WarehouseChannel = {
-  channel: string;
-  spend_idr: number;
-  sessions: number;
-  total_leads: number;
-  engaged_rate: number | null;
-  conversion_rate: number | null;
-  cpl_idr: number | null;
-};
+export type WarehouseFunnel = { period: ReportPeriod; funnel: WarehouseFunnelStep[] };
 
-export type WarehouseLandingPage = {
-  landing_page: string;
-  sessions: number;
-  users: number;
-  engaged_rate: number | null;
-  average_engagement_seconds: number | null;
-  key_events: number;
-  conversion_rate: number | null;
-  paid_share: number | null;
-  seo_clicks: number;
-  seo_average_position: number | null;
-  mobile_sessions: number;
-  desktop_sessions: number;
-  mobile_engaged_rate: number | null;
-  desktop_engaged_rate: number | null;
-  ad_spend_idr: number;
-};
-
-export type WarehouseAd = {
-  id: string;
-  name: string;
-  campaign_id: string;
-  campaign: string;
-  adset: string;
-  thumbnail_url: string | null;
-  headline: string | null;
-  call_to_action: string | null;
-  destination_url: string | null;
-  destination_kind: "instant_form" | "landing_page" | "unknown";
-  destination_path: string | null;
-  creative_type: string | null;
-  status: string | null;
-  spend_idr: number;
-  impressions: number;
-  frequency: number | null;
-  link_clicks: number;
-  landing_page_views: number;
-  meta_leads: number;
-  web_leads: number;
-  total_leads: number;
-  cpm_idr: number | null;
-  link_ctr: number | null;
-  hook_rate: number | null;
-  hold_rate: number | null;
-  landing_rate: number | null;
-  web_engaged_rate: number | null;
-  cpl_idr: number | null;
-  low_n_clicks: boolean;
-  low_n_leads: boolean;
-  quality_ranking: string | null;
-  engagement_ranking: string | null;
-  conversion_ranking: string | null;
-};
-
-export type WarehouseSEOMetrics = {
-  clicks: number;
-  impressions: number;
-  ctr: number | null;
-  average_position: number | null;
-};
-
-export type WarehouseAnalytics = {
-  period: ReportPeriod;
-  timezone: string;
-  currency: string;
-  generated_at: string;
-  filters: {
-    hosts: string[];
-    channels: string[];
-    campaigns: { id: string; name: string }[];
-  };
-  freshness: { source: string; last_date: string | null; loaded_at: string | null }[];
-  coverage: { dataset: string; first_date: string | null; last_date: string | null }[];
-  summary: {
-    current: WarehouseMetricSet;
-    previous: WarehouseMetricSet;
-    changes: { [K in keyof WarehouseMetricSet]: number | null };
-  };
-  daily: { date: string; spend_idr: number; total_leads: number; sessions: number; engaged_sessions: number }[];
-  channel_daily: { date: string; channel: string; spend_idr: number; sessions: number; total_leads: number }[];
-  funnel: WarehouseFunnelStep[];
-  channels: WarehouseChannel[];
-  landing_pages: WarehouseLandingPage[];
-  ads: WarehouseAd[];
-  ad_daily: {
-    ad_id: string;
-    date: string;
-    spend_idr: number;
-    impressions: number;
-    link_clicks: number;
-    frequency: number | null;
-    link_ctr: number | null;
-  }[];
-  meta_audience: {
-    breakdown: string;
-    segment_1: string;
-    segment_2: string | null;
-    spend_idr: number;
-    impressions: number;
-    link_clicks: number;
-    leads: number;
-    cpl_idr: number | null;
-  }[];
-  seo_summary: {
-    current: WarehouseSEOMetrics;
-    previous: WarehouseSEOMetrics;
-    changes: { [K in keyof WarehouseSEOMetrics]: number | null };
-  };
-  seo_branded: { segment: "branded" | "non_branded"; clicks: number; impressions: number }[];
-  seo_daily: { date: string; clicks: number; impressions: number; ctr: number | null; average_position: number | null }[];
-  seo_queries: {
-    query: string;
-    clicks: number;
-    impressions: number;
-    ctr: number | null;
-    average_position: number | null;
-    branded: boolean;
-    quick_win: boolean;
-  }[];
-  seo_pages: { page: string; clicks: number; impressions: number; ctr: number | null; average_position: number | null }[];
-  traffic_sources: {
-    channel: string;
-    source: string;
-    medium: string;
-    campaign: string;
-    sessions: number;
-    users: number;
-    engaged_rate: number | null;
-    leads: number;
-  }[];
-  web_audience: {
-    dimension: "device" | "region" | "visitor";
-    segment: string;
-    sessions: number;
-    engaged_rate: number | null;
-    key_events: number;
-  }[];
-  utm_issues: { issue: string; sessions: number }[];
-  pipeline_runs: {
-    run_id: string;
-    source: string;
-    status: string;
-    rows_upserted: number;
-    error: string | null;
-    window_start: string | null;
-    window_end: string | null;
-    started_at: string;
-    finished_at: string | null;
-  }[];
-  data_gaps: { code: string; message: string }[];
-};
-
-export async function getWarehouseAnalytics(payload: WarehouseAnalyticsPayload) {
-  return post<WarehouseAnalytics>("warehouse/dashboard", payload);
+export async function getWarehouseFunnel(payload: AnalyticsPeriodPayload) {
+  return post<WarehouseFunnel>("warehouse/dashboard", payload);
 }
 
 // --- Biz home A/B test (warehouse GA4 home_variant report) ---

@@ -13,7 +13,7 @@ import AdVerdictLabelOS from "@/components/labels/AdVerdictLabelOS";
 import RevenueAdDetailSheetOS from "@/components/modals/RevenueAdDetailSheetOS";
 import type { RevenueTabProps } from "@/components/pages/RevenueEngineOS";
 import RevenueGoogleAdsOS from "@/components/static-sections/RevenueGoogleAdsOS";
-import { useWarehouseAnalytics } from "@/hooks/useAnalyticsDashboard";
+import { useWarehouseFunnel } from "@/hooks/useAnalyticsDashboard";
 import { useRevenue } from "@/hooks/useRevenue";
 import { getRevenueAds, getRevenueLeadFlow, getRevenueSources, getRevenueWeeklySources } from "@/lib/actions";
 import { channelLabel, count, leadGroupColors, leadGroupLabels, leadGroups, leadGroupShortLabels, money, percent } from "@/lib/revenue";
@@ -40,7 +40,7 @@ export default function RevenueLeadGenPanelOS({ period, periodLabel, enabled }: 
   const flow = useRevenue<RevenueLeadFlow>("lead-flow", period, () => getRevenueLeadFlow(period), enabled);
   const ads = useRevenue<RevenueAds>("ads", period, () => getRevenueAds(period), enabled);
   const weekly = useRevenue<RevenueWeeklySources>("sources/weekly", period, () => getRevenueWeeklySources(period), enabled);
-  const warehouse = useWarehouseAnalytics(period, enabled, false);
+  const warehouse = useWarehouseFunnel(period, enabled);
   const [selectedAd, setSelectedAd] = useState<RevenueAd | null>(null);
 
   const groups = sources.data?.groups ?? [];

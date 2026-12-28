@@ -1,13 +1,13 @@
 "use client";
 
 import type {
+  AnalyticsPeriodPayload,
   TrackingAileneReferrals,
   TrackingFunnel,
   TrackingOverview,
   TrackingPeriodPayload,
   TrackingSources,
-  WarehouseAnalytics,
-  WarehouseAnalyticsPayload,
+  WarehouseFunnel,
 } from "@/apis/analytics";
 import type { ApiEnvelope } from "@/apis/api";
 import {
@@ -15,10 +15,10 @@ import {
   getTrackingFunnel,
   getTrackingOverview,
   getTrackingSources,
-  getWarehouseAnalytics,
+  getWarehouseFunnel,
 } from "@/lib/actions";
 import { requireApiData } from "@/lib/api-result";
-import { keepPreviousData, useQueries, useQuery, type UseQueryResult } from "@tanstack/react-query";
+import { useQueries, useQuery, type UseQueryResult } from "@tanstack/react-query";
 
 const STALE_TIME = 5 * 60 * 1000;
 
@@ -94,12 +94,11 @@ export function useAileneReferrals(payload: TrackingPeriodPayload, enabled: bool
   return { referrals, totalSessions: overview.data?.summary.current.sessions ?? null };
 }
 
-export function useWarehouseAnalytics(payload: WarehouseAnalyticsPayload, enabled: boolean, keepPrevious = true) {
-  return useQuery<WarehouseAnalytics>({
+export function useWarehouseFunnel(payload: AnalyticsPeriodPayload, enabled: boolean) {
+  return useQuery<WarehouseFunnel>({
     queryKey: ["analytics", "warehouse", payload],
-    queryFn: async () => requireApiData(await getWarehouseAnalytics(payload)),
+    queryFn: async () => requireApiData(await getWarehouseFunnel(payload)),
     enabled,
     staleTime: STALE_TIME,
-    placeholderData: keepPrevious ? keepPreviousData : undefined,
   });
 }

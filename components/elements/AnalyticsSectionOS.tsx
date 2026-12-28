@@ -3,12 +3,9 @@
 import AppButton from "@/components/buttons/AppButton";
 import AnalyticsDataTableOS, { toCsv, type AnalyticsColumn } from "@/components/elements/AnalyticsDataTableOS";
 import InfoTooltipOS from "@/components/elements/InfoTooltipOS";
-import { useOptionalAnalyticsView, type AnalyticsFilterKey } from "@/contexts/AnalyticsViewContext";
-import { coverageWarnings, dateLabel, datasetInfo, sourceNames, timestampLabel, type DatasetKey } from "@/lib/analytics-warehouse";
-import { BarChart3, Download, Info, Table2, TriangleAlert } from "lucide-react";
+import { dateLabel, timestampLabel } from "@/lib/analytics-warehouse";
+import { BarChart3, Download, Info, Table2 } from "lucide-react";
 import { useState, type ReactNode } from "react";
-
-const filterNames: Record<AnalyticsFilterKey, string> = { host: "Host", channel: "Channel", campaign: "Campaign" };
 
 type SectionTable<T> = {
   columns: AnalyticsColumn<T>[];
@@ -22,9 +19,7 @@ export default function AnalyticsSectionOS<T>({
   title,
   question,
   info,
-  datasets,
   source,
-  ignores = [],
   takeaway,
   controls,
   table,
@@ -35,9 +30,7 @@ export default function AnalyticsSectionOS<T>({
   title: string;
   question?: string;
   info: string;
-  datasets?: DatasetKey[];
-  source?: { label: string; updatedAt?: string; startDate: string; endDate: string };
-  ignores?: AnalyticsFilterKey[];
+  source: { label: string; updatedAt?: string; startDate: string; endDate: string };
   takeaway?: ReactNode;
   controls?: ReactNode;
   table?: SectionTable<T>;
@@ -45,16 +38,7 @@ export default function AnalyticsSectionOS<T>({
   className?: string;
   children: ReactNode;
 }) {
-  const viewContext = useOptionalAnalyticsView();
   const [view, setView] = useState<"chart" | "table">("chart");
-  if (!source && !viewContext) throw new Error("AnalyticsSectionOS requires a source or AnalyticsViewProvider");
-  const data = viewContext?.data;
-  const sources = [...new Set((datasets ?? []).map((dataset) => datasetInfo[dataset].source))];
-  const freshness = sources.map((source) => data?.freshness.find((entry) => entry.source === source));
-  const lastSync = source?.updatedAt ?? freshness.map((entry) => entry?.loaded_at).filter(Boolean).sort().at(-1);
-  const warnings = data ? coverageWarnings(data, datasets ?? []) : [];
-  const ignoredActive = ignores.filter((key) => viewContext?.activeFilters[key]).map((key) => filterNames[key]);
-  const period = source ? { start_date: source.startDate, end_date: source.endDate } : data!.period;
   const showTable = view === "table" && !!table;
 
   function exportCsv() {
@@ -62,7 +46,7 @@ export default function AnalyticsSectionOS<T>({
     const url = URL.createObjectURL(new Blob([`﻿${toCsv(table.columns, table.rows)}`], { type: "text/csv;charset=utf-8" }));
     const link = document.createElement("a");
     link.href = url;
-    link.download = `${table.filename}-${period.start_date}-to-${period.end_date}.csv`;
+    link.download = `${table.filename}-${source.startDate}-to-${source.endDate}.csv`;
     link.click();
     URL.revokeObjectURL(url);
   }
@@ -121,21 +105,9 @@ export default function AnalyticsSectionOS<T>({
 
       <footer className="flex flex-col gap-1 border-t border-line-soft px-5 py-2 text-xs text-gray-500 dark:text-zinc-400">
         <div className="flex flex-wrap gap-x-3 gap-y-0.5">
-          {source && <span>{source.label} · {dateLabel(source.startDate)} – {dateLabel(source.endDate)} (Asia/Jakarta)</span>}
-          {sources.map((source, index) => (
-            <span key={source}>
-              {sourceNames[source] ?? source} through <span className="font-medium text-gray-700 dark:text-zinc-300">{dateLabel(freshness[index]?.last_date)}</span>
-            </span>
-          ))}
-          <span>Last sync <span className="font-medium text-gray-700 dark:text-zinc-300">{timestampLabel(lastSync)}</span></span>
-          {ignoredActive.length > 0 && <span>{ignoredActive.join(" and ")} filter not applied here</span>}
+          <span>{source.label} · {dateLabel(source.startDate)} – {dateLabel(source.endDate)} (Asia/Jakarta)</span>
+          <span>Last sync <span className="font-medium text-gray-700 dark:text-zinc-300">{timestampLabel(source.updatedAt)}</span></span>
         </div>
-        {warnings.map((warning) => (
-          <p key={warning} className="flex items-start gap-1.5" style={{ color: "var(--label-kuning)" }}>
-            <TriangleAlert size={12} className="mt-0.5 shrink-0" aria-hidden="true" />
-            <span>{warning}</span>
-          </p>
-        ))}
       </footer>
     </section>
   );

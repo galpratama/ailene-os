@@ -3,6 +3,7 @@
 import type { RevenuePeriodPayload } from "@/apis/revenue";
 import AppButton from "@/components/buttons/AppButton";
 import RevenueDateRangeOS from "@/components/fields/RevenueDateRangeOS";
+import DomainRankingPanelOS from "@/components/pages/DomainRankingPanelOS";
 import RevenueAfterSalePanelOS from "@/components/pages/RevenueAfterSalePanelOS";
 import RevenueBDRPanelOS from "@/components/pages/RevenueBDRPanelOS";
 import RevenueDataHealthPanelOS from "@/components/pages/RevenueDataHealthPanelOS";
@@ -17,7 +18,7 @@ import RevenueTeamTasksPanelOS from "@/components/pages/RevenueTeamTasksPanelOS"
 import RevenueWeeklyTrendPanelOS from "@/components/pages/RevenueWeeklyTrendPanelOS";
 import { revenuePeriodLabel, revenuePresetRange, revenueRangeError } from "@/lib/revenue";
 import { useIsFetching, useQueryClient } from "@tanstack/react-query";
-import { Banknote, CalendarRange, Database, FlaskConical, Handshake, LayoutDashboard, ListChecks, Megaphone, PhoneCall, RefreshCw, Route, Sparkles, Table2, type LucideIcon } from "lucide-react";
+import { Banknote, CalendarRange, Database, FlaskConical, Globe2, Handshake, LayoutDashboard, ListChecks, Megaphone, PhoneCall, RefreshCw, Route, Sparkles, Table2, type LucideIcon } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 
@@ -35,6 +36,7 @@ const tabs: { key: string; label: string; icon: LucideIcon }[] = [
   { key: "pivot", label: "Pivot", icon: Table2 },
   { key: "tasks", label: "Team tasks", icon: ListChecks },
   { key: "ab-home", label: "A/B home", icon: FlaskConical },
+  { key: "domain-ranking", label: "Domain ranking", icon: Globe2 },
   { key: "health", label: "Data health", icon: Database },
 ];
 
@@ -52,7 +54,7 @@ export default function RevenueEngineOS({ sessionToken, today }: { sessionToken:
   });
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const queryClient = useQueryClient();
-  const isFetching = useIsFetching({ queryKey: ["revenue"] }) + useIsFetching({ queryKey: ["analytics", "warehouse"] }) > 0;
+  const isFetching = useIsFetching({ queryKey: ["revenue"] }) + useIsFetching({ queryKey: ["analytics", "warehouse"] }) + useIsFetching({ queryKey: ["domain-ranking"] }) > 0;
   const props: RevenueTabProps = { period, periodLabel: revenuePeriodLabel(period.start_date, period.end_date), enabled: !!sessionToken };
 
   useEffect(() => {
@@ -86,7 +88,8 @@ export default function RevenueEngineOS({ sessionToken, today }: { sessionToken:
           </p>
         </div>
         <div className="flex w-full flex-wrap items-end gap-2 xl:w-auto">
-          <RevenueDateRangeOS key={`${period.start_date}:${period.end_date}`} period={period} today={today} onChange={setPeriod} />
+          {/* Domain ranking shows each source's latest list, so the period does not apply there. */}
+          {tab !== "domain-ranking" && <RevenueDateRangeOS key={`${period.start_date}:${period.end_date}`} period={period} today={today} onChange={setPeriod} />}
           <AppButton
             type="button"
             variant="outline"
@@ -97,6 +100,7 @@ export default function RevenueEngineOS({ sessionToken, today }: { sessionToken:
             onClick={() => {
               void queryClient.refetchQueries({ queryKey: ["revenue"], type: "active" });
               void queryClient.refetchQueries({ queryKey: ["analytics", "warehouse"], type: "active" });
+              void queryClient.refetchQueries({ queryKey: ["domain-ranking"], type: "active" });
             }}
           >
             <RefreshCw size={14} aria-hidden="true" className={isFetching ? "animate-spin motion-reduce:animate-none" : ""} />
@@ -146,6 +150,7 @@ export default function RevenueEngineOS({ sessionToken, today }: { sessionToken:
         {tab === "pivot" && <RevenuePivotPanelOS {...props} />}
         {tab === "tasks" && <RevenueTeamTasksPanelOS {...props} />}
         {tab === "ab-home" && <RevenueHomeExperimentPanelOS {...props} />}
+        {tab === "domain-ranking" && <DomainRankingPanelOS sessionToken={sessionToken} />}
         {tab === "health" && <RevenueDataHealthPanelOS {...props} />}
       </div>
     </section>
