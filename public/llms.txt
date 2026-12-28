@@ -2,46 +2,55 @@
 
 > Ailene menjalankan AI adoption training untuk organisasi di Indonesia. Fokusnya bukan berhenti di workshop: tim dibawa dari pelatihan menuju adopsi AI yang terlihat, terukur, dan berlanjut di pekerjaan sehari-hari.
 
-Ailene runs AI adoption training for organizations in Indonesia. Programs combine instructor-led workshops per division, an LMS that tracks adoption progress, and a Demo Day where teams present their own solutions to leadership. Content is delivered in Bahasa Indonesia and English.
+Ailene runs AI adoption training for organizations in Indonesia. Programs range from 1-day and 2-day workshops to a 10-week Transformation Sprint with a company LMS, a Demo Day in front of the board, and a per-division AI report (Rapor AI).
 
 - Situs: https://biz.ailene.id
+- Instagram: https://www.instagram.com/ailene.business/
 - Kontak / diskusi kebutuhan tim: https://wa.me/6281299579777
-- Peserta minimum: 15 orang per program
-- Cakupan: Indonesia, onsite dan hybrid
+- Peserta minimum: 15 peserta per kohort
+- Cakupan: Indonesia, tatap muka dan hybrid
 
-## Program
+## Layanan
 
-Empat jalur, semuanya quote-based (harga per engagement, bukan per kursi publik):
+- **Consult** — 2 minggu untuk menemukan di mana AI paling cepat memberi hasil. Output: Ailene Score (indeks kesiapan AI), use case teratas berdasarkan ROI, kebijakan penggunaan AI (UU PDP), roadmap 12 bulan.
+- **Train** — dari Komisaris sampai tim, pada pekerjaan nyata: Komisaris 2 jam, Direksi setengah hari, Manajer 1 hari, tim dengan jalur per peran.
+- **Automate** — use case yang terbukti hemat waktu dibangun di sistem perusahaan, dengan manusia tetap memegang keputusan.
+- **Prove** — Rapor AI setiap kuartal per divisi: skor kompetensi karyawan, use case terverifikasi, dan jam dihemat.
 
-- **Paket Foundation** — 1 hari, full offline. Untuk tim yang baru mulai memakai AI. Output: prompt library starter, workflow examples, use-case shortlist.
-- **Paket Acceleration** — 2 hari, hybrid. Untuk tim yang ingin menerapkan workflow sesuai fungsi. Output: use-case map, prompt library per role, implementation action plan.
-- **Paket Transformation** — 13 minggu, hybrid + Demo Day. Untuk organisasi yang siap menjalankan use case prioritas. Output: workflow map, SOP, champion plan, 30-day roadmap, Demo Day. Ini jalur yang paling sering direkomendasikan.
-- **Custom Track** — durasi dan format disesuaikan. Untuk kebutuhan lintas fungsi atau track khusus developer/engineering.
+## Program training
 
-## Kurikulum
+Harga tidak dipublikasikan; semua program dihitung per engagement.
 
-Enam modul yang dipakai lintas program:
+- **Workshop 1 hari** — tatap muka. Untuk tim yang baru mulai dan perlu menyamakan dasar AI. Output: kumpulan prompt siap pakai dan daftar ide AI untuk pekerjaan tim.
+- **Workshop 2 hari** — hybrid. Untuk tim yang ingin AI masuk ke workflow harian divisinya. Output: peta use case, prompt per peran, dan rencana tindak lanjut.
+- **Transformation Sprint** — 10 minggu, hybrid. Program yang direkomendasikan untuk perusahaan yang butuh perubahan cara kerja dan angka untuk Direksi. Termasuk LMS dengan logo perusahaan, assessment di awal dan di minggu 10, delapan lab, satu champion untuk setiap 15 peserta, dan Demo Day. Output: use case terverifikasi, jam dihemat per divisi, dan Rapor AI pertama.
 
-1. **AI Baseline & Safe Use** — cara kerja AI, batas penggunaan, keamanan data. Hasil: baseline & guardrails tim.
-2. **Prompting & Context** — struktur prompt yang bisa diulang, konteks dan contoh yang relevan. Hasil: prompt starter kit.
-3. **Workflow Design** — memetakan pekerjaan berulang dan memilih yang layak dibantu AI. Hasil: workflow map & use-case shortlist.
-4. **Role-based Lab** — praktik pada contoh kerja nyata tiap fungsi. Hasil: contoh workflow per divisi.
-5. **Quality & Review** — checklist review output, menjaga judgment manusia. Hasil: quality checklist & review standard.
-6. **Adoption Plan** — owner, ritme follow-up, langkah 30 hari. Hasil: adoption plan 30 hari.
+Jadwal Transformation Sprint: minggu 1–2 mengukur kondisi awal dan menyepakati target; minggu 3–9 praktik di pekerjaan nyata lewat delapan lab; minggu 10 Demo Day.
 
-Tools yang dipakai dalam latihan: ChatGPT, Gemini, Claude, Perplexity, GitHub Copilot, Cursor, Notion AI, Zapier.
+## Metode dan keamanan data
+
+- Setiap karyawan dinilai dengan CFTE AI Proficiency Framework; hasil diukur di empat level Kirkpatrick.
+- Latihan memakai AI yang sudah dibayar perusahaan (Copilot, Gemini, ChatGPT, atau Claude) di akun dan tenant perusahaan. Ailene tidak menjual lisensi tools AI.
+- Data latihan disamarkan. NDA dan DPA ditandatangani sebelum hari pertama, dan kebijakan penggunaan AI disusun selaras UU PDP.
+- Peserta tidak perlu bisa coding.
 
 ## Trainer
 
 - **Galih Pratama** — Lead Trainer. 10+ tahun product engineering; fokus AI workflow, prompting, vibe coding, agents.
-- **Raymond Chin** — Strategy & Leadership. Founder Sevenpreneur; membawakan AI strategy, business urgency, market framing, executive alignment.
+- **Adythia Pratama** — AI for Marketing & Growth.
+- **Raymond Chin** — Strategy & Leadership. Founder Sevenpreneur.
 
 ## Halaman
 
-- [Beranda](https://biz.ailene.id/): program, kurikulum, trainer, FAQ, dan form diskusi kebutuhan tim.
-- [Program formats](https://biz.ailene.id/#programs): perbandingan keempat jalur program.
-- [Kurikulum](https://biz.ailene.id/#curriculum): rincian enam modul.
-- [How we work](https://biz.ailene.id/#how-we-work): pendekatan dari training ke adopsi.
+- [Beranda](https://biz.ailene.id/): layanan, program, trainer, FAQ, dan form diskusi kebutuhan tim.
+- [Perbandingan program](https://biz.ailene.id/#program): Workshop 1 hari, Workshop 2 hari, dan Transformation Sprint.
+- [Transformation Sprint](https://biz.ailene.id/sprint): jadwal 10 minggu, output, dan FAQ.
+- [LMS perusahaan](https://biz.ailene.id/lms): level, XP, use case terverifikasi, dan tampilan Direksi untuk melacak adopsi AI.
+- [Demo Rapor AI](https://biz.ailene.id/rapor-ai): demo interaktif dengan data sintetis.
+- [Framework](https://biz.ailene.id/framework): peta kemampuan CFTE dan evaluasi Kirkpatrick.
+- [Keamanan data](https://biz.ailene.id/governance): UU PDP, tenant perusahaan, penyamaran data, NDA dan DPA.
+- [Knowledge Center](https://biz.ailene.id/knowledge-center): prompt AI dan file SKILL.md untuk Claude dalam bahasa Indonesia.
+- [Artikel](https://biz.ailene.id/articles): panduan memakai AI di pekerjaan sehari-hari.
 - [FAQ](https://biz.ailene.id/#faq): pertanyaan yang paling sering muncul sebelum program dimulai.
 - [Jadi trainer](https://biz.ailene.id/join-trainer): pendaftaran trainer pool.
 
@@ -53,7 +62,7 @@ Tools yang dipakai dalam latihan: ChatGPT, Gemini, Claude, Perplexity, GitHub Co
 
 ## Solusi per divisi dan industri
 
-Ailene menyediakan konsultasi AI, training corporate per divisi, dan otomasi alur kerja. Latihan memakai tools yang sudah dipakai perusahaan; Ailene tidak menjual lisensi tools AI.
+Ailene menyediakan konsultasi AI, training corporate per divisi, dan otomasi alur kerja.
 
 - [Semua divisi](https://biz.ailene.id/specialist)
 - [Executive & Leadership](https://biz.ailene.id/specialist/executive): Cara direksi dan kepala unit memakai AI untuk briefing, analisis skenario, memilih use case, dan menyusun kebijakan AI. Lengkap dengan output dan cara mengeceknya.
@@ -74,3 +83,4 @@ Ailene menyediakan konsultasi AI, training corporate per divisi, dan otomasi alu
 ## Studi kasus
 
 - [Studi kasus perusahaan](https://biz.ailene.id/studi-kasus)
+- [Hutama Karya](https://biz.ailene.id/studi-kasus/hutama-karya)

@@ -1,5 +1,5 @@
 import { programFormats, v2Faqs } from "@/lib/biz-programs-v2";
-import { SITE_URL, WHATSAPP_URL, siteProfile } from "@/lib/site";
+import { BUSINESS_INSTAGRAM_URL, SITE_URL, WHATSAPP_URL, siteProfile } from "@/lib/site";
 
 const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
@@ -14,6 +14,7 @@ export function organizationSchema() {
     image: siteProfile.ogImage,
     description: siteProfile.description,
     telephone: siteProfile.phone,
+    sameAs: [BUSINESS_INSTAGRAM_URL],
     areaServed: siteProfile.areaServed,
     knowsLanguage: ["id", "en"],
     contactPoint: {
