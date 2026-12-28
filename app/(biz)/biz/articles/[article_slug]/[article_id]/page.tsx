@@ -2,7 +2,7 @@ import { getPublishedArticle, listPublishedArticles } from "@/apis/articles";
 import { listPublishedKnowledgeItems } from "@/apis/knowledge";
 import ArticleDetailsPageBIZ from "@/components/pages/ArticleDetailsPageBIZ";
 import JsonLd from "@/components/seo/JsonLd";
-import { articlePath } from "@/lib/article";
+import { articlePath, articleTopic, pickRelated } from "@/lib/article";
 import { attributionQueryString } from "@/lib/attribution";
 import { siteProfile } from "@/lib/site";
 import { isSuccessStatus } from "@/lib/status_code";
@@ -71,11 +71,17 @@ export default async function Page({ params, searchParams }: ArticlePageProps) {
     permanentRedirect(`${articlePath(article.slug_url, article.id)}${attributionQueryString(query)}`);
   }
 
-  const [related, knowledge] = await Promise.all([
-    listPublishedArticles({ page: 1, page_size: 4 }),
+  const topic = articleTopic(article.title);
+  const [sameTopic, sameCategory, knowledge] = await Promise.all([
+    topic ? listPublishedArticles({ keyword: topic, page: 1, page_size: 50 }) : null,
+    listPublishedArticles({ category_id: article.category.id, page: 1, page_size: 50 }),
     listPublishedKnowledgeItems({ article_id: article.id, page: 1, page_size: 3 }),
   ]);
-  const others = (related.data?.list ?? []).filter((item) => item.id !== article.id).slice(0, 3);
+  // The API matches substrings ("rag" inside "program"), so the topic is checked again here.
+  const topicPool = (sameTopic?.data?.list ?? []).filter((item) => articleTopic(item.title) === topic);
+  const related = pickRelated(topicPool, article.id, 3);
+  const fill = pickRelated(sameCategory.data?.list ?? [], article.id, 6);
+  const others = [...related, ...fill.filter((item) => !related.some((picked) => picked.id === item.id))].slice(0, 3);
 
   return (
     <>

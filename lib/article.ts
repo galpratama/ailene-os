@@ -49,6 +49,25 @@ export function slugify(text: string) {
     .replace(/^-+|-+$/g, "");
 }
 
+// Products first, broad words last: the first match wins.
+const ARTICLE_TOPICS = [
+  "claude", "chatgpt", "gemini", "copilot", "cursor", "mcp", "rag", "halusinasi", "keamanan",
+  "marketing", "sales", "riset", "workflow", "otomasi", "coding", "agent", "llm", "prompt", "data",
+];
+
+export function articleTopic(title: string) {
+  return ARTICLE_TOPICS.find((topic) => new RegExp(`\\b${topic}\\b`, "i").test(title));
+}
+
+// Each id starts at a different point, so internal links spread across the pool.
+export function pickRelated<T extends { id: number }>(pool: T[], id: number, count: number) {
+  const others = pool.filter((item) => item.id !== id);
+  return Array.from(
+    { length: Math.min(count, others.length) },
+    (_, index) => others[(id + index) % others.length]
+  );
+}
+
 // The id is what identifies an article; the slug is cosmetic and gets corrected by a redirect.
 export function articlePath(slug: string, id: number) {
   return `/articles/${slug}/${id}`;

@@ -5,23 +5,29 @@ import { BIZ_ARTICLE_PAGE_SIZE } from "@/lib/article";
 import { articlesIndexGraph } from "@/lib/structured-data";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "Artikel — Insight AI untuk Tim Kerja",
-  description:
-    "Artikel dan panduan praktis Ailene tentang memakai AI di pekerjaan sehari-hari, prompt engineering, dan adopsi AI di organisasi.",
-  alternates: { canonical: "/articles" },
-  openGraph: {
-    url: "/articles",
-    title: "Artikel Ailene",
-    description: "Panduan praktis memakai AI di pekerjaan sehari-hari.",
-  },
-};
-
-export default async function Page({
-  searchParams,
-}: {
+interface ArticlesPageProps {
   searchParams: Promise<{ category?: string; page?: string }>;
-}) {
+}
+
+export async function generateMetadata({ searchParams }: ArticlesPageProps): Promise<Metadata> {
+  const params = await searchParams;
+  const filtered = Boolean(Number(params.category)) || Number(params.page) > 1;
+
+  return {
+    title: "Artikel — Insight AI untuk Tim Kerja",
+    description:
+      "Artikel dan panduan praktis Ailene tentang memakai AI di pekerjaan sehari-hari, prompt engineering, dan adopsi AI di organisasi.",
+    // Filtered views stay out of the index; a canonical on them would contradict the noindex.
+    ...(filtered ? { robots: { index: false, follow: true } } : { alternates: { canonical: "/articles" } }),
+    openGraph: {
+      url: "/articles",
+      title: "Artikel Ailene",
+      description: "Panduan praktis memakai AI di pekerjaan sehari-hari.",
+    },
+  };
+}
+
+export default async function Page({ searchParams }: ArticlesPageProps) {
   const params = await searchParams;
   const categoryId = Number(params.category) || null;
   const page = Math.max(Number(params.page) || 1, 1);

@@ -1,3 +1,4 @@
+import { listPublishedArticles } from "@/apis/articles";
 import {
   CASE_STUDY_PUBLISHED,
   HUTAMA_KARYA_CASE_PATH,
@@ -9,15 +10,20 @@ import {
   SOLUTIONS_UPDATED_ISO,
 } from "@/lib/biz-solutions";
 
-const CONTENT_UPDATED_AT = new Date("2026-09-28");
+const ARTICLES_PAGE_UPDATED_AT = new Date("2026-11-27");
+
+// /articles takes its date from the newest article, so it cannot be a build-time snapshot.
+export const dynamic = "force-dynamic";
 
 // Stable public pages; dynamic article URLs belong in the dedicated articles sitemap.
-export function GET() {
+export async function GET() {
+  const latest = (await listPublishedArticles({ page: 1, page_size: 1 })).data?.list[0];
+
   return urlsetResponse([
-    { path: "/", lastModified: CONTENT_UPDATED_AT },
-    { path: "/articles", lastModified: CONTENT_UPDATED_AT },
+    { path: "/", lastModified: new Date("2026-12-23") },
+    { path: "/articles", lastModified: latest?.published_at ?? ARTICLES_PAGE_UPDATED_AT },
     { path: "/knowledge-center", lastModified: new Date("2026-12-23") },
-    { path: "/join-trainer", lastModified: CONTENT_UPDATED_AT },
+    { path: "/join-trainer", lastModified: new Date("2026-12-26") },
     { path: "/framework", lastModified: new Date("2026-11-06") },
     { path: "/specialist", lastModified: new Date(SOLUTIONS_UPDATED_ISO) },
     ...solutionDivisions.map((d) => ({
