@@ -27,7 +27,7 @@ export default function CreativeLibraryCardOS({
   const typical = (value: number | null | undefined, digits: number) => (value === null || value === undefined ? undefined : `typical ${percent(value, digits)}`);
   const metrics: Metric[] = [
     { label: "Spend", value: money(creative.spend_idr) },
-    { label: creativeResultLabels[benchmark?.result ?? "lead"].short, value: count(creative.results) },
+    creative.rating === "other_goal" ? { label: "Impressions", value: count(creative.impressions) } : { label: creativeResultLabels[benchmark?.result ?? "lead"].short, value: count(creative.results) },
     { label: "SQL in OS", value: count(creativeSqls(creative)) },
     { label: "Link CTR", value: percent(creative.link_ctr, 1), typical: typical(benchmark?.link_ctr, 1) },
     ...(creative.format === "video"

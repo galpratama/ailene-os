@@ -23,7 +23,7 @@ import { LayoutGrid, Search, Table2 } from "lucide-react";
 import { useState } from "react";
 
 const ratingRules =
-  "Good: biaya per hasil maksimal 0,75x iklan pada umumnya (median). Weak: mulai 1,5x, atau tidak menghasilkan sama sekali. Average: di antaranya. Too early: datanya belum cukup untuk dinilai. Iklan form dinilai dari biaya per lead, iklan traffic dari biaya per landing page view.";
+  "Good: biaya per hasil maksimal 0,75x iklan pada umumnya (median). Weak: mulai 1,5x, atau tidak menghasilkan sama sekali. Average: di antaranya. Too early: datanya belum cukup untuk dinilai. Other goal: iklan ke Instagram atau WhatsApp, tidak dibandingkan. Iklan form dinilai dari biaya per lead, iklan traffic dari biaya per landing page view.";
 
 const formatOptions = [
   { value: "", label: "All formats" },
@@ -142,7 +142,7 @@ export default function CreativesPageOS({ sessionToken, today }: { sessionToken:
         </div>
       ) : (
         <>
-          <div role="group" aria-label="Filter by rating" className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
+          <div role="group" aria-label="Filter by rating" className="grid grid-cols-2 gap-3 sm:grid-cols-4 xl:grid-cols-7">
             {tiles.map((tile) => {
               const active = rating === tile.key;
               return (

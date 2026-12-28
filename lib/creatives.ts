@@ -1,13 +1,14 @@
 import type { CreativeBenchmark, CreativeRating, CreativeResult, CreativeSlide, GtmCreative, LibraryCreative, RevenuePeriodPayload } from "@/apis/revenue";
 import { count, money, shiftDate, shortDate } from "@/lib/revenue";
 
-export const creativeRatings: CreativeRating[] = ["good", "average", "weak", "too_early", "no_data"];
+export const creativeRatings: CreativeRating[] = ["good", "average", "weak", "too_early", "other_goal", "no_data"];
 
 export const creativeRatingLabels: Record<CreativeRating, string> = {
   good: "Good",
   average: "Average",
   weak: "Weak",
   too_early: "Too early",
+  other_goal: "Other goal",
   no_data: "No data",
 };
 
@@ -56,6 +57,7 @@ export function creativeCost(value: number | null) {
 // The sentence behind a rating, in the same numbers the API judged by.
 export function creativeRatingReason(creative: LibraryCreative, benchmark: CreativeBenchmark | undefined, coverageStart: string | null) {
   if (creative.rating === "no_data") return `No delivery in the warehouse${coverageStart ? `, which starts on ${shortDate(coverageStart)}` : ""}.`;
+  if (creative.rating === "other_goal") return "Sends people to Instagram or WhatsApp instead of the website, so it is not compared with other ads.";
   const typical = benchmark?.cost_per_result_idr;
   if (!benchmark || !typical) return "Not enough similar ads to compare with yet.";
   const names = creativeResultLabels[benchmark.result];

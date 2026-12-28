@@ -391,7 +391,7 @@ export type RevenueGtmCreatives = {
   data_gaps: RevenueGap[];
 };
 
-export type CreativeRating = "good" | "average" | "weak" | "too_early" | "no_data";
+export type CreativeRating = "good" | "average" | "weak" | "too_early" | "other_goal" | "no_data";
 export type CreativeResult = "lead" | "landing_page_view";
 
 export type CreativeSlide = { image_url: string | null; video_file_url: string | null };

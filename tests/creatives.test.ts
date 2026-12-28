@@ -17,6 +17,7 @@ test("explains each rating in the figures it was judged by", () => {
   assert.equal(reason({ cost_per_result_idr: 10_300 }, form), "Rp10.3rb per lead, in line with the typical Rp10rb.");
   assert.equal(reason({ rating: "weak", results: 0, cost_per_result_idr: null }, form), "Spent Rp100rb without a single lead; a typical ad would have brought in about 10.");
   assert.equal(reason({ rating: "too_early", results: 1, spend_idr: 9_000 }, form), "1 lead from Rp9rb so far, too little to judge.");
+  assert.match(reason({ rating: "other_goal", results: 0, cost_per_result_idr: null }, traffic), /Instagram or WhatsApp/);
   assert.equal(reason({ rating: "no_data" }, form), "No delivery in the warehouse, which starts on 5 Oct.");
   assert.equal(reason({ rating: "too_early" }, undefined), "Not enough similar ads to compare with yet.");
 });
