@@ -135,9 +135,9 @@ export default function CreativesPageOS({ sessionToken, today }: { sessionToken:
       {query.isError ? (
         <RevenueErrorOS error={query.error} onRetry={() => query.refetch()} />
       ) : !data ? (
-        <div aria-busy="true" aria-label="Loading creatives" className="grid grid-cols-1 gap-4 md:grid-cols-2 2xl:grid-cols-3">
+        <div aria-busy="true" aria-label="Loading creatives" className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
           {Array.from({ length: 6 }, (_, index) => (
-            <div key={index} className="h-72 animate-pulse rounded-xl bg-line-soft/60 motion-reduce:animate-none" />
+            <div key={index} className="h-120 animate-pulse rounded-xl bg-line-soft/60 motion-reduce:animate-none" />
           ))}
         </div>
       ) : (
@@ -207,7 +207,7 @@ export default function CreativesPageOS({ sessionToken, today }: { sessionToken:
               <AnalyticsDataTableOS columns={tableColumns} rows={shown} rowKey={(row) => row.ad_id} />
             </div>
           ) : (
-            <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 2xl:grid-cols-3">
+            <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
               {shown.map((creative) => (
                 <CreativeLibraryCardOS key={creative.ad_id} creative={creative} benchmark={benchmarkOf(creative)} coverageStart={data.coverage_start} onOpen={() => setSelected(creative)} />
               ))}
