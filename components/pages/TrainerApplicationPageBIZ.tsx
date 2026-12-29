@@ -5,7 +5,7 @@ import AppInput from "@/components/fields/AppInput";
 import AppNumberInput from "@/components/fields/AppNumberInput";
 import AppSelect, { type AppSelectOption } from "@/components/fields/AppSelect";
 import AppTextArea from "@/components/fields/AppTextArea";
-import FooterBIZ from "@/components/navigations/FooterBIZ";
+import FooterV2BIZ from "@/components/navigations/FooterV2BIZ";
 import HeaderV2BIZ from "@/components/navigations/HeaderV2BIZ";
 import { trackFormSubmit } from "@/lib/conversion";
 import type { TrainerSource } from "@/apis/trainers";
@@ -378,7 +378,7 @@ export default function TrainerApplicationPageBIZ() {
           )}
         </section>
       </main>
-      <FooterBIZ />
+      <FooterV2BIZ page="join-trainer" />
     </div>
   );
 }

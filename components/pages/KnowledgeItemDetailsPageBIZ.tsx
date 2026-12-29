@@ -5,7 +5,7 @@ import KnowledgeFileActionsBIZ from "@/components/elements/KnowledgeFileActionsB
 import SimpleMarkdownBIZ from "@/components/elements/SimpleMarkdownBIZ";
 import HeroGlowV2BIZ from "@/components/heroes/HeroGlowV2BIZ";
 import PageMargin from "@/components/layouts/PageMargin";
-import FooterHomeBIZ from "@/components/navigations/FooterHomeBIZ";
+import FooterV2BIZ from "@/components/navigations/FooterV2BIZ";
 import HeaderV2BIZ from "@/components/navigations/HeaderV2BIZ";
 import { articlePath, formatArticleDate } from "@/lib/article";
 import { KNOWLEDGE_TYPE_LABELS, knowledgeFileName } from "@/lib/knowledge";
@@ -161,7 +161,7 @@ export default function KnowledgeItemDetailsPageBIZ({ item, related }: { item: K
           </Link>
         </div>
       </main>
-      <FooterHomeBIZ isHome={false} />
+      <FooterV2BIZ page="knowledge" />
     </div>
   );
 }

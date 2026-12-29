@@ -3,7 +3,7 @@ import AppButton from "@/components/buttons/AppButton";
 import KnowledgeCardBIZ from "@/components/elements/KnowledgeCardBIZ";
 import HeroGlowV2BIZ from "@/components/heroes/HeroGlowV2BIZ";
 import PageMargin from "@/components/layouts/PageMargin";
-import FooterHomeBIZ from "@/components/navigations/FooterHomeBIZ";
+import FooterV2BIZ from "@/components/navigations/FooterV2BIZ";
 import HeaderV2BIZ from "@/components/navigations/HeaderV2BIZ";
 import { articlePath } from "@/lib/article";
 import { KNOWLEDGE_TYPE_LABELS } from "@/lib/knowledge";
@@ -168,7 +168,7 @@ export default function KnowledgeCenterPageBIZ({
           </PageMargin>
         </section>
       </main>
-      <FooterHomeBIZ isHome={false} />
+      <FooterV2BIZ page="knowledge" />
     </div>
   );
 }

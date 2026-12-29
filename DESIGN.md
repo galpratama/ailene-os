@@ -75,6 +75,8 @@ Use the `--v2-*` tokens in `app/globals.css`, never a raw hex in a component.
 
 Job cards sit two per row. With an odd number, the last card spans the full width with its art on the right.
 
+Two sections send the reader on, the same way on both page types: industries as photo cards (`IndustryCardBIZ`), divisions as cards with their 3D object (`DivisionCardBIZ`). No plain text chips.
+
 ## Product windows
 
 `SpecialistMockupBIZ` draws a window from data. Pick the kind that matches the real output of the job:
@@ -145,8 +147,20 @@ Photos come from Unsplash under its free license: no visible alcohol, no smoke o
 | ---------- | ---------------------------------------------------------------------------------------- |
 | Konstruksi | `1541888946425-d81bb19240f5`, `1465447142348-e9952c393450`, `1429497419816-9ca5cfb4571a` |
 | Tambang    | `1523848309072-c199db53f137`, `1473341304170-971dccb5ac1e`, `1497435334941-8c899ee9e8e9` |
-| Perbankan  | `1486406146926-c627a92ad1ab`, `1601597111158-2fceff292cdc`, `1450101499163-c8848c66ca85`    |
+| Perbankan  | `1486406146926-c627a92ad1ab`, `1601597111158-2fceff292cdc`, `1450101499163-c8848c66ca85` |
 | FMCG       | `1604719312566-8912e9227c6a`, `1555396273-367ea4eb4db5`, `1513828583688-c52646db42da`    |
+
+## Home
+
+`HomePageV2BIZ` runs: hero, client logos, statement, usage figures, Rapor AI, services, divisions, industries, LMS, programs, trust, FAQ, closing question, form. Sections are `Home…BIZ`, styles in `app/biz-home.css`.
+
+- The **hero keeps its own look**: Plus Jakarta Sans 800, tapes, the green liquid gradient. It sits outside `.biz-theme-specialist`; everything below it is inside, except the client logos and the large statement (`HomeStatementBIZ`), which keep the hero's type.
+- Each thing is explained once. Rapor AI has its own section (`#rapor`); other sections only point to it.
+- Bands alternate white and `paper-2`.
+
+## Footer
+
+One compact green footer on every BIZ page, in the greens of the data protection panel (`forest` into `forest-mid`, halftone hills from `leaf` to `mint`): logo, "Make AI stick." in Plus Jakarta Sans 800 right under it, one line, the consultation button and two icons on the left, four link columns on the right, then a slim bottom bar. No other illustration. It uses only `v2` tokens, because it also sits on pages without the Specialist theme.
 
 ## Words
 

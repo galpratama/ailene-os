@@ -353,7 +353,7 @@
   .biz-theme-specialist .ind-divs li:nth-child(-n + 2) {
     grid-column: span 3;
   }
-  .biz-theme-specialist .ind-divs a {
+  .biz-theme-specialist .div-card {
     position: relative;
     display: flex;
     flex-direction: column;
@@ -373,17 +373,21 @@
     text-decoration: none;
     transition: border-color 0.2s;
   }
-  .biz-theme-specialist .ind-divs li:nth-child(even) a {
+  .biz-theme-specialist
+    :is(
+      .ind-divs li:nth-child(even) .div-card,
+      .div-cards .div-card:nth-child(even)
+    ) {
     background: linear-gradient(
       100deg,
       var(--v2-paper) 45%,
       var(--v2-lime-wash)
     );
   }
-  .biz-theme-specialist .ind-divs a:hover {
+  .biz-theme-specialist .div-card:hover {
     border-color: var(--v2-leaf);
   }
-  .biz-theme-specialist .ind-divs img {
+  .biz-theme-specialist .div-card img {
     position: absolute;
     top: 50%;
     right: 16px;
@@ -394,19 +398,19 @@
     transform: translateY(-50%);
     transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
-  .biz-theme-specialist .ind-divs a:hover img {
+  .biz-theme-specialist .div-card:hover img {
     transform: translateY(-54%);
   }
-  .biz-theme-specialist .biz-solutions .ind-divs h3 {
+  .biz-theme-specialist .biz-solutions .div-card h3 {
     margin-bottom: 8px;
     font-size: 22px;
   }
-  .biz-theme-specialist .ind-divs p {
+  .biz-theme-specialist .div-card p {
     margin-bottom: 20px;
     font-size: 15px;
     line-height: 1.5;
   }
-  .biz-theme-specialist :is(.ind-divs, .ind-card) span {
+  .biz-theme-specialist :is(.div-card, .ind-card) span {
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -414,6 +418,24 @@
     font-size: 15px;
     font-weight: 600;
     color: var(--v2-green);
+  }
+
+  .biz-theme-specialist .div-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .biz-theme-specialist .div-cards .div-card {
+    min-height: 168px;
+    padding: 22px 48% 22px 22px;
+  }
+  .biz-theme-specialist .biz-solutions .div-cards h3 {
+    font-size: 19px;
+    line-height: 1.25;
+  }
+  .biz-theme-specialist .div-cards span {
+    font-size: 14px;
+    white-space: nowrap;
   }
 
   .biz-theme-specialist .ind-hub-head {
@@ -471,9 +493,9 @@
     inset: 0;
     z-index: -1;
     background: linear-gradient(
-      transparent 36%,
-      color-mix(in srgb, var(--v2-forest) 72%, transparent) 68%,
-      color-mix(in srgb, var(--v2-forest) 94%, transparent)
+      transparent 22%,
+      color-mix(in srgb, var(--v2-forest) 82%, transparent) 56%,
+      color-mix(in srgb, var(--v2-forest) 96%, transparent)
     );
   }
   .biz-theme-specialist .biz-solutions .ind-card h3 {
@@ -517,11 +539,14 @@
       :is(.ind-cards, .ind-cards.small, .ind-divs, .biz-solutions .ind-more) {
       grid-template-columns: minmax(0, 1fr);
     }
+    .biz-theme-specialist .div-cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
     .biz-theme-specialist .ind-divs li,
     .biz-theme-specialist .ind-divs li:nth-child(-n + 2) {
       grid-column: auto;
     }
-    .biz-theme-specialist .ind-divs a {
+    .biz-theme-specialist .div-card {
       min-height: 200px;
       padding: 24px 42% 24px 24px;
     }
@@ -531,6 +556,21 @@
     }
   }
   @media (max-width: 480px) {
+    .biz-theme-specialist .div-cards {
+      gap: 10px;
+    }
+    .biz-theme-specialist .div-cards .div-card {
+      min-height: 190px;
+      padding: 104px 14px 16px;
+    }
+    .biz-theme-specialist .div-cards .div-card img {
+      top: 12px;
+      right: auto;
+      left: 12px;
+      height: 84px;
+      max-width: none;
+      transform: none;
+    }
     .biz-theme-specialist .art-shelf i {
       height: 46px;
     }

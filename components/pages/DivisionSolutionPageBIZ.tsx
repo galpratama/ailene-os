@@ -1,6 +1,9 @@
 import "@/app/biz-solutions.css";
 import "@/app/biz-specialist.css";
+import "@/app/biz-industry.css";
 import AppButton from "@/components/buttons/AppButton";
+import DivisionCardBIZ from "@/components/elements/DivisionCardBIZ";
+import IndustryCardBIZ from "@/components/elements/IndustryCardBIZ";
 import ShellV2BIZ from "@/components/elements/ShellV2BIZ";
 import SpecialistChatBIZ from "@/components/elements/SpecialistChatBIZ";
 import SpecialistTickerBIZ from "@/components/elements/SpecialistTickerBIZ";
@@ -170,17 +173,16 @@ export default function DivisionSolutionPageBIZ({
           copy={content.industries.copy}
           id="ind-h"
         >
-          <div className="tiles">
-            {d.industries.slice(0, 3).map((slug) => {
-              const industry = solutionIndustries.find((i) => i.slug === slug)!;
-              return (
-                <a className="tile" key={slug} href={`/industri/${slug}`}>
-                  <h3>{industry.name}</h3>
-                  <p>{content.industries.tiles[slug]}</p>
-                  <span className="go">Lihat contoh {industry.short}</span>
-                </a>
-              );
-            })}
+          <div
+            className={`ind-cards ${d.industries.length > 2 ? "small" : ""}`}
+          >
+            {d.industries.slice(0, 3).map((slug) => (
+              <IndustryCardBIZ
+                key={slug}
+                industry={solutionIndustries.find((i) => i.slug === slug)!}
+                copy={content.industries.tiles[slug]}
+              />
+            ))}
           </div>
         </SolutionSectionBIZ>
         <SolutionSectionBIZ
@@ -207,18 +209,22 @@ export default function DivisionSolutionPageBIZ({
           body="Ceritakan ke kami. Dalam 20 menit, kita pilih satu pekerjaan yang paling cepat terasa hasilnya dan tentukan langkah pertamanya."
           ctaId={`div_${d.slug}`}
         />
-        <section className="band tight" aria-label="Divisi lain">
+        <section className="band tight" aria-labelledby="other-h">
           <div className="wrap">
-            <p className="kicker mb-3.5">Divisi lain</p>
-            <nav className="chips" aria-label="Divisi lain">
+            <div className="sec-head">
+              <h2 id="other-h">Divisi lain</h2>
+              <p>
+                Tiap divisi punya pekerjaan dan contoh latihannya sendiri. Lihat
+                juga <a href="/industri">contoh per industri</a>.
+              </p>
+            </div>
+            <div className="div-cards">
               {solutionDivisions
                 .filter((o) => o.slug !== d.slug)
                 .map((o) => (
-                  <a key={o.slug} href={`/specialist/${o.slug}`}>
-                    {o.short}
-                  </a>
+                  <DivisionCardBIZ key={o.slug} division={o} />
                 ))}
-            </nav>
+            </div>
           </div>
         </section>
       </div>
