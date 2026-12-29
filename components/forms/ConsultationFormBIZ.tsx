@@ -12,7 +12,7 @@ import { leadWhatsAppText } from "@/lib/lead-whatsapp";
 import { siteProfile, WHATSAPP_URL } from "@/lib/site";
 import { leadWhatsAppUrl, useLeadWhatsAppRedirect } from "@/hooks/useLeadWhatsAppRedirect";
 import { showErrorToast } from "@/lib/toast";
-import { IconBrandWhatsapp, IconLoader2 } from "@tabler/icons-react";
+import { IconBrandWhatsapp, IconChevronDown, IconLoader2 } from "@tabler/icons-react";
 import { useMutation } from "@tanstack/react-query";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
@@ -31,9 +31,9 @@ const contactFields: {
 ];
 
 type SelectNeed = Exclude<keyof Needs, "tools">;
-const needFields: { key: SelectNeed; label: string; noteLabel: string; options: readonly { value: string; label: string }[]; wide?: boolean }[] = [
-  { key: "program", label: "Program yang diminati", noteLabel: "Program", options: programInterests, wide: true },
-  { key: "moment", label: "Apa yang ingin Anda selesaikan?", noteLabel: "Pendorong", options: triggerMoments, wide: true },
+const needFields: { key: SelectNeed; label: string; noteLabel: string; options: readonly { value: string; label: string }[] }[] = [
+  { key: "program", label: "Program yang diminati", noteLabel: "Program", options: programInterests },
+  { key: "moment", label: "Apa yang ingin Anda selesaikan?", noteLabel: "Pendorong", options: triggerMoments },
   { key: "interest", label: "Layanan yang diminati", noteLabel: "Layanan", options: serviceInterests },
   { key: "size", label: "Jumlah karyawan", noteLabel: "Jumlah karyawan", options: companySizes },
 ];
@@ -174,7 +174,7 @@ export default function ConsultationFormBIZ() {
   return (
     <form ref={formRef} noValidate onSubmit={submit} aria-label="Formulir konsultasi" aria-busy={mutation.isPending}>
       <h3 className="text-2xl font-extrabold tracking-[-0.03em]">Mulai dari kontak Anda.</h3>
-      <p className="mt-2 text-sm text-v2-ink-2">Isi formulir ini sekali. Tim kami akan menghubungi Anda untuk mengatur waktu konsultasi.</p>
+      <p className="mt-2 text-sm text-v2-ink-2">Isi sekali, tim kami yang menghubungi Anda untuk atur waktunya.</p>
       <fieldset disabled={mutation.isPending} className="mt-6 grid min-w-0 gap-4 sm:grid-cols-2">
         <legend className="sr-only">Kontak Anda</legend>
         {contactFields.map((field) => (
@@ -199,14 +199,17 @@ export default function ConsultationFormBIZ() {
         <p className="mb-4 text-sm text-v2-ink-2">Bantu kami memahami kebutuhan Anda <span className="text-v2-ink-3">(opsional).</span></p>
         <div className="grid min-w-0 gap-4 sm:grid-cols-2">
           {needFields.map((field) => (
-            <div key={field.key} className={`min-w-0 ${field.wide ? "sm:col-span-2" : ""}`}>
+            <div key={field.key} className="min-w-0">
               <label htmlFor={`v2-${field.key}`} className={labelClass}>{field.label}</label>
-              <select id={`v2-${field.key}`} ref={field.key === "program" ? programRef : undefined} name={field.key} value={needs[field.key]}
-                aria-describedby={field.key === "program" && programPrefilled ? "v2-program-hint" : undefined}
-                onChange={(event) => setNeeds((current) => ({ ...current, [field.key]: event.target.value }))} className={`${inputClass} pr-8`}>
-                <option value="">Pilih jika sudah tahu</option>
-                {field.options.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
-              </select>
+              <div className="relative">
+                <select id={`v2-${field.key}`} ref={field.key === "program" ? programRef : undefined} name={field.key} value={needs[field.key]}
+                  aria-describedby={field.key === "program" && programPrefilled ? "v2-program-hint" : undefined}
+                  onChange={(event) => setNeeds((current) => ({ ...current, [field.key]: event.target.value }))} className={`${inputClass} appearance-none truncate pr-10`}>
+                  <option value="">Pilih jika sudah tahu</option>
+                  {field.options.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
+                </select>
+                <IconChevronDown size={18} aria-hidden="true" className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-v2-ink-3" />
+              </div>
               {field.key === "program" && programPrefilled && (
                 <p id="v2-program-hint" className="mt-1.5 text-sm text-v2-ink-3">Dipilih dari tombol yang Anda klik. Bisa diganti.</p>
               )}
