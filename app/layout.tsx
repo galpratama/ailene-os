@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import GoogleTagManager from "@/components/analytics/GoogleTagManager";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
@@ -17,15 +17,17 @@ export const metadata: Metadata = {
 };
 
 // Not preloaded: OS and biz each set their own body font, so these are fallbacks that would only compete with the hero's font.
-const geistSans = Geist({
+const geistSans = localFont({
+  src: "../public/fonts/geist.woff2",
+  weight: "100 900",
   variable: "--font-geist-sans",
-  subsets: ["latin"],
   preload: false,
 });
 
-const geistMono = Geist_Mono({
+const geistMono = localFont({
+  src: "../public/fonts/geist-mono.woff2",
+  weight: "100 900",
   variable: "--font-geist-mono",
-  subsets: ["latin"],
   preload: false,
 });
 

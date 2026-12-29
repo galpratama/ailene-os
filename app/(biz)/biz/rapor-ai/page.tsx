@@ -2,10 +2,11 @@ import RaporDemoPageBIZ from "@/components/pages/RaporDemoPageBIZ";
 import JsonLd from "@/components/seo/JsonLd";
 import { absoluteURL } from "@/lib/site";
 import type { Metadata } from "next";
-import { Stack_Sans_Headline } from "next/font/google";
+import localFont from "next/font/local";
 
-const stackSansHeadline = Stack_Sans_Headline({
-  subsets: ["latin"],
+const stackSansHeadline = localFont({
+  src: "../../../../public/fonts/stack-sans-headline.woff2",
+  weight: "200 700",
   variable: "--font-rapor-headline",
 });
 

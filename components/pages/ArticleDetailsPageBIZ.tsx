@@ -4,7 +4,7 @@ import AppButton from "@/components/buttons/AppButton";
 import ArticleCardBIZ from "@/components/elements/ArticleCardBIZ";
 import HeroGlowV2BIZ from "@/components/heroes/HeroGlowV2BIZ";
 import PageMargin from "@/components/layouts/PageMargin";
-import FooterHomeBIZ from "@/components/navigations/FooterHomeBIZ";
+import FooterV2BIZ from "@/components/navigations/FooterV2BIZ";
 import HeaderV2BIZ from "@/components/navigations/HeaderV2BIZ";
 import ArticleConsultationPopupBIZ from "@/components/modals/ArticleConsultationPopupBIZ";
 import ArticleBodyBIZ from "@/components/pages/ArticleBodyBIZ";
@@ -17,12 +17,13 @@ import { V2_FORM_FIELDS_ANCHOR } from "@/lib/biz-home-v2";
 import { ARTICLE_WHATSAPP_URL } from "@/lib/site";
 import { IconBrandWhatsapp } from "@tabler/icons-react";
 import { ArrowLeft, ArrowUpRight, Clock } from "lucide-react";
-import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import Image from "next/image";
 import Link from "next/link";
 
-const articleBodyFont = Inter({
-  subsets: ["latin"],
+const articleBodyFont = localFont({
+  src: "../../public/fonts/inter.woff2",
+  weight: "100 900",
   variable: "--font-article-body",
   display: "swap",
 });
@@ -193,7 +194,7 @@ export default function ArticleDetailsPageBIZ({ article, related, knowledgeItems
           </Link>
         </div>
       </main>
-      <FooterHomeBIZ isHome={false} />
+      <FooterV2BIZ page="articles" />
       <ArticleConsultationPopupBIZ key={article.id} />
     </div>
   );

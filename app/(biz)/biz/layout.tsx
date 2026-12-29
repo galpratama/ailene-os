@@ -9,7 +9,6 @@ import { siteProfile } from "@/lib/site";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { ThemeProvider } from "next-themes";
-import { Stack_Sans_Text } from "next/font/google";
 import type { ReactNode } from "react";
 
 export const metadata: Metadata = {
@@ -39,9 +38,9 @@ export const metadata: Metadata = {
   },
 };
 
-const stackSansText = Stack_Sans_Text({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+const stackSansText = localFont({
+  src: "../../../public/fonts/stack-sans-text.woff2",
+  weight: "300 700",
   variable: "--font-stack-sans-text",
 });
 

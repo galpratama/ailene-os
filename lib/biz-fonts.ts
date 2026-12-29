@@ -1,15 +1,19 @@
-import { Host_Grotesk, Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 
-export const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+// Every font is self-hosted: Google sometimes answers with URLs that break the Next.js build.
+
+export const plusJakarta = localFont({
+  src: "../public/fonts/plus-jakarta-sans.woff2",
+  weight: "400 800",
   variable: "--font-plus-jakarta",
 });
 
 // Display face of the /specialist/<division> pages.
-export const hostGrotesk = Host_Grotesk({
-  subsets: ["latin"],
-  weight: ["300", "600"],
+export const hostGrotesk = localFont({
+  src: [
+    { path: "../public/fonts/host-grotesk.woff2", weight: "300" },
+    { path: "../public/fonts/host-grotesk.woff2", weight: "600" },
+  ],
   variable: "--font-host-grotesk",
   preload: false,
 });

@@ -1,13 +1,15 @@
-import { Stack_Sans_Headline, Stack_Sans_Text } from "next/font/google";
+import localFont from "next/font/local";
 
-const stackSansText = Stack_Sans_Text({
+const stackSansText = localFont({
+  src: "../public/fonts/stack-sans-text.woff2",
+  weight: "200 700",
   variable: "--font-stack-text",
-  subsets: ["latin"],
 });
 
-const stackSansHeadline = Stack_Sans_Headline({
+const stackSansHeadline = localFont({
+  src: "../public/fonts/stack-sans-headline.woff2",
+  weight: "200 700",
   variable: "--font-stack-headline",
-  subsets: ["latin"],
 });
 
 // OS-only type; anything portaled out of the OS wrapper (tooltips) needs this class too.
