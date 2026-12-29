@@ -5,14 +5,17 @@ import {
   Database,
   FileSpreadsheet,
   Handshake,
+  HardHat,
   Headset,
   Landmark,
   Mail,
   Megaphone,
   MessageSquare,
   Package,
+  Pickaxe,
   Presentation,
   Scale,
+  ShoppingBasket,
   Sigma,
   Terminal,
   UserRound,
@@ -113,7 +116,7 @@ function ProofArt({ hub }: { hub: LucideIcon }) {
   );
 }
 
-// The mark in the centre of each drawing belongs to the division.
+// The mark in the centre of each drawing belongs to the division or industry.
 const hubs: Record<string, LucideIcon> = {
   executive: Landmark,
   sales: Handshake,
@@ -124,6 +127,10 @@ const hubs: Record<string, LucideIcon> = {
   it: Terminal,
   legal: Scale,
   "customer-service": Headset,
+  "konstruksi-infrastruktur": HardHat,
+  "pertambangan-energi": Pickaxe,
+  "perbankan-keuangan": Landmark,
+  "fmcg-fnb-ritel": ShoppingBasket,
 };
 const arts = [MapArt, TraceArt, ProofArt];
 

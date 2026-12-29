@@ -94,12 +94,18 @@ export function SolutionAnswerBIZ({
   );
 }
 
-export function SolutionFAQBIZ({ faq }: { faq: string[][] }) {
+export function SolutionFAQBIZ({
+  faq,
+  tone = "alt",
+}: {
+  faq: string[][];
+  tone?: "" | "alt";
+}) {
   return (
     <SolutionSectionBIZ
       title="Pertanyaan yang sering muncul"
       id="faq-h"
-      tone="alt"
+      tone={tone}
     >
       <div className="faq">
         {faq.map(([q, a]) => (

@@ -2,6 +2,7 @@ import "@/app/biz-solutions.css";
 import "@/app/biz-specialist.css";
 import AppButton from "@/components/buttons/AppButton";
 import ShellV2BIZ from "@/components/elements/ShellV2BIZ";
+import SpecialistChatBIZ from "@/components/elements/SpecialistChatBIZ";
 import SpecialistTickerBIZ from "@/components/elements/SpecialistTickerBIZ";
 import {
   SolutionCrumbsBIZ,
@@ -18,6 +19,7 @@ import SpecialistReturnsBIZ from "@/components/static-sections/SpecialistReturns
 import SpecialistROIBIZ from "@/components/static-sections/SpecialistROIBIZ";
 import SpecialistStoryBIZ from "@/components/static-sections/SpecialistStoryBIZ";
 import {
+  solutionActivities,
   solutionDivisions,
   solutionIndustries,
   solutionSchema,
@@ -105,8 +107,19 @@ export default function DivisionSolutionPageBIZ({
             </div>
           </div>
         </section>
-        <SpecialistTickerBIZ acts={d.acts} />
-        <SpecialistStoryBIZ story={content.story} />
+        <SpecialistTickerBIZ
+          items={d.acts.map(({ id, name, output }) => ({
+            kind: solutionActivities[id][0],
+            name,
+            output,
+          }))}
+        />
+        <SpecialistStoryBIZ
+          title={content.story.title}
+          copy={content.story.copy}
+        >
+          <SpecialistChatBIZ story={content.story} />
+        </SpecialistStoryBIZ>
         <SpecialistApproachBIZ slug={d.slug} approach={content.approach} />
         <section className="band alt" id="aktivitas" aria-labelledby="act-h">
           <div className="wrap">
@@ -119,7 +132,18 @@ export default function DivisionSolutionPageBIZ({
                 punya ukuran yang kita pantau bersama.
               </p>
             </div>
-            <SpecialistActsBIZ acts={d.acts} details={content.acts} />
+            <SpecialistActsBIZ
+              acts={d.acts.map((a) => ({
+                ...a,
+                ...content.acts[a.id],
+                details: [
+                  ["Yang dikerjakan tim dengan AI", a.ai],
+                  ["Cara mengecek hasil", a.check],
+                  ["Output yang dibawa pulang", a.output],
+                  ["Tools", `${a.tools} (lisensi milik perusahaan Anda)`],
+                ],
+              }))}
+            />
             {d.also && (
               <div className="also">
                 <h3>Juga dibahas</h3>

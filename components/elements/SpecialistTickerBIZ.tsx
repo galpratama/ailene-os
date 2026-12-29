@@ -1,22 +1,22 @@
 import SolutionGlyphBIZ from "@/components/elements/SolutionGlyphBIZ";
-import { solutionActivities, type DivisionSolution } from "@/lib/biz-solutions";
+import type { MockupKind } from "@/lib/biz-solutions";
 
-// Decorative strip: every name and output is repeated as real text in the activity cards.
+// Decorative strip: every name and output is repeated as real text in the job cards.
 export default function SpecialistTickerBIZ({
-  acts,
+  items,
 }: {
-  acts: DivisionSolution["acts"];
+  items: { kind: MockupKind; name: string; output: string }[];
 }) {
   return (
     <div className="ticker" aria-hidden="true">
       <div>
-        {[...acts, ...acts].map((a, i) => (
+        {[...items, ...items].map((item, i) => (
           <span key={i}>
             <b>
-              <SolutionGlyphBIZ kind={solutionActivities[a.id][0]} />
-              {a.name}
+              <SolutionGlyphBIZ kind={item.kind} />
+              {item.name}
             </b>
-            <i>{a.output}</i>
+            <i>{item.output}</i>
           </span>
         ))}
       </div>

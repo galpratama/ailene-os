@@ -1,6 +1,6 @@
 # Ailene BIZ design: Specialist style
 
-The design standard for BIZ marketing pages, taken from the live `/specialist/<division>` pages. Use it for any new BIZ page and for any page being revamped. The OS app (`os.*`) is a different product and follows `AGENTS.md` instead.
+The design standard for BIZ marketing pages, taken from the live `/specialist/<division>` and `/industri/<industry>` pages. Use it for any new BIZ page and for any page being revamped. The OS app (`os.*`) is a different product and follows `AGENTS.md` instead.
 
 Reference page: `/specialist/finance`. When this file and the live page disagree, the live page wins; then fix this file.
 
@@ -126,6 +126,27 @@ uv run --no-project --python 3.11 --with bpy==4.5.18 python scripts/biz-hero-3d.
 ```
 
 For a new page, add one function to the script and list it in `SCENES`. Then save the PNG as WebP, quality 88.
+
+## Industry pages
+
+`IndustrySolutionPageBIZ` uses the same theme and most of the same sections. What changes:
+
+- **Hero**: three photos in a white frame instead of a 3D object, each with a label that names the sector ("BUMN Karya", "Ritel", "F&B"). The photo has to match its label. One small note overlaps the frame with an example result.
+- **Story**: a drawing that belongs to the industry (`IndustryStoryArtBIZ`), never the chat: S-curve, production line, masked customer data, shop shelf.
+- **Divisions**: the 3D objects of the division pages, as cards that link to them.
+- **Rules**: what is protected from day one, on one dark panel.
+- No calculator; it lives on the division pages.
+
+Content is in `data/biz-industry-content.ts`, styles in `app/biz-industry.css`. Photos are `public/biz/industri/<slug>-1.webp` (800 × 950) and `-2`, `-3` (640 × 560).
+
+Photos come from Unsplash under its free license: no visible alcohol, no smoke or accidents, no client site that is not ours, and no caption that suggests the people work for a client. Source ids, in order:
+
+| Industry   | Unsplash photo ids                                                                       |
+| ---------- | ---------------------------------------------------------------------------------------- |
+| Konstruksi | `1541888946425-d81bb19240f5`, `1465447142348-e9952c393450`, `1429497419816-9ca5cfb4571a` |
+| Tambang    | `1523848309072-c199db53f137`, `1473341304170-971dccb5ac1e`, `1497435334941-8c899ee9e8e9` |
+| Perbankan  | `1486406146926-c627a92ad1ab`, `1601597111158-2fceff292cdc`, `1450101499163-c8848c66ca85`    |
+| FMCG       | `1604719312566-8912e9227c6a`, `1555396273-367ea4eb4db5`, `1513828583688-c52646db42da`    |
 
 ## Words
 
