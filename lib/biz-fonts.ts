@@ -6,10 +6,10 @@ export const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta",
 });
 
-// Display face of the dark finance page; not preloaded because every division shares the module.
+// Display face of the /specialist/<division> pages.
 export const hostGrotesk = Host_Grotesk({
   subsets: ["latin"],
-  weight: "300",
+  weight: ["300", "600"],
   variable: "--font-host-grotesk",
   preload: false,
 });

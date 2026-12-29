@@ -2,7 +2,7 @@ import SolutionGlyphBIZ from "@/components/elements/SolutionGlyphBIZ";
 import { solutionActivities, type DivisionSolution } from "@/lib/biz-solutions";
 
 // Decorative strip: every name and output is repeated as real text in the activity cards.
-export default function FinanceTickerBIZ({
+export default function SpecialistTickerBIZ({
   acts,
 }: {
   acts: DivisionSolution["acts"];

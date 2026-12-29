@@ -8,7 +8,7 @@
       "title": "Training AI untuk Direksi: Briefing, Skenario, Kebijakan AI | Ailene",
       "desc": "Cara direksi dan kepala unit memakai AI untuk briefing, analisis skenario, memilih use case, dan menyusun kebijakan AI. Lengkap dengan output dan cara mengeceknya.",
       "pre": "Training AI untuk direksi dan pimpinan",
-      "h1": "Briefing, skenario, dan kebijakan AI. Siap sebelum rapat direksi.",
+      "h1": "Masuk ruang rapat, sudah tahu apa yang harus diputuskan.",
       "answer": "Di level direksi, AI paling berguna untuk empat hal: meringkas laporan panjang jadi briefing, menguji skenario sebelum keputusan, memilih use case AI yang dampaknya terbesar per unit, dan menyusun kebijakan pemakaian AI dan data. Hasilnya diukur dari waktu siap keputusan dan jumlah use case yang benar-benar berjalan.",
       "who": "Untuk Direksi, Komisaris, VP, dan kepala unit",
       "acts": [
@@ -84,7 +84,7 @@
       "title": "Training AI untuk Tim Sales: Riset Akun, Outreach, Proposal | Ailene",
       "desc": "Use case AI untuk tim sales dan business development: riset akun, pesan outreach, proposal, notulen ke CRM, dan review pipeline. Output dan cara cek per aktivitas.",
       "pre": "Training AI untuk tim sales",
-      "h1": "Riset akun, pesan outreach, dan proposal. Siap sebelum meeting berikutnya.",
+      "h1": "Lebih banyak bertemu klien, lebih sedikit mengisi CRM.",
       "answer": "Tim sales memakai AI untuk riset akun sebelum meeting, menulis pesan outreach yang personal, menyusun proposal dari template, merapikan notulen ke CRM, dan membaca pipeline mingguan. Latihan dilakukan dengan akun yang sedang dikejar, bukan contoh fiktif.",
       "who": "Untuk account executive, BD, key account, dan sales manager",
       "acts": [
@@ -259,7 +259,7 @@
       "title": "Training AI untuk Tim HR: Rekrutmen, Onboarding, Kebijakan | Ailene",
       "desc": "Use case AI untuk divisi HR dan Human Capital: rekrutmen, onboarding, asisten kebijakan, materi learning, laporan HR, dan KPI. Output dan cara cek per aktivitas.",
       "pre": "Training AI untuk tim HR dan Human Capital",
-      "h1": "JD, onboarding, dan jawaban kebijakan. Pertanyaan berulang dijawab, tim fokus ke orang.",
+      "h1": "Pertanyaan yang sama tidak perlu dijawab tiap hari.",
       "answer": "Divisi Human Capital memakai AI untuk menyeragamkan JD dan screening, menyiapkan onboarding, menjawab pertanyaan kebijakan dari SOP, membuat materi learning, menyusun laporan HR, dan merumuskan KPI. HC juga biasanya jadi motor adopsi AI untuk seluruh perusahaan.",
       "who": "Untuk HR ops, talent acquisition, learning, HRBP, dan HC strategy",
       "acts": [
@@ -355,14 +355,7 @@
           "ai": "Dari tabel laporan, AI menyusun slide dan ringkasannya: apa yang berubah bulan ini, kenapa, dan apa yang perlu diputuskan direksi.",
           "output": "Template slide laporan bulanan",
           "check": "Controller mencocokkan setiap angka di slide dengan laporan final.",
-          "tools": "Copilot, Claude",
-          "metric": {
-            "value": "46%",
-            "text": "waktu tim FP&A habis untuk mengumpulkan dan mengecek data, bukan menganalisisnya.",
-            "source": "FP&A Trends Survey 2025",
-            "url": "https://fpa-trends.com/fp-research/fpa-trends-survey-2025-ambition-execution-how-leading-fpa-teams-turn-insights-impact"
-          },
-          "kpi": "Jam kerja dari buku ditutup sampai slide siap."
+          "tools": "Copilot, Claude"
         },
         {
           "id": "varians",
@@ -371,14 +364,7 @@
           "ai": "AI membandingkan anggaran dengan realisasi, lalu membuat draf penjelasan untuk pos yang selisihnya besar (variance analysis). Latihannya memakai laporan bulan lalu yang sudah disamarkan.",
           "output": "Template penjelasan selisih anggaran",
           "check": "Setiap angka di penjelasan dicocokkan ke sel asalnya di Excel.",
-          "tools": "Copilot in Excel",
-          "metric": {
-            "value": "12%",
-            "text": "lebih rinci buku besar perusahaan yang memakai AI untuk pembukuan.",
-            "source": "Stanford & MIT, 2025",
-            "url": "https://www.gsb.stanford.edu/insights/ai-reshaping-accounting-jobs-doing-boring-stuff"
-          },
-          "kpi": "Waktu menjawab pertanyaan direksi, dan jumlah pos yang sudah ada penjelasannya."
+          "tools": "Copilot in Excel"
         },
         {
           "id": "closing",
@@ -387,14 +373,7 @@
           "ai": "Tim menceritakan langkah yang selama ini dijalankan. AI merapikannya jadi SOP dan checklist, lengkap dengan catatan siapa yang mengecek.",
           "output": "SOP dan checklist tutup buku",
           "check": "Rekan lain mencoba closing dari SOP itu tanpa perlu bertanya, dan catatan pengecekannya lengkap.",
-          "tools": "Claude, ChatGPT",
-          "metric": {
-            "value": "7,5 hari",
-            "text": "lebih cepat laporan bulanan selesai di tangan akuntan yang memakai AI.",
-            "source": "Stanford & MIT, 2025",
-            "url": "https://www.gsb.stanford.edu/insights/ai-reshaping-accounting-jobs-doing-boring-stuff"
-          },
-          "kpi": "Jumlah hari tutup buku, dan langkah yang masih bergantung pada satu orang."
+          "tools": "Claude, ChatGPT"
         },
         {
           "id": "ap-ar",
@@ -403,14 +382,7 @@
           "ai": "AI merapikan daftar umur piutang dan utang, menandai selisih dan transaksi yang janggal, lalu membuat draf email penagihan.",
           "output": "Daftar periksa piutang dan utang, plus draf penagihan",
           "check": "Tim memeriksa temuan AI sebelum koreksi dicatat atau penagihan dikirim.",
-          "tools": "Copilot in Excel, ChatGPT",
-          "metric": {
-            "value": "20 menit",
-            "text": "dihemat per akun saat tim treasury Microsoft mencocokkan piutang dengan Copilot.",
-            "source": "CFO Dive, 2024",
-            "url": "https://www.cfodive.com/news/microsoft-finance-copilot-generativeai-software/727176/"
-          },
-          "kpi": "Jam rekonsiliasi per bulan, selisih yang belum terjelaskan, dan umur piutang."
+          "tools": "Copilot in Excel, ChatGPT"
         },
         {
           "id": "forecast-budget",
@@ -419,14 +391,7 @@
           "ai": "AI membantu membuat tiga skenario dari asumsi yang sedang dipakai, plus satu template anggaran per unit yang asumsinya tertulis jelas.",
           "output": "Model tiga skenario dan template anggaran",
           "check": "Rumusnya diaudit, asumsinya disetujui pemilik forecast.",
-          "tools": "Copilot in Excel, Claude",
-          "metric": {
-            "value": "29%",
-            "text": "tim FP&A butuh lebih dari 10 hari kerja untuk menyelesaikan satu forecast.",
-            "source": "FP&A Trends Survey 2025",
-            "url": "https://fpa-trends.com/fp-research/fpa-trends-survey-2025-ambition-execution-how-leading-fpa-teams-turn-insights-impact"
-          },
-          "kpi": "Hari kerja untuk satu forecast, dan selisihnya dengan realisasi."
+          "tools": "Copilot in Excel, Claude"
         }
       ],
       "faq": [
@@ -453,37 +418,7 @@
         "pertambangan-energi",
         "fmcg-fnb-ritel"
       ],
-      "syllabus": "https://biz.ailene.id/specialist#divisi",
-      "sections": {
-        "lead": "Kami latih tim finance Anda memakai AI untuk menyusun laporan direksi, menjelaskan biaya yang meleset dari anggaran, dan merapikan tutup buku. Angkanya tetap dicek tim Anda.",
-        "cta": "Konsultasi gratis 20 menit",
-        "acts": [
-          "Lima pekerjaan finance yang bisa dibantu AI",
-          "Mulai dari yang paling mirip dengan kondisi tim Anda. Tiap kartu punya angka dari riset dan ukuran yang kita pantau bersama."
-        ],
-        "industries": [
-          "Contohnya kami sesuaikan dengan industri Anda",
-          "Laporan biaya kontraktor tidak sama dengan laporan bank, jadi bahan latihannya juga beda."
-        ],
-        "tiles": {
-          "perbankan-keuangan": "Laporan manajemen yang penuh tabel dibuatkan narasinya: apa yang berubah dan kenapa.",
-          "konstruksi-infrastruktur": "Biaya tiap proyek direkap ke satu laporan, lengkap dengan penjelasan pos yang melewati RAB.",
-          "pertambangan-energi": "Laporan biaya per site dibuatkan drafnya, jadi tidak disusun dari nol setiap bulan."
-        },
-        "programs": [
-          "Mulai dari satu pekerjaan dulu",
-          "Kita pilih pekerjaannya lewat konsultasi, lalu tim Anda dilatih. Kalau sudah terbukti jalan, baru diotomasi."
-        ],
-        "services": [
-          "Kita petakan pekerjaan tim finance, pilih mana yang dikerjakan dulu, dan susun aturan pemakaian AI-nya.",
-          "Tim berlatih dengan pekerjaannya sendiri. Bisa 1 sesi, 2 sesi, atau Transformation Sprint 10 minggu.",
-          "Yang sudah terbukti di kelas kami jadikan alur kerja otomatis di sistem Anda."
-        ],
-        "final": [
-          "Pekerjaan mana yang paling bikin tim Anda lembur?",
-          "Ceritakan ke kami. Dalam 20 menit, kita pilih satu pekerjaan yang paling cepat terasa hasilnya dan tentukan langkah pertamanya."
-        ]
-      }
+      "syllabus": "https://biz.ailene.id/specialist#divisi"
     },
     {
       "slug": "operations",
@@ -493,7 +428,7 @@
       "title": "Training AI untuk Tim Operasional: SOP, Laporan Harian, Procurement | Ailene",
       "desc": "Use case AI untuk tim operasional dan supply chain: dokumentasi SOP, laporan harian, perbandingan vendor, analisis stok, dan laporan insiden. Output dan cara cek per aktivitas.",
       "pre": "Training AI untuk tim operasional dan supply chain",
-      "h1": "SOP, laporan harian, dan perbandingan vendor. Tanpa rekap manual.",
+      "h1": "Rekap laporan lapangan tidak harus sampai malam.",
       "answer": "Tim operasional memakai AI untuk menulis SOP dari praktik yang berjalan, merangkum laporan harian dari lapangan, membandingkan penawaran vendor, membaca pola stok dan permintaan, serta menyusun laporan insiden dan akar masalahnya.",
       "who": "Untuk operations, procurement, gudang, logistik, dan plant",
       "acts": [
@@ -568,7 +503,7 @@
       "title": "Training AI untuk Tim IT: Helpdesk, Dokumentasi, Coding | Ailene",
       "desc": "Use case AI untuk tim IT dan engineering: jawaban helpdesk, dokumentasi sistem, coding assistant, query data, dan kebijakan keamanan. Output dan cara cek per aktivitas.",
       "pre": "Training AI untuk tim IT",
-      "h1": "Tiket helpdesk, dokumentasi, dan kode. Lebih cepat selesai, tetap direview manusia.",
+      "h1": "Tiket yang sama tidak perlu dikerjakan dari nol.",
       "answer": "Tim IT memakai AI untuk menjawab tiket helpdesk berulang, menulis dokumentasi sistem, membantu coding dan code review, menyusun query data, serta merumuskan kebijakan keamanan pemakaian AI. IT juga yang menentukan tools mana yang aman dipakai seluruh perusahaan.",
       "who": "Untuk IT support, infrastruktur, developer, data, dan keamanan informasi",
       "acts": [
@@ -643,7 +578,7 @@
       "title": "Training AI untuk Tim Legal: Review Kontrak, Regulasi, UU PDP | Ailene",
       "desc": "Use case AI untuk tim legal dan compliance: review kontrak dengan checklist klausul, riset regulasi, drafting dokumen standar, dan pemetaan data pribadi untuk UU PDP.",
       "pre": "Training AI untuk tim legal dan compliance",
-      "h1": "Review kontrak, ringkasan regulasi, dan pemetaan UU PDP. AI menandai, Anda memutuskan.",
+      "h1": "Kontrak menumpuk, yang berisiko ketemu lebih dulu.",
       "answer": "Tim legal dan compliance memakai AI untuk mereview kontrak terhadap checklist klausul, merangkum regulasi baru, menyusun draf dokumen standar, dan memetakan alur data pribadi untuk kepatuhan UU PDP. AI menandai, pengacara memutuskan.",
       "who": "Untuk legal counsel, compliance, corporate secretary, dan tim kontrak",
       "acts": [
@@ -709,7 +644,7 @@
       "title": "Training AI untuk Customer Service: Template, Knowledge Base, QA | Ailene",
       "desc": "Use case AI untuk tim customer service: template jawaban, knowledge base, analisis keluhan, QA percakapan, dan ringkasan eskalasi. Output dan cara cek per aktivitas.",
       "pre": "Training AI untuk tim customer service",
-      "h1": "Template jawaban, knowledge base, dan QA percakapan. Konsisten di setiap agen.",
+      "h1": "Satu pertanyaan, satu jawaban, siapa pun agennya.",
       "answer": "Tim customer service memakai AI untuk menyusun template jawaban, merapikan knowledge base, mengelompokkan keluhan per akar masalah, mengecek kualitas percakapan, dan merangkum kasus sebelum eskalasi. Pelanggan tetap dilayani manusia; AI mempercepat persiapannya.",
       "who": "Untuk agen CS, team leader, QA, dan customer experience",
       "acts": [
@@ -1360,17 +1295,6 @@
       },
       "Dinilai unit penerima"
     ]
-  },
-  "inputs": {
-    "executive": "Laporan & agenda rapat",
-    "sales": "Akun target",
-    "marketing": "Satu brief",
-    "human-capital": "SOP & kebijakan",
-    "finance": "Data bulanan",
-    "operations": "Laporan lapangan",
-    "it": "Tiket & sistem",
-    "legal": "Dokumen & regulasi",
-    "customer-service": "Riwayat tiket"
   },
   "areas": {
     "Tender & estimasi": "checklist",

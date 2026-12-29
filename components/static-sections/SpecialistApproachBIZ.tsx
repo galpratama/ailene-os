@@ -1,13 +1,22 @@
+import type { SpecialistContent } from "@/lib/biz-specialist";
 import {
-  Banknote,
   CalendarCheck,
   Check,
   Database,
   FileSpreadsheet,
+  Handshake,
+  Headset,
+  Landmark,
   Mail,
+  Megaphone,
+  MessageSquare,
+  Package,
   Presentation,
+  Scale,
   Sigma,
+  Terminal,
   UserRound,
+  UsersRound,
   type LucideIcon,
 } from "lucide-react";
 
@@ -28,21 +37,21 @@ function Node({
   );
 }
 
-function Hub({ x, y }: { x: number; y: number }) {
+function Hub({ x, y, icon: Icon }: { x: number; y: number; icon: LucideIcon }) {
   return (
     <g transform={`translate(${x} ${y})`}>
       <rect className="hub" x={-18} y={-18} width={36} height={36} />
-      <Sigma x={-9} y={-9} width={18} height={18} strokeWidth={2} />
+      <Icon x={-9} y={-9} width={18} height={18} strokeWidth={2} />
     </g>
   );
 }
 
-function MapArt() {
+function MapArt({ hub }: { hub: LucideIcon }) {
   return (
     <>
       <circle className="wire" cx={210} cy={102} r={72} />
       <path className="sweep" d="M210 102 L174 39.6 A72 72 0 0 1 246 39.6 Z" />
-      <Hub x={210} y={102} />
+      <Hub x={210} y={102} icon={hub} />
       <Node x={210} y={30} icon={FileSpreadsheet} />
       <Node x={282} y={102} icon={Database} />
       <Node x={210} y={174} icon={UserRound} />
@@ -54,12 +63,12 @@ function MapArt() {
 const sources: { y: number; icon: LucideIcon }[] = [
   { y: 34, icon: FileSpreadsheet },
   { y: 68, icon: Database },
-  { y: 102, icon: Banknote },
+  { y: 102, icon: MessageSquare },
   { y: 136, icon: CalendarCheck },
   { y: 170, icon: Mail },
 ];
 
-function TraceArt() {
+function TraceArt({ hub }: { hub: LucideIcon }) {
   return (
     <>
       <path className="wire" d="M113 102 H177" />
@@ -70,7 +79,7 @@ function TraceArt() {
           d={`M203 102 C250 102 250 ${y} 310 ${y}`}
         />
       ))}
-      <Hub x={95} y={102} />
+      <Hub x={95} y={102} icon={hub} />
       <Node x={190} y={102} icon={Check} />
       {sources.map(({ y, icon }) => (
         <Node key={y} x={323} y={y} icon={icon} />
@@ -79,7 +88,7 @@ function TraceArt() {
   );
 }
 
-function ProofArt() {
+function ProofArt({ hub }: { hub: LucideIcon }) {
   return (
     <>
       <rect className="sheet" x={78} y={50} width={90} height={106} />
@@ -88,7 +97,7 @@ function ProofArt() {
         points="78,122 85,100 91,108 102,74 112,130 119,119 124,135 135,106 140,128 144,101 150,139 156,121 161,142 168,122"
       />
       <path className="wire" d="M174 102 H190 M230 102 H246" />
-      <Hub x={210} y={102} />
+      <Hub x={210} y={102} icon={hub} />
       <rect className="sheet" x={254} y={50} width={90} height={106} />
       <path
         className="area"
@@ -104,51 +113,52 @@ function ProofArt() {
   );
 }
 
-const steps = [
-  {
-    title: "Pilih satu pekerjaan",
-    copy: "Kita bedah satu pekerjaan yang paling menyita waktu: datanya dari mana, siapa yang mengerjakan, dan macetnya di bagian mana.",
-    Art: MapArt,
-  },
-  {
-    title: "Latihan pakai file sendiri",
-    copy: "Tim berlatih dengan file dan format laporan yang biasa dipakai, datanya disamarkan. Setiap angka dari AI dicocokkan ke sel asalnya.",
-    Art: TraceArt,
-  },
-  {
-    title: "Pakai di tutup buku berikutnya",
-    copy: "Hasil latihan dipakai di pekerjaan sungguhan dan dicek penanggung jawabnya. Perkembangannya kami laporkan tiap kuartal lewat Rapor AI.",
-    Art: ProofArt,
-  },
-];
+// The mark in the centre of each drawing belongs to the division.
+const hubs: Record<string, LucideIcon> = {
+  executive: Landmark,
+  sales: Handshake,
+  marketing: Megaphone,
+  "human-capital": UsersRound,
+  finance: Sigma,
+  operations: Package,
+  it: Terminal,
+  legal: Scale,
+  "customer-service": Headset,
+};
+const arts = [MapArt, TraceArt, ProofArt];
 
-export default function FinanceApproachBIZ() {
+export default function SpecialistApproachBIZ({
+  slug,
+  approach,
+}: {
+  slug: string;
+  approach: SpecialistContent["approach"];
+}) {
   return (
     <section className="trace" aria-labelledby="trace-h">
       <div className="wrap trace-head">
         <div>
           <p className="trace-eyebrow">Cara kami bekerja</p>
-          <h2 id="trace-h">Ditanya angkanya dari mana, tim Anda bisa jawab</h2>
+          <h2 id="trace-h">{approach.title}</h2>
         </div>
-        <p>
-          AI bisa salah kutip angka. Jadi sejak latihan pertama, tim Anda
-          dibiasakan mengecek balik ke file sumber. Angka yang tidak ketemu
-          asalnya tidak masuk laporan.
-        </p>
+        <p>{approach.copy}</p>
       </div>
       <div className="wrap">
         <ol className="trace-cards">
-          {steps.map(({ title, copy, Art }) => (
-            <li key={title}>
-              <svg viewBox="0 0 420 204" fill="none" aria-hidden="true">
-                <Art />
-              </svg>
-              <div>
-                <h3>{title}</h3>
-                <p>{copy}</p>
-              </div>
-            </li>
-          ))}
+          {approach.steps.map(([title, copy], i) => {
+            const Art = arts[i];
+            return (
+              <li key={title}>
+                <svg viewBox="0 0 420 204" fill="none" aria-hidden="true">
+                  <Art hub={hubs[slug]} />
+                </svg>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{copy}</p>
+                </div>
+              </li>
+            );
+          })}
         </ol>
       </div>
     </section>

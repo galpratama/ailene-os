@@ -2,16 +2,25 @@
 
 import AppButton from "@/components/buttons/AppButton";
 import AppRange from "@/components/fields/AppRange";
+import type { SpecialistContent } from "@/lib/biz-specialist";
 import { useState } from "react";
 
 // Indonesian overtime rules price one hour at 1/173 of the monthly salary.
 const HOURS_PER_MONTH = 173;
 const number = new Intl.NumberFormat("id-ID", { maximumFractionDigits: 0 });
 
-export default function FinanceROIBIZ() {
-  const [people, setPeople] = useState(5);
-  const [hours, setHours] = useState(20);
-  const [salary, setSalary] = useState(12);
+export default function SpecialistROIBIZ({
+  slug,
+  team,
+  start,
+}: {
+  slug: string;
+  team: string;
+  start: SpecialistContent["roi"];
+}) {
+  const [people, setPeople] = useState(start.people);
+  const [hours, setHours] = useState(start.hoursValue);
+  const [salary, setSalary] = useState(start.salary);
   const [saving, setSaving] = useState(25);
   const saved = (people * hours * 12 * saving) / 100;
   const value = (saved * salary) / HOURS_PER_MONTH;
@@ -29,7 +38,7 @@ export default function FinanceROIBIZ() {
         <div className="roi">
           <div className="roi-form">
             <AppRange
-              label="Jumlah orang di tim finance"
+              label={`Jumlah orang di ${team}`}
               value={people}
               display={`${people} orang`}
               min={1}
@@ -37,7 +46,7 @@ export default function FinanceROIBIZ() {
               onChange={setPeople}
             />
             <AppRange
-              label="Waktu untuk menyalin, mencocokkan, dan menulis laporan, per orang"
+              label={start.hours}
               value={hours}
               display={`${hours} jam/bulan`}
               min={4}
@@ -50,7 +59,7 @@ export default function FinanceROIBIZ() {
               value={salary}
               display={`Rp${salary} juta/bulan`}
               min={5}
-              max={50}
+              max={100}
               onChange={setSalary}
             />
             <AppRange
@@ -82,7 +91,7 @@ export default function FinanceROIBIZ() {
               variant="lime"
               size="cta"
               className="btn lime"
-              ctaId="div_finance_roi_konsultasi"
+              ctaId={`div_${slug}_roi_konsultasi`}
             >
               Hitung pakai data tim saya
             </AppButton>

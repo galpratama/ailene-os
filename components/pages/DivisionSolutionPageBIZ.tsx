@@ -1,18 +1,9 @@
 import "@/app/biz-solutions.css";
-import "@/app/biz-finance.css";
-import FinanceActsBIZ from "@/components/static-sections/FinanceActsBIZ";
-import FinanceApproachBIZ from "@/components/static-sections/FinanceApproachBIZ";
-import FinanceMonthEndBIZ from "@/components/static-sections/FinanceMonthEndBIZ";
-import FinanceReturnsBIZ from "@/components/static-sections/FinanceReturnsBIZ";
-import FinanceROIBIZ from "@/components/static-sections/FinanceROIBIZ";
+import "@/app/biz-specialist.css";
 import AppButton from "@/components/buttons/AppButton";
-import FinanceTickerBIZ from "@/components/elements/FinanceTickerBIZ";
 import ShellV2BIZ from "@/components/elements/ShellV2BIZ";
-import SolutionFanBIZ from "@/components/elements/SolutionFanBIZ";
-import SolutionMockupBIZ from "@/components/elements/SolutionMockupBIZ";
-import SolutionStatusLabelBIZ from "@/components/labels/SolutionStatusLabelBIZ";
+import SpecialistTickerBIZ from "@/components/elements/SpecialistTickerBIZ";
 import {
-  SolutionAnswerBIZ,
   SolutionCrumbsBIZ,
   SolutionFAQBIZ,
   SolutionSchemaBIZ,
@@ -21,17 +12,23 @@ import {
 } from "@/components/elements/SolutionContentBIZ";
 import SolutionCTABIZ from "@/components/static-sections/SolutionCTABIZ";
 import LeadFormV2BIZ from "@/components/static-sections/LeadFormV2BIZ";
+import SpecialistActsBIZ from "@/components/static-sections/SpecialistActsBIZ";
+import SpecialistApproachBIZ from "@/components/static-sections/SpecialistApproachBIZ";
+import SpecialistReturnsBIZ from "@/components/static-sections/SpecialistReturnsBIZ";
+import SpecialistROIBIZ from "@/components/static-sections/SpecialistROIBIZ";
+import SpecialistStoryBIZ from "@/components/static-sections/SpecialistStoryBIZ";
 import {
-  solutionActivities,
   solutionDivisions,
   solutionIndustries,
-  solutionInputs,
   solutionSchema,
   solutionServiceSchema,
   type DivisionSolution,
 } from "@/lib/biz-solutions";
 import { hostGrotesk } from "@/lib/biz-fonts";
+import { getSpecialistContent } from "@/lib/biz-specialist";
 import Image from "next/image";
+
+const COUNTS = ["", "Satu", "Dua", "Tiga", "Empat", "Lima", "Enam", "Tujuh"];
 
 export default function DivisionSolutionPageBIZ({
   division: d,
@@ -48,25 +45,12 @@ export default function DivisionSolutionPageBIZ({
     ["Per divisi", "/specialist"],
     [d.short, path],
   ];
-  const finance = d.slug === "finance";
-  const s = d.sections;
-  const fan = (
-    <SolutionFanBIZ
-      title={`Dari ${solutionInputs[d.slug].toLowerCase()} jadi ${d.acts.length} output`}
-      input={solutionInputs[d.slug]}
-      inputKind={solutionActivities[d.acts[0].id][0]}
-      items={d.acts.map((a) => ({
-        href: `#${a.id}`,
-        kind: solutionActivities[a.id][0],
-        label: a.name,
-      }))}
-      foot="Dipakai, dicek, lalu dilaporkan per kuartal di Rapor AI."
-    />
-  );
+  const content = getSpecialistContent(d.slug);
+  const team = `tim ${d.short}`;
   return (
     <ShellV2BIZ
       page="specialist"
-      className={finance ? `biz-theme-finance ${hostGrotesk.variable}` : ""}
+      className={`biz-theme-specialist ${hostGrotesk.variable}`}
     >
       <div className="biz-solutions">
         <SolutionSchemaBIZ
@@ -79,7 +63,7 @@ export default function DivisionSolutionPageBIZ({
           )}
         />
         <section className="hero liquid">
-          {finance && <div className="grain" aria-hidden="true" />}
+          <div className="grain" aria-hidden="true" />
           <div className="wrap">
             <SolutionCrumbsBIZ items={crumbs} />
             <div className="hero-grid">
@@ -88,7 +72,7 @@ export default function DivisionSolutionPageBIZ({
                   <span className="h1-pre">{d.pre}</span>
                   {d.h1}
                 </h1>
-                <p className="who">{s?.lead ?? d.who}</p>
+                <p className="who">{content.lead}</p>
                 <div className="btns">
                   <AppButton
                     href="#konsultasi"
@@ -98,7 +82,7 @@ export default function DivisionSolutionPageBIZ({
                     trackPlacement="hero"
                     ctaId={`div_${d.slug}_hero_konsultasi`}
                   >
-                    {s?.cta ?? `Bahas kebutuhan tim ${d.short}`}
+                    Konsultasi gratis 20 menit
                   </AppButton>
                   <AppButton
                     href="#aktivitas"
@@ -106,111 +90,36 @@ export default function DivisionSolutionPageBIZ({
                     size="cta"
                     className="btn ghost"
                   >
-                    Lihat {d.acts.length} {finance ? "pekerjaan" : "aktivitas"}
+                    Lihat {d.acts.length} pekerjaan
                   </AppButton>
                 </div>
               </div>
-              {finance ? (
-                <Image
-                  className="hero-art"
-                  src="/biz/finance-hero-3d-light.webp"
-                  alt=""
-                  width={960}
-                  height={1168}
-                  preload
-                />
-              ) : (
-                fan
-              )}
+              <Image
+                className={`hero-art ${content.grounded ? "" : "float"}`}
+                src={`/biz/specialist/${d.slug}.webp`}
+                alt=""
+                width={960}
+                height={content.grounded ? 1248 : 1120}
+                preload
+              />
             </div>
           </div>
         </section>
-        {finance && <FinanceTickerBIZ acts={d.acts} />}
-        {finance ? (
-          <>
-            <FinanceMonthEndBIZ />
-            <FinanceApproachBIZ />
-          </>
-        ) : (
-          <section className="band tight !pt-0">
-            <div className="wrap">
-              <SolutionAnswerBIZ>{d.answer}</SolutionAnswerBIZ>
-            </div>
-          </section>
-        )}
+        <SpecialistTickerBIZ acts={d.acts} />
+        <SpecialistStoryBIZ story={content.story} />
+        <SpecialistApproachBIZ slug={d.slug} approach={content.approach} />
         <section className="band alt" id="aktivitas" aria-labelledby="act-h">
           <div className="wrap">
             <div className="sec-head">
               <h2 id="act-h">
-                {s?.acts[0] ?? `Pekerjaan ${d.short} yang bisa dibantu AI`}
+                {COUNTS[d.acts.length]} pekerjaan {d.short} yang bisa dibantu AI
               </h2>
               <p>
-                {s?.acts[1] ??
-                  "Sebelum, lalu sesudah. Detail cara kerja dan cara mengecek hasilnya ada di setiap kartu."}
+                Mulai dari yang paling mirip dengan kondisi tim Anda. Tiap kartu
+                punya ukuran yang kita pantau bersama.
               </p>
             </div>
-            {finance ? (
-              <FinanceActsBIZ acts={d.acts} />
-            ) : (
-              <div className="acts2">
-                {d.acts.map((a) => {
-                  const [kind, params, check] = solutionActivities[a.id];
-                  return (
-                    <article className="act2" id={a.id} key={a.id}>
-                      <div className="txt">
-                        <h3>{a.name}</h3>
-                        <p className="prob">
-                          <SolutionStatusLabelBIZ tone="problem">
-                            Masalah
-                          </SolutionStatusLabelBIZ>
-                          {a.problem}
-                        </p>
-                        <p className="out">{a.output}</p>
-                        <SolutionStatusLabelBIZ tone="checked">
-                          {check}
-                        </SolutionStatusLabelBIZ>
-                      </div>
-                      <div className="stage" aria-hidden="true">
-                        <div className="before">
-                          <i />
-                          <i />
-                          <i />
-                          <b>Sebelum</b>
-                        </div>
-                        <div className="arrow">
-                          <svg viewBox="0 0 74 40" preserveAspectRatio="none">
-                            <path d="M2 20 H72" />
-                          </svg>
-                          <span className="pill">Tim + AI</span>
-                        </div>
-                        <div className="after">
-                          <SolutionMockupBIZ kind={kind} params={params} />
-                        </div>
-                      </div>
-                      <details className="more-d">
-                        <summary>Lihat detail</summary>
-                        <dl>
-                          {[
-                            ["Yang dikerjakan tim dengan AI", a.ai],
-                            ["Cara mengecek hasil", a.check],
-                            ["Output yang dibawa pulang", a.output],
-                            [
-                              "Tools",
-                              `${a.tools} (lisensi milik perusahaan Anda)`,
-                            ],
-                          ].map(([label, text]) => (
-                            <div key={label}>
-                              <dt>{label}</dt>
-                              <dd>{text}</dd>
-                            </div>
-                          ))}
-                        </dl>
-                      </details>
-                    </article>
-                  );
-                })}
-              </div>
-            )}
+            <SpecialistActsBIZ acts={d.acts} details={content.acts} />
             {d.also && (
               <div className="also">
                 <h3>Juga dibahas</h3>
@@ -230,18 +139,11 @@ export default function DivisionSolutionPageBIZ({
             </p>
           </div>
         </section>
-        {finance && (
-          <>
-            <FinanceReturnsBIZ />
-            <FinanceROIBIZ />
-          </>
-        )}
+        <SpecialistReturnsBIZ quote={content.quote} returns={content.returns} />
+        <SpecialistROIBIZ slug={d.slug} team={team} start={content.roi} />
         <SolutionSectionBIZ
-          title={s?.industries[0] ?? `${d.short} di industri Anda`}
-          copy={
-            s?.industries[1] ??
-            "Contoh kasus disesuaikan dengan cara kerja industri masing-masing."
-          }
+          title="Contohnya kami sesuaikan dengan industri Anda"
+          copy={content.industries.copy}
           id="ind-h"
         >
           <div className="tiles">
@@ -250,47 +152,35 @@ export default function DivisionSolutionPageBIZ({
               return (
                 <a className="tile" key={slug} href={`/industri/${slug}`}>
                   <h3>{industry.name}</h3>
-                  <p>
-                    {s?.tiles[slug] ??
-                      industry.uses.find((u) =>
-                        u[0]
-                          .toLowerCase()
-                          .includes(d.short.split(" ")[0].toLowerCase()),
-                      )?.[3] ??
-                      industry.uses[0][3]}
-                  </p>
-                  <span className="go">
-                    Lihat {finance ? "contoh" : "use case"} {industry.short}
-                  </span>
+                  <p>{content.industries.tiles[slug]}</p>
+                  <span className="go">Lihat contoh {industry.short}</span>
                 </a>
               );
             })}
           </div>
         </SolutionSectionBIZ>
         <SolutionSectionBIZ
-          title={s?.programs[0] ?? `Cara Ailene membantu tim ${d.short}`}
-          copy={
-            s?.programs[1] ??
-            "Konsultasi untuk memilih apa yang dikerjakan dulu, training agar tim bisa melakukannya sendiri, dan otomasi untuk yang sudah terbukti."
-          }
+          title="Mulai dari satu pekerjaan dulu"
+          copy="Kita pilih pekerjaannya lewat konsultasi, lalu tim Anda dilatih. Kalau sudah terbukti jalan, baru diotomasi."
           id="prog-h"
           tone="alt"
           split
         >
           <div>
-            <SolutionServicesBIZ team={d.short} copies={s?.services} />
+            <SolutionServicesBIZ
+              team={d.short}
+              copies={[
+                `Kita petakan pekerjaan ${team}, pilih mana yang dikerjakan dulu, dan susun aturan pemakaian AI-nya.`,
+                "Tim berlatih dengan pekerjaannya sendiri. Bisa 1 sesi, 2 sesi, atau Transformation Sprint 10 minggu.",
+                "Yang sudah terbukti di kelas kami jadikan alur kerja otomatis di sistem Anda.",
+              ]}
+            />
           </div>
         </SolutionSectionBIZ>
         <SolutionFAQBIZ faq={d.faq} />
         <SolutionCTABIZ
-          title={
-            s?.final[0] ??
-            `Pekerjaan ${d.short} mana yang ingin diperbaiki dulu?`
-          }
-          body={
-            s?.final[1] ??
-            "Kita petakan satu proses yang paling cepat memberi hasil, dalam konsultasi 20 menit bersama AI Adoption Consultant kami."
-          }
+          title={content.final}
+          body="Ceritakan ke kami. Dalam 20 menit, kita pilih satu pekerjaan yang paling cepat terasa hasilnya dan tentukan langkah pertamanya."
           ctaId={`div_${d.slug}`}
         />
         <section className="band tight" aria-label="Divisi lain">

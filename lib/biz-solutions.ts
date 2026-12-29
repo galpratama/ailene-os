@@ -45,9 +45,6 @@ export interface SolutionActivity {
   output: string;
   check: string;
   tools: string;
-  // Published research, always shown with its source; never an Ailene result.
-  metric?: { value: string; text: string; source: string; url: string };
-  kpi?: string;
 }
 interface SolutionBase {
   slug: string;
@@ -61,20 +58,8 @@ interface SolutionBase {
   answer: string;
   faq: string[][];
 }
-// Division-specific wording; divisions without it use the shared page copy.
-interface DivisionSections {
-  lead: string;
-  cta: string;
-  acts: string[];
-  industries: string[];
-  tiles: Record<string, string>;
-  programs: string[];
-  services: string[];
-  final: string[];
-}
 export interface DivisionSolution extends SolutionBase {
   who: string;
-  sections?: DivisionSections;
   acts: SolutionActivity[];
   industries: string[];
   also?: { id: string; name: string; text: string }[];
@@ -95,7 +80,6 @@ export const solutionActivities = content.activities as unknown as Record<
   string,
   [MockupKind, MockupParams, string]
 >;
-export const solutionInputs: Record<string, string> = content.inputs;
 export const solutionAreas = content.areas as Record<string, MockupKind>;
 export const SOLUTIONS_UPDATED = content.updated;
 export const SOLUTIONS_UPDATED_ISO = content.updatedISO;
