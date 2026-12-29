@@ -1169,6 +1169,13 @@
     }
   }
 
+  .biz-theme-specialist .biz-solutions .faq {
+    max-width: none;
+  }
+  .biz-theme-specialist .biz-solutions .faq p {
+    max-width: 80ch;
+  }
+
   .biz-theme-specialist .biz-solutions .cta p a {
     color: var(--v2-leaf);
   }
