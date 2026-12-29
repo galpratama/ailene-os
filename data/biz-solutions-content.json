@@ -355,7 +355,14 @@
           "ai": "Dari tabel laporan, AI menyusun slide dan ringkasannya: apa yang berubah bulan ini, kenapa, dan apa yang perlu diputuskan direksi.",
           "output": "Template slide laporan bulanan",
           "check": "Controller mencocokkan setiap angka di slide dengan laporan final.",
-          "tools": "Copilot, Claude"
+          "tools": "Copilot, Claude",
+          "metric": {
+            "value": "46%",
+            "text": "waktu tim FP&A habis untuk mengumpulkan dan mengecek data, bukan menganalisisnya.",
+            "source": "FP&A Trends Survey 2025",
+            "url": "https://fpa-trends.com/fp-research/fpa-trends-survey-2025-ambition-execution-how-leading-fpa-teams-turn-insights-impact"
+          },
+          "kpi": "Jam kerja dari buku ditutup sampai slide siap."
         },
         {
           "id": "varians",
@@ -364,7 +371,14 @@
           "ai": "AI membandingkan anggaran dengan realisasi, lalu membuat draf penjelasan untuk pos yang selisihnya besar (variance analysis). Latihannya memakai laporan bulan lalu yang sudah disamarkan.",
           "output": "Template penjelasan selisih anggaran",
           "check": "Setiap angka di penjelasan dicocokkan ke sel asalnya di Excel.",
-          "tools": "Copilot in Excel"
+          "tools": "Copilot in Excel",
+          "metric": {
+            "value": "12%",
+            "text": "lebih rinci buku besar perusahaan yang memakai AI untuk pembukuan.",
+            "source": "Stanford & MIT, 2025",
+            "url": "https://www.gsb.stanford.edu/insights/ai-reshaping-accounting-jobs-doing-boring-stuff"
+          },
+          "kpi": "Waktu menjawab pertanyaan direksi, dan jumlah pos yang sudah ada penjelasannya."
         },
         {
           "id": "closing",
@@ -373,7 +387,14 @@
           "ai": "Tim menceritakan langkah yang selama ini dijalankan. AI merapikannya jadi SOP dan checklist, lengkap dengan catatan siapa yang mengecek.",
           "output": "SOP dan checklist tutup buku",
           "check": "Rekan lain mencoba closing dari SOP itu tanpa perlu bertanya, dan catatan pengecekannya lengkap.",
-          "tools": "Claude, ChatGPT"
+          "tools": "Claude, ChatGPT",
+          "metric": {
+            "value": "7,5 hari",
+            "text": "lebih cepat laporan bulanan selesai di tangan akuntan yang memakai AI.",
+            "source": "Stanford & MIT, 2025",
+            "url": "https://www.gsb.stanford.edu/insights/ai-reshaping-accounting-jobs-doing-boring-stuff"
+          },
+          "kpi": "Jumlah hari tutup buku, dan langkah yang masih bergantung pada satu orang."
         },
         {
           "id": "ap-ar",
@@ -382,7 +403,14 @@
           "ai": "AI merapikan daftar umur piutang dan utang, menandai selisih dan transaksi yang janggal, lalu membuat draf email penagihan.",
           "output": "Daftar periksa piutang dan utang, plus draf penagihan",
           "check": "Tim memeriksa temuan AI sebelum koreksi dicatat atau penagihan dikirim.",
-          "tools": "Copilot in Excel, ChatGPT"
+          "tools": "Copilot in Excel, ChatGPT",
+          "metric": {
+            "value": "20 menit",
+            "text": "dihemat per akun saat tim treasury Microsoft mencocokkan piutang dengan Copilot.",
+            "source": "CFO Dive, 2024",
+            "url": "https://www.cfodive.com/news/microsoft-finance-copilot-generativeai-software/727176/"
+          },
+          "kpi": "Jam rekonsiliasi per bulan, selisih yang belum terjelaskan, dan umur piutang."
         },
         {
           "id": "forecast-budget",
@@ -391,7 +419,14 @@
           "ai": "AI membantu membuat tiga skenario dari asumsi yang sedang dipakai, plus satu template anggaran per unit yang asumsinya tertulis jelas.",
           "output": "Model tiga skenario dan template anggaran",
           "check": "Rumusnya diaudit, asumsinya disetujui pemilik forecast.",
-          "tools": "Copilot in Excel, Claude"
+          "tools": "Copilot in Excel, Claude",
+          "metric": {
+            "value": "29%",
+            "text": "tim FP&A butuh lebih dari 10 hari kerja untuk menyelesaikan satu forecast.",
+            "source": "FP&A Trends Survey 2025",
+            "url": "https://fpa-trends.com/fp-research/fpa-trends-survey-2025-ambition-execution-how-leading-fpa-teams-turn-insights-impact"
+          },
+          "kpi": "Hari kerja untuk satu forecast, dan selisihnya dengan realisasi."
         }
       ],
       "faq": [
@@ -424,7 +459,7 @@
         "cta": "Konsultasi gratis 20 menit",
         "acts": [
           "Lima pekerjaan finance yang bisa dibantu AI",
-          "Mulai dari yang paling mirip dengan kondisi tim Anda. Tiap kartu menjelaskan cara kerjanya dan cara mengecek hasilnya."
+          "Mulai dari yang paling mirip dengan kondisi tim Anda. Tiap kartu punya angka dari riset dan ukuran yang kita pantau bersama."
         ],
         "industries": [
           "Contohnya kami sesuaikan dengan industri Anda",

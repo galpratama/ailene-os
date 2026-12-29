@@ -1,7 +1,10 @@
 import "@/app/biz-solutions.css";
 import "@/app/biz-finance.css";
+import FinanceActsBIZ from "@/components/static-sections/FinanceActsBIZ";
 import FinanceApproachBIZ from "@/components/static-sections/FinanceApproachBIZ";
 import FinanceMonthEndBIZ from "@/components/static-sections/FinanceMonthEndBIZ";
+import FinanceReturnsBIZ from "@/components/static-sections/FinanceReturnsBIZ";
+import FinanceROIBIZ from "@/components/static-sections/FinanceROIBIZ";
 import AppButton from "@/components/buttons/AppButton";
 import FinanceTickerBIZ from "@/components/elements/FinanceTickerBIZ";
 import ShellV2BIZ from "@/components/elements/ShellV2BIZ";
@@ -110,7 +113,7 @@ export default function DivisionSolutionPageBIZ({
               {finance ? (
                 <Image
                   className="hero-art"
-                  src="/biz/finance-hero-3d.webp"
+                  src="/biz/finance-hero-3d-light.webp"
                   alt=""
                   width={960}
                   height={1168}
@@ -146,64 +149,68 @@ export default function DivisionSolutionPageBIZ({
                   "Sebelum, lalu sesudah. Detail cara kerja dan cara mengecek hasilnya ada di setiap kartu."}
               </p>
             </div>
-            <div className="acts2">
-              {d.acts.map((a) => {
-                const [kind, params, check] = solutionActivities[a.id];
-                return (
-                  <article className="act2" id={a.id} key={a.id}>
-                    <div className="txt">
-                      <h3>{a.name}</h3>
-                      <p className="prob">
-                        <SolutionStatusLabelBIZ tone="problem">
-                          Masalah
+            {finance ? (
+              <FinanceActsBIZ acts={d.acts} />
+            ) : (
+              <div className="acts2">
+                {d.acts.map((a) => {
+                  const [kind, params, check] = solutionActivities[a.id];
+                  return (
+                    <article className="act2" id={a.id} key={a.id}>
+                      <div className="txt">
+                        <h3>{a.name}</h3>
+                        <p className="prob">
+                          <SolutionStatusLabelBIZ tone="problem">
+                            Masalah
+                          </SolutionStatusLabelBIZ>
+                          {a.problem}
+                        </p>
+                        <p className="out">{a.output}</p>
+                        <SolutionStatusLabelBIZ tone="checked">
+                          {check}
                         </SolutionStatusLabelBIZ>
-                        {a.problem}
-                      </p>
-                      <p className="out">{a.output}</p>
-                      <SolutionStatusLabelBIZ tone="checked">
-                        {check}
-                      </SolutionStatusLabelBIZ>
-                    </div>
-                    <div className="stage" aria-hidden="true">
-                      <div className="before">
-                        <i />
-                        <i />
-                        <i />
-                        <b>Sebelum</b>
                       </div>
-                      <div className="arrow">
-                        <svg viewBox="0 0 74 40" preserveAspectRatio="none">
-                          <path d="M2 20 H72" />
-                        </svg>
-                        <span className="pill">Tim + AI</span>
+                      <div className="stage" aria-hidden="true">
+                        <div className="before">
+                          <i />
+                          <i />
+                          <i />
+                          <b>Sebelum</b>
+                        </div>
+                        <div className="arrow">
+                          <svg viewBox="0 0 74 40" preserveAspectRatio="none">
+                            <path d="M2 20 H72" />
+                          </svg>
+                          <span className="pill">Tim + AI</span>
+                        </div>
+                        <div className="after">
+                          <SolutionMockupBIZ kind={kind} params={params} />
+                        </div>
                       </div>
-                      <div className="after">
-                        <SolutionMockupBIZ kind={kind} params={params} />
-                      </div>
-                    </div>
-                    <details className="more-d">
-                      <summary>Lihat detail</summary>
-                      <dl>
-                        {[
-                          ["Yang dikerjakan tim dengan AI", a.ai],
-                          ["Cara mengecek hasil", a.check],
-                          ["Output yang dibawa pulang", a.output],
-                          [
-                            "Tools",
-                            `${a.tools} (lisensi milik perusahaan Anda)`,
-                          ],
-                        ].map(([label, text]) => (
-                          <div key={label}>
-                            <dt>{label}</dt>
-                            <dd>{text}</dd>
-                          </div>
-                        ))}
-                      </dl>
-                    </details>
-                  </article>
-                );
-              })}
-            </div>
+                      <details className="more-d">
+                        <summary>Lihat detail</summary>
+                        <dl>
+                          {[
+                            ["Yang dikerjakan tim dengan AI", a.ai],
+                            ["Cara mengecek hasil", a.check],
+                            ["Output yang dibawa pulang", a.output],
+                            [
+                              "Tools",
+                              `${a.tools} (lisensi milik perusahaan Anda)`,
+                            ],
+                          ].map(([label, text]) => (
+                            <div key={label}>
+                              <dt>{label}</dt>
+                              <dd>{text}</dd>
+                            </div>
+                          ))}
+                        </dl>
+                      </details>
+                    </article>
+                  );
+                })}
+              </div>
+            )}
             {d.also && (
               <div className="also">
                 <h3>Juga dibahas</h3>
@@ -223,6 +230,12 @@ export default function DivisionSolutionPageBIZ({
             </p>
           </div>
         </section>
+        {finance && (
+          <>
+            <FinanceReturnsBIZ />
+            <FinanceROIBIZ />
+          </>
+        )}
         <SolutionSectionBIZ
           title={s?.industries[0] ?? `${d.short} di industri Anda`}
           copy={

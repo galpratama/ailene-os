@@ -45,6 +45,9 @@ export interface SolutionActivity {
   output: string;
   check: string;
   tools: string;
+  // Published research, always shown with its source; never an Ailene result.
+  metric?: { value: string; text: string; source: string; url: string };
+  kpi?: string;
 }
 interface SolutionBase {
   slug: string;
@@ -85,7 +88,8 @@ export interface IndustrySolution extends SolutionBase {
 }
 
 // Copy and mappings supplied in Ailene_biz_halaman_baru_v5, 16 December 2026.
-export const solutionDivisions: DivisionSolution[] = content.divisions as DivisionSolution[];
+export const solutionDivisions: DivisionSolution[] =
+  content.divisions as DivisionSolution[];
 export const solutionIndustries: IndustrySolution[] = content.industries;
 export const solutionActivities = content.activities as unknown as Record<
   string,
