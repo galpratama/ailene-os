@@ -1,6 +1,7 @@
 import "@/app/biz-solutions.css";
 import "@/app/biz-finance.css";
 import FinanceApproachBIZ from "@/components/static-sections/FinanceApproachBIZ";
+import FinanceMonthEndBIZ from "@/components/static-sections/FinanceMonthEndBIZ";
 import AppButton from "@/components/buttons/AppButton";
 import FinanceTickerBIZ from "@/components/elements/FinanceTickerBIZ";
 import ShellV2BIZ from "@/components/elements/ShellV2BIZ";
@@ -45,6 +46,7 @@ export default function DivisionSolutionPageBIZ({
     [d.short, path],
   ];
   const finance = d.slug === "finance";
+  const s = d.sections;
   const fan = (
     <SolutionFanBIZ
       title={`Dari ${solutionInputs[d.slug].toLowerCase()} jadi ${d.acts.length} output`}
@@ -83,7 +85,7 @@ export default function DivisionSolutionPageBIZ({
                   <span className="h1-pre">{d.pre}</span>
                   {d.h1}
                 </h1>
-                <p className="who">{d.who}</p>
+                <p className="who">{s?.lead ?? d.who}</p>
                 <div className="btns">
                   <AppButton
                     href="#konsultasi"
@@ -93,7 +95,7 @@ export default function DivisionSolutionPageBIZ({
                     trackPlacement="hero"
                     ctaId={`div_${d.slug}_hero_konsultasi`}
                   >
-                    Bahas kebutuhan tim {d.short}
+                    {s?.cta ?? `Bahas kebutuhan tim ${d.short}`}
                   </AppButton>
                   <AppButton
                     href="#aktivitas"
@@ -101,7 +103,7 @@ export default function DivisionSolutionPageBIZ({
                     size="cta"
                     className="btn ghost"
                   >
-                    Lihat {d.acts.length} aktivitas
+                    Lihat {d.acts.length} {finance ? "pekerjaan" : "aktivitas"}
                   </AppButton>
                 </div>
               </div>
@@ -121,20 +123,27 @@ export default function DivisionSolutionPageBIZ({
           </div>
         </section>
         {finance && <FinanceTickerBIZ acts={d.acts} />}
-        <section className="band tight !pt-0">
-          <div className={`wrap ${finance ? "answer-split" : ""}`}>
-            <SolutionAnswerBIZ>{d.answer}</SolutionAnswerBIZ>
-            {finance && <div className="glow-frame">{fan}</div>}
-          </div>
-        </section>
-        {finance && <FinanceApproachBIZ />}
+        {finance ? (
+          <>
+            <FinanceMonthEndBIZ />
+            <FinanceApproachBIZ />
+          </>
+        ) : (
+          <section className="band tight !pt-0">
+            <div className="wrap">
+              <SolutionAnswerBIZ>{d.answer}</SolutionAnswerBIZ>
+            </div>
+          </section>
+        )}
         <section className="band alt" id="aktivitas" aria-labelledby="act-h">
           <div className="wrap">
             <div className="sec-head">
-              <h2 id="act-h">Pekerjaan {d.short} yang bisa dibantu AI</h2>
+              <h2 id="act-h">
+                {s?.acts[0] ?? `Pekerjaan ${d.short} yang bisa dibantu AI`}
+              </h2>
               <p>
-                Sebelum, lalu sesudah. Detail cara kerja dan cara mengecek
-                hasilnya ada di setiap kartu.
+                {s?.acts[1] ??
+                  "Sebelum, lalu sesudah. Detail cara kerja dan cara mengecek hasilnya ada di setiap kartu."}
               </p>
             </div>
             <div className="acts2">
@@ -215,8 +224,11 @@ export default function DivisionSolutionPageBIZ({
           </div>
         </section>
         <SolutionSectionBIZ
-          title={`${d.short} di industri Anda`}
-          copy="Contoh kasus disesuaikan dengan cara kerja industri masing-masing."
+          title={s?.industries[0] ?? `${d.short} di industri Anda`}
+          copy={
+            s?.industries[1] ??
+            "Contoh kasus disesuaikan dengan cara kerja industri masing-masing."
+          }
           id="ind-h"
         >
           <div className="tiles">
@@ -226,33 +238,46 @@ export default function DivisionSolutionPageBIZ({
                 <a className="tile" key={slug} href={`/industri/${slug}`}>
                   <h3>{industry.name}</h3>
                   <p>
-                    {industry.uses.find((u) =>
-                      u[0]
-                        .toLowerCase()
-                        .includes(d.short.split(" ")[0].toLowerCase()),
-                    )?.[3] ?? industry.uses[0][3]}
+                    {s?.tiles[slug] ??
+                      industry.uses.find((u) =>
+                        u[0]
+                          .toLowerCase()
+                          .includes(d.short.split(" ")[0].toLowerCase()),
+                      )?.[3] ??
+                      industry.uses[0][3]}
                   </p>
-                  <span className="go">Lihat use case {industry.short}</span>
+                  <span className="go">
+                    Lihat {finance ? "contoh" : "use case"} {industry.short}
+                  </span>
                 </a>
               );
             })}
           </div>
         </SolutionSectionBIZ>
         <SolutionSectionBIZ
-          title={`Cara Ailene membantu tim ${d.short}`}
-          copy="Konsultasi untuk memilih apa yang dikerjakan dulu, training agar tim bisa melakukannya sendiri, dan otomasi untuk yang sudah terbukti."
+          title={s?.programs[0] ?? `Cara Ailene membantu tim ${d.short}`}
+          copy={
+            s?.programs[1] ??
+            "Konsultasi untuk memilih apa yang dikerjakan dulu, training agar tim bisa melakukannya sendiri, dan otomasi untuk yang sudah terbukti."
+          }
           id="prog-h"
           tone="alt"
           split
         >
           <div>
-            <SolutionServicesBIZ team={d.short} />
+            <SolutionServicesBIZ team={d.short} copies={s?.services} />
           </div>
         </SolutionSectionBIZ>
         <SolutionFAQBIZ faq={d.faq} />
         <SolutionCTABIZ
-          title={`Pekerjaan ${d.short} mana yang ingin diperbaiki dulu?`}
-          body="Kita petakan satu proses yang paling cepat memberi hasil, dalam konsultasi 20 menit bersama AI Adoption Consultant kami."
+          title={
+            s?.final[0] ??
+            `Pekerjaan ${d.short} mana yang ingin diperbaiki dulu?`
+          }
+          body={
+            s?.final[1] ??
+            "Kita petakan satu proses yang paling cepat memberi hasil, dalam konsultasi 20 menit bersama AI Adoption Consultant kami."
+          }
           ctaId={`div_${d.slug}`}
         />
         <section className="band tight" aria-label="Divisi lain">

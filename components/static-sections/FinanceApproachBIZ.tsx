@@ -99,31 +99,25 @@ function ProofArt() {
         pathLength={1}
         points="254,150 265,144 278,133 298,126 330,92 344,62"
       />
-      <Presentation
-        x={322}
-        y={26}
-        width={16}
-        height={16}
-        strokeWidth={1.75}
-      />
+      <Presentation x={322} y={26} width={16} height={16} strokeWidth={1.75} />
     </>
   );
 }
 
 const steps = [
   {
-    title: "Titik awal",
-    copy: "Kita petakan satu proses finance: datanya datang dari mana, siapa yang mengerjakan, dan bagian mana yang paling menyita waktu.",
+    title: "Pilih satu pekerjaan",
+    copy: "Kita bedah satu pekerjaan yang paling menyita waktu: datanya dari mana, siapa yang mengerjakan, dan macetnya di bagian mana.",
     Art: MapArt,
   },
   {
-    title: "Telusuri",
-    copy: "Setiap angka di output AI dilacak ke sel sumbernya. Temuan diperiksa manual sebelum koreksi dicatat atau penagihan dikirim.",
+    title: "Latihan pakai file sendiri",
+    copy: "Tim berlatih dengan file dan format laporan yang biasa dipakai, datanya disamarkan. Setiap angka dari AI dicocokkan ke sel asalnya.",
     Art: TraceArt,
   },
   {
-    title: "Bukti",
-    copy: "Hasilnya dipakai tim, dicek pemilik prosesnya, lalu dilaporkan per kuartal di Rapor AI.",
+    title: "Pakai di tutup buku berikutnya",
+    copy: "Hasil latihan dipakai di pekerjaan sungguhan dan dicek penanggung jawabnya. Perkembangannya kami laporkan tiap kuartal lewat Rapor AI.",
     Art: ProofArt,
   },
 ];
@@ -134,11 +128,12 @@ export default function FinanceApproachBIZ() {
       <div className="wrap trace-head">
         <div>
           <p className="trace-eyebrow">Cara kami bekerja</p>
-          <h2 id="trace-h">Kami hanya pakai angka yang bisa ditelusuri</h2>
+          <h2 id="trace-h">Ditanya angkanya dari mana, tim Anda bisa jawab</h2>
         </div>
         <p>
-          AI boleh mempercepat susunan laporan. Kalau sebuah angka tidak bisa
-          dilacak ke sumbernya, angka itu tidak masuk ke laporan.
+          AI bisa salah kutip angka. Jadi sejak latihan pertama, tim Anda
+          dibiasakan mengecek balik ke file sumber. Angka yang tidak ketemu
+          asalnya tidak masuk laporan.
         </p>
       </div>
       <div className="wrap">

@@ -58,8 +58,20 @@ interface SolutionBase {
   answer: string;
   faq: string[][];
 }
+// Division-specific wording; divisions without it use the shared page copy.
+interface DivisionSections {
+  lead: string;
+  cta: string;
+  acts: string[];
+  industries: string[];
+  tiles: Record<string, string>;
+  programs: string[];
+  services: string[];
+  final: string[];
+}
 export interface DivisionSolution extends SolutionBase {
   who: string;
+  sections?: DivisionSections;
   acts: SolutionActivity[];
   industries: string[];
   also?: { id: string; name: string; text: string }[];
@@ -73,7 +85,7 @@ export interface IndustrySolution extends SolutionBase {
 }
 
 // Copy and mappings supplied in Ailene_biz_halaman_baru_v5, 16 December 2026.
-export const solutionDivisions: DivisionSolution[] = content.divisions;
+export const solutionDivisions: DivisionSolution[] = content.divisions as DivisionSolution[];
 export const solutionIndustries: IndustrySolution[] = content.industries;
 export const solutionActivities = content.activities as unknown as Record<
   string,

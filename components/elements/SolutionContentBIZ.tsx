@@ -159,7 +159,13 @@ export function SolutionProofBIZ() {
   );
 }
 
-export function SolutionServicesBIZ({ team }: { team: string }) {
+export function SolutionServicesBIZ({
+  team,
+  copies,
+}: {
+  team: string;
+  copies?: string[];
+}) {
   const services = [
     [
       "Consult",
@@ -183,11 +189,11 @@ export function SolutionServicesBIZ({ team }: { team: string }) {
   return (
     <>
       <div className="prog">
-        {services.map(([label, title, copy, anchor]) => (
+        {services.map(([label, title, copy, anchor], i) => (
           <a key={label} href={`/#${anchor}`}>
             <span>
               <b>{title}</b>
-              <span>{copy}</span>
+              <span>{copies?.[i] ?? copy}</span>
             </span>
             <em>{label}</em>
           </a>

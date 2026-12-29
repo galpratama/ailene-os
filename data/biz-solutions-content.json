@@ -341,71 +341,75 @@
       "name": "Finance & Accounting",
       "short": "Finance",
       "kw": "training AI untuk tim finance",
-      "title": "Training AI untuk Tim Finance: Laporan Bulanan, Varians, Closing | Ailene",
-      "desc": "Training AI untuk tim finance dan accounting: laporan dan deck bulanan, komentar varians, closing, AP/AR dan rekonsiliasi, serta forecast dan budget. Output dan cara cek per aktivitas.",
+      "title": "Training AI untuk Tim Finance: Laporan, Selisih Anggaran, Tutup Buku | Ailene",
+      "desc": "Training AI untuk tim finance dan accounting: laporan bulanan untuk direksi, penjelasan selisih anggaran, tutup buku, piutang dan utang, serta forecast. Angkanya tetap dicek tim Anda.",
       "pre": "Training AI untuk tim finance",
-      "h1": "Laporan bulanan, varians, dan closing. Lebih cepat, setiap angka tetap bisa ditelusuri.",
-      "answer": "Tim finance memakai AI untuk menyusun laporan dan deck bulanan, menulis komentar varians, merapikan proses closing, memeriksa AP/AR dan rekonsiliasi, serta membangun skenario forecast dan budget. Aturannya satu: setiap angka di output AI harus bisa ditelusuri ke sel sumbernya.",
+      "h1": "Akhir bulan tidak harus selalu lembur.",
+      "answer": "Tim finance memakai AI untuk menyusun laporan bulanan, menjelaskan kenapa realisasi berbeda dari anggaran, merapikan tutup buku, mengecek piutang, utang, dan rekonsiliasi, serta membuat skenario forecast dan anggaran. Setiap angka di hasil AI dicocokkan ke file sumbernya sebelum dipakai.",
       "who": "Untuk controller, FP&A, accounting, dan treasury",
       "acts": [
         {
           "id": "laporan-bulanan",
-          "name": "Laporan & deck bulanan",
-          "problem": "Deck laporan untuk direksi disusun manual dari banyak file setiap bulan.",
-          "ai": "Mengubah tabel laporan jadi deck dan narasi singkat: apa yang berubah, kenapa, dan apa yang perlu diputuskan.",
-          "output": "Template deck laporan bulanan",
-          "check": "Controller mencocokkan setiap angka di deck dengan laporan final.",
+          "name": "Laporan bulanan untuk direksi",
+          "problem": "Angkanya sudah siap, tapi masih harus disalin satu per satu dari banyak file Excel ke slide. Begitu ada koreksi, ulang lagi.",
+          "ai": "Dari tabel laporan, AI menyusun slide dan ringkasannya: apa yang berubah bulan ini, kenapa, dan apa yang perlu diputuskan direksi.",
+          "output": "Template slide laporan bulanan",
+          "check": "Controller mencocokkan setiap angka di slide dengan laporan final.",
           "tools": "Copilot, Claude"
         },
         {
           "id": "varians",
-          "name": "Komentar varians",
-          "problem": "Komentar varians menyita waktu saat closing.",
-          "ai": "Menulis komentar varians dari laporan bulan lalu yang sudah disamarkan.",
-          "output": "Template analisis varians",
-          "check": "Setiap angka di komentar ditelusuri ke sel sumbernya.",
+          "name": "Penjelasan selisih anggaran",
+          "problem": "Direksi bertanya kenapa biaya bulan ini lebih besar dari anggaran. Jawabannya ada, tapi harus dicari dulu di buku besar.",
+          "ai": "AI membandingkan anggaran dengan realisasi, lalu membuat draf penjelasan untuk pos yang selisihnya besar (variance analysis). Latihannya memakai laporan bulan lalu yang sudah disamarkan.",
+          "output": "Template penjelasan selisih anggaran",
+          "check": "Setiap angka di penjelasan dicocokkan ke sel asalnya di Excel.",
           "tools": "Copilot in Excel"
         },
         {
           "id": "closing",
-          "name": "Closing bulanan",
-          "problem": "Langkah closing hanya ada di kepala orang tertentu, checklist tercecer.",
-          "ai": "Mendokumentasikan langkah closing dari praktik yang berjalan jadi SOP dan checklist dengan jejak pemeriksaan.",
-          "output": "SOP dan checklist closing",
-          "check": "Rekan lain menjalankan closing dengan SOP tanpa bertanya; jejak pemeriksaan lengkap.",
+          "name": "Tutup buku bulanan",
+          "problem": "Urutan closing cuma dihafal satu atau dua orang. Kalau mereka cuti, yang lain bingung harus mulai dari mana.",
+          "ai": "Tim menceritakan langkah yang selama ini dijalankan. AI merapikannya jadi SOP dan checklist, lengkap dengan catatan siapa yang mengecek.",
+          "output": "SOP dan checklist tutup buku",
+          "check": "Rekan lain mencoba closing dari SOP itu tanpa perlu bertanya, dan catatan pengecekannya lengkap.",
           "tools": "Claude, ChatGPT"
         },
         {
           "id": "ap-ar",
-          "name": "AP/AR & rekonsiliasi",
-          "problem": "Umur piutang, jadwal bayar, dan selisih rekonsiliasi dicek manual.",
-          "ai": "Merapikan daftar umur piutang dan utang, menandai transaksi tidak wajar dan selisih rekonsiliasi, lalu menyusun draf email penagihan.",
-          "output": "Daftar periksa AP/AR dan draf penagihan",
-          "check": "Temuan AI diperiksa manual sebelum koreksi dicatat atau penagihan dikirim.",
+          "name": "Piutang, utang & rekonsiliasi",
+          "problem": "Tiap bulan tim mencocokkan catatan, mencari selisihnya, lalu menagih pelanggan yang telat bayar satu per satu.",
+          "ai": "AI merapikan daftar umur piutang dan utang, menandai selisih dan transaksi yang janggal, lalu membuat draf email penagihan.",
+          "output": "Daftar periksa piutang dan utang, plus draf penagihan",
+          "check": "Tim memeriksa temuan AI sebelum koreksi dicatat atau penagihan dikirim.",
           "tools": "Copilot in Excel, ChatGPT"
         },
         {
           "id": "forecast-budget",
-          "name": "Forecast & budget",
-          "problem": "Forecast hanya punya satu skenario, budget bolak-balik antar unit lewat email.",
-          "ai": "Membangun tiga skenario dari asumsi yang sedang dipakai dan template budget per unit dengan asumsi tertulis.",
-          "output": "Model skenario dan template budget",
-          "check": "Rumus diaudit; asumsi disetujui pemilik forecast.",
+          "name": "Forecast & anggaran",
+          "problem": "Forecast cuma punya satu versi. File anggaran bolak-balik lewat email antarunit sampai tidak jelas mana yang terbaru.",
+          "ai": "AI membantu membuat tiga skenario dari asumsi yang sedang dipakai, plus satu template anggaran per unit yang asumsinya tertulis jelas.",
+          "output": "Model tiga skenario dan template anggaran",
+          "check": "Rumusnya diaudit, asumsinya disetujui pemilik forecast.",
           "tools": "Copilot in Excel, Claude"
         }
       ],
       "faq": [
         [
-          "Bagaimana dengan data keuangan yang sensitif?",
-          "Latihan memakai data yang sudah disamarkan, di tools enterprise yang disetujui IT Anda. Kebijakan data dibahas sebelum sesi pertama, dan bisa dilengkapi NDA dan DPA."
+          "Data keuangan kami sensitif. Amankah?",
+          "Latihan memakai data yang sudah disamarkan, di tools enterprise yang disetujui IT Anda. Aturan datanya dibahas sebelum sesi pertama, dan bisa dilengkapi NDA dan DPA (perjanjian pemrosesan data)."
         ],
         [
-          "Apakah AI dipakai untuk menghitung pajak?",
-          "Tidak dalam program ini. Perhitungan pajak tetap dikerjakan tim tax dan konsultan, karena kesalahan berisiko sanksi. AI hanya membantu merangkum dokumen, dengan verifikasi manual."
+          "Kalau AI salah angka, bagaimana?",
+          "AI memang bisa salah. Karena itu hasilnya kami perlakukan sebagai draf: angkanya dicocokkan ke file sumber, rumusnya diaudit, dan temuannya diperiksa tim sebelum ada koreksi yang dicatat."
         ],
         [
-          "Kalau tim kami masih pakai Excel biasa, apakah tetap relevan?",
-          "Ya. Sebagian besar latihan dimulai dari file Excel yang sudah ada. Copilot in Excel dipakai jika lisensinya tersedia; jika tidak, ChatGPT atau Claude dengan file yang disamarkan."
+          "Bisa dipakai untuk menghitung pajak?",
+          "Tidak dalam program ini. Perhitungan pajak tetap dikerjakan tim tax dan konsultan Anda, karena kalau salah ada risiko sanksi. AI hanya membantu merangkum dokumennya, lalu dicek manual."
+        ],
+        [
+          "Tim kami sehari-hari cuma pakai Excel. Bisa ikut?",
+          "Bisa. Sebagian besar latihan memang dimulai dari file Excel yang sudah ada. Kalau kantor Anda punya lisensi Copilot in Excel, kita pakai itu. Kalau belum, pakai ChatGPT atau Claude dengan file yang disamarkan."
         ]
       ],
       "industries": [
@@ -414,7 +418,37 @@
         "pertambangan-energi",
         "fmcg-fnb-ritel"
       ],
-      "syllabus": "https://biz.ailene.id/specialist#divisi"
+      "syllabus": "https://biz.ailene.id/specialist#divisi",
+      "sections": {
+        "lead": "Kami latih tim finance Anda memakai AI untuk menyusun laporan direksi, menjelaskan biaya yang meleset dari anggaran, dan merapikan tutup buku. Angkanya tetap dicek tim Anda.",
+        "cta": "Konsultasi gratis 20 menit",
+        "acts": [
+          "Lima pekerjaan finance yang bisa dibantu AI",
+          "Mulai dari yang paling mirip dengan kondisi tim Anda. Tiap kartu menjelaskan cara kerjanya dan cara mengecek hasilnya."
+        ],
+        "industries": [
+          "Contohnya kami sesuaikan dengan industri Anda",
+          "Laporan biaya kontraktor tidak sama dengan laporan bank, jadi bahan latihannya juga beda."
+        ],
+        "tiles": {
+          "perbankan-keuangan": "Laporan manajemen yang penuh tabel dibuatkan narasinya: apa yang berubah dan kenapa.",
+          "konstruksi-infrastruktur": "Biaya tiap proyek direkap ke satu laporan, lengkap dengan penjelasan pos yang melewati RAB.",
+          "pertambangan-energi": "Laporan biaya per site dibuatkan drafnya, jadi tidak disusun dari nol setiap bulan."
+        },
+        "programs": [
+          "Mulai dari satu pekerjaan dulu",
+          "Kita pilih pekerjaannya lewat konsultasi, lalu tim Anda dilatih. Kalau sudah terbukti jalan, baru diotomasi."
+        ],
+        "services": [
+          "Kita petakan pekerjaan tim finance, pilih mana yang dikerjakan dulu, dan susun aturan pemakaian AI-nya.",
+          "Tim berlatih dengan pekerjaannya sendiri. Bisa 1 sesi, 2 sesi, atau Transformation Sprint 10 minggu.",
+          "Yang sudah terbukti di kelas kami jadikan alur kerja otomatis di sistem Anda."
+        ],
+        "final": [
+          "Pekerjaan mana yang paling bikin tim Anda lembur?",
+          "Ceritakan ke kami. Dalam 20 menit, kita pilih satu pekerjaan yang paling cepat terasa hasilnya dan tentukan langkah pertamanya."
+        ]
+      }
     },
     {
       "slug": "operations",
@@ -1144,22 +1178,22 @@
       {
         "t": "Laporan bulanan"
       },
-      "Angka cocok dengan laporan final"
+      "Dicocokkan dengan laporan final"
     ],
     "varians": [
       "sheet",
       {
         "flags": [7, 14],
-        "note": "Komentar"
+        "note": "Kenapa naik?"
       },
-      "Angka ditelusuri ke sel sumber"
+      "Dicocokkan ke sel asalnya"
     ],
     "closing": [
       "checklist",
       {
         "n": 5
       },
-      "Jejak pemeriksaan lengkap"
+      "Dicoba rekan lain"
     ],
     "ap-ar": [
       "sheet",
@@ -1167,7 +1201,7 @@
         "flags": [3, 11, 16],
         "ok": [5, 8]
       },
-      "Temuan dicek manual"
+      "Temuan dicek tim"
     ],
     "forecast-budget": ["chart", {}, "Rumus diaudit"],
     "sop": ["flow", {}, "Dijalankan rekan tanpa bertanya"],

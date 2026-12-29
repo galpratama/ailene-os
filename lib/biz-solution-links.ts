@@ -40,7 +40,7 @@ export const solutionLinkGroups = [
       },
       {
         name: "Finance & Accounting",
-        hint: "Laporan, varians, dan closing",
+        hint: "Laporan, anggaran, tutup buku",
         href: "/specialist/finance",
       },
       {
