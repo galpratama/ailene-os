@@ -1,9 +1,6 @@
-import SolutionGlyphBIZ from "@/components/elements/SolutionGlyphBIZ";
 import {
   SOLUTIONS_ROLE,
   SOLUTIONS_UPDATED,
-  solutionActivities,
-  type DivisionSolution,
 } from "@/lib/biz-solutions";
 import {
   CASE_STUDY_PUBLISHED,
@@ -116,35 +113,6 @@ export function SolutionFAQBIZ({
         ))}
       </div>
     </SolutionSectionBIZ>
-  );
-}
-
-export function SolutionDivisionTileBIZ({
-  division,
-  dark = false,
-  big = false,
-}: {
-  division: DivisionSolution;
-  dark?: boolean;
-  big?: boolean;
-}) {
-  return (
-    <a
-      className={`tile ${dark ? "dark" : ""} ${big ? "big" : ""}`}
-      href={`/specialist/${division.slug}`}
-    >
-      <h3>{division.name}</h3>
-      <p>{division.who}</p>
-      <div className="gstrip" aria-hidden="true">
-        {division.acts.map((a) => (
-          <span key={a.id}>
-            <SolutionGlyphBIZ kind={solutionActivities[a.id][0]} />
-          </span>
-        ))}
-      </div>
-      <p className="cnt">{division.acts.length} pekerjaan</p>
-      <span className="go">Lihat aktivitas {division.short}</span>
-    </a>
   );
 }
 

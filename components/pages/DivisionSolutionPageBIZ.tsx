@@ -41,11 +41,6 @@ export default function DivisionSolutionPageBIZ({
   division: DivisionSolution;
 }) {
   const path = `/specialist/${d.slug}`;
-  const syllabusAnchor = ["human-capital", "marketing", "finance"].includes(
-    d.slug,
-  )
-    ? `silabus-${d.slug === "human-capital" ? "hr" : d.slug}`
-    : d.slug;
   const crumbs: [string, string][] = [
     ["Per divisi", "/specialist"],
     [d.short, path],
@@ -161,7 +156,7 @@ export default function DivisionSolutionPageBIZ({
             )}
             <p className="muted small mt-5.5">
               Silabus dan jalur per divisi ada di{" "}
-              <a href={`/specialist#${syllabusAnchor}`}>halaman Specialist</a>.
+              <a href={`/specialist#${d.slug}`}>halaman Specialist</a>.
               Durasi dan contoh kasus disesuaikan dari diagnostik awal.
             </p>
           </div>

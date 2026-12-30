@@ -129,6 +129,15 @@ uv run --no-project --python 3.11 --with bpy==4.5.18 python scripts/biz-hero-3d.
 
 For a new page, add one function to the script and list it in `SCENES`. Then save the PNG as WebP, quality 88.
 
+## Division hub
+
+`SpecialistPageBIZ` (`/specialist`) runs: hero, nine division cards, what each division practises, approach, industries, services, FAQ, CTA, form. Styles are in `app/biz-specialist-hub.css`.
+
+- **Hero**: all nine objects on one floating board (`public/biz/specialist/hub.webp`, 1400 × 1200, scene `specialist` in the render script).
+- **Cards** use the division's story title as their one line, so each card opens with a bad day the team knows.
+- **What they practise** (`SpecialistSyllabusBIZ`) reads the jobs from `data/biz-solutions-content.json`; never write a second syllabus. Each division shows one window, and no two divisions share a window kind.
+- `/specialist#<division>`, `#hr` and `#silabus-<division>` open that division's tab. Ads link to them, so keep them working.
+
 ## Industry pages
 
 `IndustrySolutionPageBIZ` uses the same theme and most of the same sections. What changes:

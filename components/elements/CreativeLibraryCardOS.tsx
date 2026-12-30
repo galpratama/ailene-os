@@ -1,10 +1,12 @@
 import type { CreativeBenchmark, LibraryCreative } from "@/apis/revenue";
 import AppButton from "@/components/buttons/AppButton";
+import CreativeCompareToggleOS from "@/components/buttons/CreativeCompareToggleOS";
 import AdThumbnailOS from "@/components/elements/AdThumbnailOS";
 import CreativeRatingLabelOS from "@/components/labels/CreativeRatingLabelOS";
 import CreativeReviewLabelOS from "@/components/labels/CreativeReviewLabelOS";
+import CreativeRunningLabelOS from "@/components/labels/CreativeRunningLabelOS";
 import Label from "@/components/labels/Label";
-import { creativeRatingReason } from "@/lib/creatives";
+import { creativeRatingReason, creativeTitle, isRunning } from "@/lib/creatives";
 import { gtmMediaKindLabels, revenuePeriodLabel } from "@/lib/revenue";
 import { ChevronRight, Images, Play } from "lucide-react";
 
@@ -13,14 +15,23 @@ export default function CreativeLibraryCardOS({
   creative,
   benchmark,
   coverageStart,
+  coverageEnd,
+  compared,
+  compareDisabled,
+  onCompare,
   onOpen,
 }: {
   creative: LibraryCreative;
   benchmark: CreativeBenchmark | undefined;
   coverageStart: string | null;
+  coverageEnd: string | null;
+  compared: boolean;
+  compareDisabled: boolean;
+  onCompare: () => void;
   onOpen: () => void;
 }) {
   const name = creative.ad_name ?? creative.ad_id;
+  const { title, context } = creativeTitle(creative);
 
   return (
     <li className="relative flex min-w-0 flex-col gap-3 rounded-xl border border-line bg-card-bg p-3 transition-colors hover:border-claude">
@@ -44,13 +55,14 @@ export default function CreativeLibraryCardOS({
       </div>
       <div className="flex flex-wrap gap-1.5">
         <CreativeRatingLabelOS rating={creative.rating} />
-        <Label variant={creative.active ? "hijau" : "gray"}>{creative.active ? "Active" : "Paused"}</Label>
+        <CreativeRunningLabelOS running={isRunning(creative, coverageEnd)} />
         {creative.running_expired_promo && <Label variant="oranye">Expired promo</Label>}
       </div>
       <div className="flex flex-col gap-1">
         <h3 className="line-clamp-2 text-sm font-medium wrap-break-word text-gray-900 dark:text-zinc-100" title={name}>
-          {name}
+          {title}
         </h3>
+        {context && <p className="text-xs text-gray-500 dark:text-zinc-400">{context}</p>}
         <p className="text-xs text-gray-500 dark:text-zinc-400">
           {gtmMediaKindLabels[creative.kind]}
           {creative.format ? ` · ${creative.format}` : ""}
@@ -64,9 +76,12 @@ export default function CreativeLibraryCardOS({
           Team review <CreativeReviewLabelOS verdict={creative.review.verdict} />
         </p>
       )}
-      <p className="mt-auto inline-flex items-center gap-1 text-xs font-medium text-claude dark:text-lime-bright" aria-hidden="true">
-        {creative.format === "video" ? "Putar video dan lihat detail" : creative.slides.length > 1 ? "Lihat semua slide dan detail" : "Lihat detail"} <ChevronRight size={12} />
-      </p>
+      <div className="mt-auto flex flex-wrap items-center justify-between gap-2">
+        <p className="inline-flex items-center gap-1 text-xs font-medium text-claude dark:text-lime-bright" aria-hidden="true">
+          {creative.format === "video" ? "Putar video dan lihat detail" : creative.slides.length > 1 ? "Lihat semua slide dan detail" : "Lihat detail"} <ChevronRight size={12} />
+        </p>
+        <CreativeCompareToggleOS name={name} compared={compared} disabled={compareDisabled} className="relative z-2 max-sm:h-11" onToggle={onCompare} />
+      </div>
     </li>
   );
 }

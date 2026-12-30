@@ -1712,33 +1712,6 @@
       grid-template-columns: minmax(0, 1fr);
     }
   }
-  :where(.biz-solutions) .gstrip {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 2px;
-  }
-  :where(.biz-solutions) .gstrip span {
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
-    display: grid;
-    place-items: center;
-    background: var(--paper-2);
-    color: var(--green);
-    transition: transform 0.2s;
-  }
-  :where(.biz-solutions) .gstrip .gl {
-    width: 20px;
-    height: 20px;
-  }
-  :where(.biz-solutions) .tile.dark .gstrip span {
-    background: color-mix(in srgb, white 8%, transparent);
-    color: var(--lime);
-  }
-  :where(.biz-solutions) .tile:hover .gstrip span {
-    transform: translateY(-2px);
-  }
   :where(.biz-solutions) .tile .cnt {
     font-size: 14px;
     font-weight: 700;

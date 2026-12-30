@@ -8,6 +8,7 @@ import {
   HardHat,
   Headset,
   Landmark,
+  LayoutGrid,
   Mail,
   Megaphone,
   MessageSquare,
@@ -118,6 +119,7 @@ function ProofArt({ hub }: { hub: LucideIcon }) {
 
 // The mark in the centre of each drawing belongs to the division or industry.
 const hubs: Record<string, LucideIcon> = {
+  specialist: LayoutGrid,
   executive: Landmark,
   sales: Handshake,
   marketing: Megaphone,

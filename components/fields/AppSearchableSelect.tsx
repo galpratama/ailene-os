@@ -38,6 +38,8 @@ const selectComponents = { MenuList: MenuListWithLoader };
 interface AppSearchableSelectProps {
   selectId: string;
   label?: string;
+  // Names the field when it has no visible label.
+  ariaLabel?: string;
   icon?: ReactNode;
   placeholder?: string;
   value: AppSearchableOption | null;
@@ -53,6 +55,7 @@ interface AppSearchableSelectProps {
 export default function AppSearchableSelect({
   selectId,
   label,
+  ariaLabel,
   icon,
   placeholder = "Search...",
   value,
@@ -140,6 +143,7 @@ export default function AppSearchableSelect({
           <ReactSelect<AppSearchableOption, false>
             inputId={selectId}
             instanceId={selectId}
+            aria-label={ariaLabel}
             isDisabled={disabled}
             value={value}
             inputValue={inputValue}

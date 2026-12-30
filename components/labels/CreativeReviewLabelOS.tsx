@@ -9,7 +9,11 @@ const verdicts: Record<GtmCreativeVerdict, { variant: LabelVariant; label: strin
 };
 
 // The staff verdict stored in the marketing warehouse, separate from the spend-based AdVerdictLabelOS.
-export default function CreativeReviewLabelOS({ verdict }: { verdict: GtmCreativeVerdict | null }) {
+export default function CreativeReviewLabelOS({ verdict, prefix }: { verdict: GtmCreativeVerdict | null; prefix?: string }) {
   const style = verdict ? verdicts[verdict] : null;
-  return <Label variant={style?.variant ?? "gray"}>{style?.label ?? "Not reviewed"}</Label>;
+  return (
+    <Label variant={style?.variant ?? "gray"}>
+      {prefix} {style?.label ?? "Not reviewed"}
+    </Label>
+  );
 }

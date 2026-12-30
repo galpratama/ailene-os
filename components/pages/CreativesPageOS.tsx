@@ -2,6 +2,7 @@
 
 import type { CreativeLibrary, CreativeRating, LibraryCreative } from "@/apis/revenue";
 import AppButton from "@/components/buttons/AppButton";
+import CreativeCompareToggleOS from "@/components/buttons/CreativeCompareToggleOS";
 import ViewModeToggleOS from "@/components/buttons/ViewModeToggleOS";
 import AnalyticsDataTableOS, { type AnalyticsColumn } from "@/components/elements/AnalyticsDataTableOS";
 import CreativeLibraryCardOS from "@/components/elements/CreativeLibraryCardOS";
@@ -14,16 +15,19 @@ import CreativeRatingLabelOS from "@/components/labels/CreativeRatingLabelOS";
 import CreativeReviewLabelOS from "@/components/labels/CreativeReviewLabelOS";
 import CreativeDetailSheetOS from "@/components/modals/CreativeDetailSheetOS";
 import PageHeaderOS from "@/components/navigations/PageHeaderOS";
+import CreativeSummaryOS from "@/components/static-sections/CreativeSummaryOS";
 import { usePersistedViewMode } from "@/hooks/usePersistedViewMode";
 import { useRevenue } from "@/hooks/useRevenue";
 import { getCreativeLibrary } from "@/lib/actions";
-import { creativeCost, creativePeriod, creativeRatingLabels, creativeRatings, creativeResultLabels, creativeSortOptions, creativeSqls, sortCreatives, type CreativeSort } from "@/lib/creatives";
+import { creativeCompareHref, creativeCost, creativePeriod, creativeRatingLabels, creativeRatings, creativeResultLabels, creativeSortOptions, creativeSqls, isRunning, MAX_COMPARED_CREATIVES, sortCreatives, type CreativeSort } from "@/lib/creatives";
 import { count, gtmMediaKindLabels, money, percent, revenuePeriodLabel, shortDate } from "@/lib/revenue";
-import { LayoutGrid, Search, Table2 } from "lucide-react";
-import { useState } from "react";
+import { Columns3, LayoutGrid, Search, Table2 } from "lucide-react";
+import { useRef, useState } from "react";
 
 const ratingRules =
   "Good: biaya per hasil maksimal 0,75x iklan pada umumnya (median). Weak: mulai 1,5x, atau tidak menghasilkan sama sekali. Average: di antaranya. Too early: datanya belum cukup untuk dinilai. Other goal: iklan ke Instagram atau WhatsApp, tidak dibandingkan. Iklan form dinilai dari biaya per lead, iklan traffic dari biaya per landing page view.";
+
+const ratingOptions = [{ value: "", label: "All ratings" }, ...creativeRatings.map((value) => ({ value, label: creativeRatingLabels[value] }))];
 
 const formatOptions = [
   { value: "", label: "All formats" },
@@ -40,18 +44,20 @@ const kindOptions = [
 
 const statusOptions = [
   { value: "", label: "Any status" },
-  { value: "active", label: "Active" },
-  { value: "paused", label: "Paused" },
+  { value: "running", label: "Running" },
+  { value: "stopped", label: "Not running" },
 ];
 
 const viewModes = ["cards", "table"] as const;
 
-const columns: AnalyticsColumn<LibraryCreative>[] = [
+const labelColumns: AnalyticsColumn<LibraryCreative>[] = [
   { key: "rating", label: "Rating", value: (row) => creativeRatings.length - creativeRatings.indexOf(row.rating), render: (row) => <CreativeRatingLabelOS rating={row.rating} /> },
   { key: "review", label: "Team review", value: (row) => row.review?.verdict ?? null, render: (row) => <CreativeReviewLabelOS verdict={row.review?.verdict ?? null} /> },
   { key: "kind", label: "Ad type", value: (row) => gtmMediaKindLabels[row.kind] },
   { key: "format", label: "Format", value: (row) => row.format },
-  { key: "status", label: "Status", value: (row) => (row.active ? "Active" : "Paused") },
+];
+
+const figureColumns: AnalyticsColumn<LibraryCreative>[] = [
   { key: "spend", label: "Spend", value: (row) => row.spend_idr, render: (row) => money(row.spend_idr), align: "right" },
   { key: "results", label: "Results", value: (row) => row.results, render: (row) => count(row.results), align: "right" },
   { key: "cost", label: "Cost per result", value: (row) => row.cost_per_result_idr, render: (row) => creativeCost(row.cost_per_result_idr), align: "right" },
@@ -85,20 +91,42 @@ export default function CreativesPageOS({ sessionToken, today }: { sessionToken:
   const [sort, setSort] = useState<CreativeSort>("rating");
   const [viewMode, setViewMode] = usePersistedViewMode("creatives_view", viewModes, "cards");
   const [selected, setSelected] = useState<LibraryCreative | null>(null);
+  const [compared, setCompared] = useState<string[]>([]);
+  const libraryRef = useRef<HTMLDivElement>(null);
 
   const data = query.data;
   const benchmarks = data?.benchmarks ?? [];
   const benchmarkOf = (creative: LibraryCreative) => benchmarks.find((row) => row.kind === creative.kind);
+  const running = (creative: LibraryCreative) => isRunning(creative, data?.coverage_end ?? null);
   const keyword = search.trim().toLowerCase();
   // The rating tiles count what the other filters leave, so each tile says how many cards it opens.
   const matching = (data?.creatives ?? []).filter(
     (row) =>
       (!format || row.format === format) &&
       (!kind || row.kind === kind) &&
-      (!status || row.active === (status === "active")) &&
+      (!status || running(row) === (status === "running")) &&
       (!keyword || [row.ad_name, row.campaign, row.headline, row.primary_text, row.ad_id].some((text) => text?.toLowerCase().includes(keyword))),
   );
   const shown = sortCreatives(rating ? matching.filter((row) => row.rating === rating) : matching, sort, benchmarks);
+
+  // The summary sits between the rating tiles and the library, so picking a rating also brings the library into view.
+  const scrollToLibrary = () => {
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    libraryRef.current?.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+  };
+
+  // The summary names a few ads; this opens all of them in the library below it.
+  const showInLibrary = (next: { rating: CreativeRating; kind: string; status: string }) => {
+    setRating(next.rating);
+    setKind(next.kind);
+    setStatus(next.status);
+    setSearch("");
+    setFormat("");
+    scrollToLibrary();
+  };
+
+  const compareFull = compared.length >= MAX_COMPARED_CREATIVES;
+  const toggleCompared = (id: string) => setCompared((ids) => (ids.includes(id) ? ids.filter((entry) => entry !== id) : [...ids, id]));
 
   const tableColumns: AnalyticsColumn<LibraryCreative>[] = [
     {
@@ -111,7 +139,17 @@ export default function CreativesPageOS({ sessionToken, today }: { sessionToken:
         </AppButton>
       ),
     },
-    ...columns,
+    ...labelColumns,
+    { key: "status", label: "Status", value: (row) => (running(row) ? "Running" : "Not running") },
+    ...figureColumns,
+    {
+      key: "compare",
+      label: "Compare",
+      value: (row) => (compared.includes(row.ad_id) ? "Yes" : "No"),
+      render: (row) => (
+        <CreativeCompareToggleOS name={row.ad_name ?? row.ad_id} compared={compared.includes(row.ad_id)} disabled={compareFull} onToggle={() => toggleCompared(row.ad_id)} />
+      ),
+    },
   ];
 
   const tiles: { key: CreativeRating | null; label: string; rows: LibraryCreative[] }[] = [
@@ -122,6 +160,9 @@ export default function CreativesPageOS({ sessionToken, today }: { sessionToken:
   return (
     <div className="flex flex-col gap-5 px-4 py-6 sm:px-8">
       <PageHeaderOS title="Creatives" description="Every Meta ad creative, rated on its whole history against the typical ad of its type.">
+        <AppButton href={creativeCompareHref(compared)} variant="outline" size="md">
+          <Columns3 size={14} aria-hidden="true" /> <span className="sr-only sm:not-sr-only">Compare</span>
+        </AppButton>
         <ViewModeToggleOS
           value={viewMode}
           onChange={(mode) => setViewMode(mode === "table" ? "table" : "cards")}
@@ -135,9 +176,9 @@ export default function CreativesPageOS({ sessionToken, today }: { sessionToken:
       {query.isError ? (
         <RevenueErrorOS error={query.error} onRetry={() => query.refetch()} />
       ) : !data ? (
-        <div aria-busy="true" aria-label="Loading creatives" className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+        <div aria-busy="true" aria-label="Loading creatives" className="grid grid-cols-1 gap-4 lg:grid-cols-2 xl:grid-cols-3">
           {Array.from({ length: 6 }, (_, index) => (
-            <div key={index} className="h-120 animate-pulse rounded-xl bg-line-soft/60 motion-reduce:animate-none" />
+            <div key={index} className="h-150 animate-pulse rounded-xl bg-line-soft/60 motion-reduce:animate-none" />
           ))}
         </div>
       ) : (
@@ -150,7 +191,10 @@ export default function CreativesPageOS({ sessionToken, today }: { sessionToken:
                   key={tile.label}
                   type="button"
                   aria-pressed={active}
-                  onClick={() => setRating(tile.key)}
+                  onClick={() => {
+                    setRating(tile.key);
+                    scrollToLibrary();
+                  }}
                   className={`flex cursor-pointer flex-col rounded-xl border bg-card-bg px-4 py-3 text-left transition-colors hover:border-claude focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-claude dark:focus-visible:ring-lime-bright ${active ? "border-claude dark:border-lime-bright" : "border-line"}`}
                 >
                   <span className="text-xs font-medium text-gray-600 dark:text-zinc-300">{tile.label}</span>
@@ -180,7 +224,9 @@ export default function CreativesPageOS({ sessionToken, today }: { sessionToken:
             {data.coverage_start && data.coverage_end && <span>Data {revenuePeriodLabel(data.coverage_start, data.coverage_end)}</span>}
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <CreativeSummaryOS data={data} onOpen={setSelected} onShowAll={showInLibrary} />
+
+          <div ref={libraryRef} className="flex scroll-mt-4 flex-wrap items-center gap-3">
             <AppInput
               inputId="creatives-search"
               icon={<Search size={14} />}
@@ -190,6 +236,7 @@ export default function CreativesPageOS({ sessionToken, today }: { sessionToken:
               aria-label="Search creatives"
               className="max-w-full sm:max-w-xs"
             />
+            <AppSelect selectId="creatives-rating" className="w-full sm:w-36" placeholder="All ratings" value={rating ?? ""} options={ratingOptions} onChange={(value) => setRating((value || null) as CreativeRating | null)} />
             <AppSelect selectId="creatives-kind" className="w-full sm:w-44" placeholder="All ad types" value={kind} options={kindOptions} onChange={(value) => setKind(String(value ?? ""))} />
             <AppSelect selectId="creatives-format" className="w-full sm:w-36" placeholder="All formats" value={format} options={formatOptions} onChange={(value) => setFormat(String(value ?? ""))} />
             <AppSelect selectId="creatives-status" className="w-full sm:w-36" placeholder="Any status" value={status} options={statusOptions} onChange={(value) => setStatus(String(value ?? ""))} />
@@ -209,12 +256,36 @@ export default function CreativesPageOS({ sessionToken, today }: { sessionToken:
           ) : (
             <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
               {shown.map((creative) => (
-                <CreativeLibraryCardOS key={creative.ad_id} creative={creative} benchmark={benchmarkOf(creative)} coverageStart={data.coverage_start} onOpen={() => setSelected(creative)} />
+                <CreativeLibraryCardOS
+                  key={creative.ad_id}
+                  creative={creative}
+                  benchmark={benchmarkOf(creative)}
+                  coverageStart={data.coverage_start}
+                  coverageEnd={data.coverage_end}
+                  compared={compared.includes(creative.ad_id)}
+                  compareDisabled={compareFull}
+                  onCompare={() => toggleCompared(creative.ad_id)}
+                  onOpen={() => setSelected(creative)}
+                />
               ))}
             </ul>
           )}
 
           <RevenueNotesOS notes={libraryNotes(data)} />
+
+          {compared.length > 0 && (
+            <div role="region" aria-label="Creatives to compare" className="sticky bottom-4 z-10 flex flex-wrap items-center gap-3 self-center rounded-xl border border-line bg-card-bg px-4 py-3 shadow-lg">
+              <p aria-live="polite" className="text-sm text-gray-700 dark:text-zinc-300">
+                {count(compared.length)} of {MAX_COMPARED_CREATIVES} selected
+              </p>
+              <AppButton type="button" variant="secondary" size="sm" onClick={() => setCompared([])}>
+                Clear
+              </AppButton>
+              <AppButton href={creativeCompareHref(compared)} size="sm">
+                <Columns3 size={13} aria-hidden="true" /> Compare
+              </AppButton>
+            </div>
+          )}
 
           {selected && (
             <CreativeDetailSheetOS

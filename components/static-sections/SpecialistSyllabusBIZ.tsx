@@ -1,114 +1,120 @@
 import ConsultButtonV2BIZ from "@/components/buttons/ConsultButtonV2BIZ";
-import { V2_H2, V2_LEAD, V2_SECTION, V2_SOURCE, V2_WRAP } from "@/lib/biz-home-v2";
-import { specialistDivisions, specialistSyllabus, type SyllabusModule } from "@/lib/biz-specialists";
+import SpecialistDivisionTabsBIZ from "@/components/elements/SpecialistDivisionTabsBIZ";
+import SpecialistMockupBIZ from "@/components/elements/SpecialistMockupBIZ";
+import type { ProgramInterest } from "@/lib/biz-programs-v2";
+import type { DivisionSolution } from "@/lib/biz-solutions";
+import { getSpecialistContent } from "@/lib/biz-specialist";
+import { ArrowRight } from "lucide-react";
 
-const columns: { key: keyof SyllabusModule; label: string }[] = [
-  { key: "problem", label: "Masalah kerja" },
-  { key: "exercise", label: "Latihan" },
-  { key: "tools", label: "Tools" },
-  { key: "output", label: "Output" },
-  { key: "check", label: "Cara mengecek hasil" },
-];
+// The job whose window stands for the division; nine divisions, nine different windows.
+const featured: Record<string, string> = {
+  "human-capital": "asisten-kebijakan",
+  finance: "laporan-bulanan",
+  marketing: "social-media",
+  sales: "review-pipeline",
+  operations: "inventori",
+  executive: "prioritas-use-case",
+  legal: "review-kontrak",
+  it: "coding",
+  "customer-service": "qa-percakapan",
+};
 
-// Four modules each for HR, Marketing, and Finance, all rendered at once so every row is in the HTML.
-export default function SpecialistSyllabusBIZ() {
+// Divisions with their own form option keep it; the rest fall back to "divisi lain".
+const programs: Record<string, ProgramInterest> = {
+  "human-capital": "specialist_hr",
+  marketing: "specialist_marketing",
+  finance: "specialist_finance",
+};
+
+function Panel({ division: d }: { division: DivisionSolution }) {
+  const act = d.acts.find(({ id }) => id === featured[d.slug])!;
+  const { window, kpi } = getSpecialistContent(d.slug).acts[act.id];
   return (
-    <section id="silabus" aria-labelledby="silabus-title" className={`${V2_SECTION} border-t border-v2-rule bg-v2-paper-2`}>
-      <div className={V2_WRAP}>
-        <div className="max-w-190">
-          <p className="mb-4 text-sm font-bold text-v2-green">Silabus dan output</p>
-          <h2 id="silabus-title" className={V2_H2}>
-            Empat modul per divisi. Setiap modul menghasilkan sesuatu.
-          </h2>
-          <p className={`${V2_LEAD} mt-5`}>
-            Dari masalah kerja sampai cara mengecek hasilnya. Contoh untuk HR, Marketing, dan Finance; divisi lain disusun dengan pola yang sama.
+    <>
+      <div className="lab-top">
+        <div className="lab-txt">
+          <h3>{d.name}</h3>
+          <p>{d.who}.</p>
+          <p className="job-kpi">
+            <b>Yang kita ukur, misalnya</b>
+            {kpi}
+          </p>
+          <div className="lab-btns">
+            <ConsultButtonV2BIZ
+              preselect={{
+                interest: "train",
+                program: programs[d.slug] ?? "specialist_lain",
+              }}
+              placement="curriculum"
+              variant="outlineV2"
+            >
+              Bahas program {d.short}
+            </ConsultButtonV2BIZ>
+            <a className="lab-more" href={`/specialist/${d.slug}`}>
+              Halaman {d.short}
+              <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+        <div className="job-art" aria-hidden="true">
+          <div className="halftone" />
+          <SpecialistMockupBIZ window={window} />
+        </div>
+      </div>
+      <table className="lab-table">
+        <caption className="sr-only">Isi latihan {d.name}</caption>
+        <thead>
+          <tr>
+            <th scope="col">Pekerjaan</th>
+            <th scope="col">Yang dilatihkan</th>
+            <th scope="col">Dibawa pulang</th>
+            <th scope="col">Cara mengecek</th>
+          </tr>
+        </thead>
+        <tbody>
+          {d.acts.map((a) => (
+            <tr key={a.id}>
+              <th scope="row">{a.name}</th>
+              <td data-label="Yang dilatihkan">{a.ai}</td>
+              <td data-label="Dibawa pulang">
+                <b>{a.output}</b>
+              </td>
+              <td data-label="Cara mengecek">{a.check}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
+  );
+}
+
+// Every panel is in the HTML, so crawlers read all nine.
+export default function SpecialistSyllabusBIZ({
+  divisions,
+}: {
+  divisions: DivisionSolution[];
+}) {
+  return (
+    <section className="band alt" id="silabus" aria-labelledby="silabus-h">
+      <div className="wrap">
+        <div className="sec-head">
+          <h2 id="silabus-h">Yang dikerjakan di kelas, per divisi</h2>
+          <p>
+            Pekerjaan yang dilatihkan, hasil yang dibawa pulang, dan cara
+            mengecek kalau AI salah.
           </p>
         </div>
-
-        <div className="mt-[clamp(36px,5vw,64px)] grid gap-[clamp(40px,5vw,64px)]">
-          {specialistSyllabus.map(({ divisionId, modules }) => {
-            const division = specialistDivisions.find((item) => item.id === divisionId)!;
-            const titleId = `silabus-${divisionId}-title`;
-            return (
-              <article key={divisionId} id={`silabus-${divisionId}`} aria-labelledby={titleId} className="scroll-mt-24">
-                <div className="flex flex-wrap items-end justify-between gap-4 border-b-2 border-v2-forest pb-4">
-                  <div>
-                    <h3 id={titleId} className="font-jakarta text-[clamp(1.45rem,2.4vw,1.9rem)] leading-tight font-extrabold tracking-[-0.03em]">
-                      {division.name}
-                    </h3>
-                    <p className="mt-1 text-[0.95rem] text-v2-ink-2">Untuk {division.audience}</p>
-                  </div>
-                  <ConsultButtonV2BIZ
-                    preselect={{ interest: "train", program: `specialist_${divisionId}` }}
-                    placement="curriculum"
-                    variant="outlineV2"
-                    className="max-sm:w-full"
-                  >
-                    Bahas silabus {division.short}
-                  </ConsultButtonV2BIZ>
-                </div>
-
-                {/* Desktop: one row per module. */}
-                <table className="hidden w-full table-fixed border-collapse text-left text-[0.93rem] min-[960px]:table">
-                  <caption className="sr-only">Silabus {division.name}: masalah kerja, latihan, tools, output, dan cara mengecek hasil</caption>
-                  <colgroup>
-                    <col className="w-[5%]" />
-                    <col className="w-[21%]" />
-                    <col className="w-[24%]" />
-                    <col className="w-[13%]" />
-                    <col className="w-[16%]" />
-                    <col className="w-[21%]" />
-                  </colgroup>
-                  <thead>
-                    <tr className="border-b border-v2-rule text-[0.78rem] text-v2-ink-3">
-                      <th scope="col" className="py-3 pr-3 font-bold">
-                        <span className="sr-only">Modul</span>
-                      </th>
-                      {columns.map((column) => (
-                        <th key={column.key} scope="col" className="py-3 pr-5 font-bold">
-                          {column.label}
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {modules.map((module, index) => (
-                      <tr key={module.output} className="border-b border-v2-rule align-top">
-                        <th scope="row" className="py-5 pr-3 text-sm font-bold text-v2-green tabular-nums">
-                          {String(index + 1).padStart(2, "0")}
-                        </th>
-                        <td className="py-5 pr-5 font-semibold">{module.problem}</td>
-                        <td className="py-5 pr-5 text-v2-ink-2">{module.exercise}</td>
-                        <td className="py-5 pr-5 text-v2-ink-2">{module.tools}</td>
-                        <td className="py-5 pr-5 font-bold text-v2-forest">{module.output}</td>
-                        <td className="py-5 pr-1 text-v2-ink-2">{module.check}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-
-                {/* Mobile: one card per module with the same fields. */}
-                <ol className="mt-4 grid gap-3 min-[960px]:hidden">
-                  {modules.map((module, index) => (
-                    <li key={module.output} className="rounded-xl border border-v2-rule bg-white p-5">
-                      <p className="text-xs font-bold text-v2-green tabular-nums">Modul {String(index + 1).padStart(2, "0")}</p>
-                      <p className="mt-1.5 text-[1.05rem] leading-snug font-bold">{module.problem}</p>
-                      <dl className="mt-3 grid gap-2.5 text-[0.92rem]">
-                        {columns.slice(1).map((column) => (
-                          <div key={column.key} className="grid grid-cols-[96px_1fr] gap-3">
-                            <dt className="text-v2-ink-3">{column.label}</dt>
-                            <dd className={column.key === "output" ? "font-bold text-v2-forest" : "text-v2-ink-2"}>{module[column.key]}</dd>
-                          </div>
-                        ))}
-                      </dl>
-                    </li>
-                  ))}
-                </ol>
-              </article>
-            );
-          })}
-        </div>
-        <p className={`${V2_SOURCE} mt-8`}>Durasi per modul dan contoh kasus disesuaikan dengan diagnostik awal dan tools yang dipakai tim Anda.</p>
+        <SpecialistDivisionTabsBIZ
+          tabs={divisions.map((d) => ({
+            slug: d.slug,
+            label: d.short,
+            panel: <Panel division={d} />,
+          }))}
+        />
+        <p className="muted small mt-5.5">
+          Isi di dalam gambar hanya contoh. Durasi dan contoh kasus disesuaikan
+          dari diagnostik awal dan tools yang dipakai tim Anda.
+        </p>
       </div>
     </section>
   );

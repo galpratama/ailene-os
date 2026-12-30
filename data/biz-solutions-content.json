@@ -833,7 +833,7 @@
         [
           "Finance",
           "Laporan biaya per site disusun manual setiap bulan.",
-          "Menulis komentar variance biaya dan narasi laporan manajemen.",
+          "Menulis penjelasan selisih biaya dan narasi laporan manajemen.",
           "Narasi laporan biaya"
         ],
         [
@@ -908,7 +908,7 @@
         [
           "Finance & reporting",
           "Laporan manajemen penuh tabel.",
-          "Menulis narasi perubahan dan komentar variance.",
+          "Menulis narasi perubahan dan penjelasan selisih anggaran.",
           "Narasi laporan manajemen"
         ],
         [

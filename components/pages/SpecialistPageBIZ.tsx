@@ -1,132 +1,255 @@
+import "@/app/biz-solutions.css";
+import "@/app/biz-specialist.css";
+import "@/app/biz-industry.css";
+import "@/app/biz-specialist-hub.css";
 import AppButton from "@/components/buttons/AppButton";
+import ConsultButtonV2BIZ from "@/components/buttons/ConsultButtonV2BIZ";
+import DivisionCardBIZ from "@/components/elements/DivisionCardBIZ";
+import IndustryCardBIZ from "@/components/elements/IndustryCardBIZ";
 import ShellV2BIZ from "@/components/elements/ShellV2BIZ";
-import SpecialistDivisionExplorerBIZ from "@/components/elements/SpecialistDivisionExplorerBIZ";
-import SpecialistHeroBIZ from "@/components/heroes/SpecialistHeroBIZ";
-import SpecialistSolutionsGridBIZ from "@/components/static-sections/SpecialistSolutionsGridBIZ";
-import LeadFormV2BIZ from "@/components/static-sections/LeadFormV2BIZ";
-import NextStepV2BIZ from "@/components/static-sections/NextStepV2BIZ";
-import RelatedProgramsV2BIZ from "@/components/static-sections/RelatedProgramsV2BIZ";
-import SpecialistSyllabusBIZ from "@/components/static-sections/SpecialistSyllabusBIZ";
-import SectionHeadingV2BIZ from "@/components/static-sections/SectionHeadingV2BIZ";
 import {
-  V2_FORM_ANCHOR,
-  V2_H2,
-  V2_LEAD,
-  V2_SECTION,
-  V2_TEXT_LINK,
-  V2_WRAP,
-} from "@/lib/biz-home-v2";
-import { ArrowUpRight } from "lucide-react";
+  SolutionCrumbsBIZ,
+  SolutionFAQBIZ,
+  SolutionSchemaBIZ,
+  SolutionSectionBIZ,
+  SolutionServicesBIZ,
+} from "@/components/elements/SolutionContentBIZ";
+import LeadFormV2BIZ from "@/components/static-sections/LeadFormV2BIZ";
+import SolutionCTABIZ from "@/components/static-sections/SolutionCTABIZ";
+import SpecialistApproachBIZ from "@/components/static-sections/SpecialistApproachBIZ";
+import SpecialistSyllabusBIZ from "@/components/static-sections/SpecialistSyllabusBIZ";
+import { hostGrotesk } from "@/lib/biz-fonts";
+import { v2Faqs } from "@/lib/biz-programs-v2";
+import {
+  solutionDivisions,
+  solutionIndustries,
+  solutionSchema,
+} from "@/lib/biz-solutions";
+import { getSpecialistContent } from "@/lib/biz-specialist";
+import { absoluteURL } from "@/lib/site";
+import Image from "next/image";
 
-const approach = [
-  {
-    title: "Mulai dari titik kerja yang nyata",
-    copy: "Tes awal dan percakapan dengan stakeholder memetakan kebutuhan tiap peran sebelum kurikulum disusun.",
-  },
-  {
-    title: "Berlatih dengan materi milik tim",
-    copy: "Peserta membawa tugas, dokumen, dan alur kerja yang memang mereka temui setiap minggu.",
-  },
-  {
-    title: "Tutup kelas dengan bukti kerja",
-    copy: "Setiap jalur menghasilkan artefak yang bisa dipakai dan ukuran yang dapat ditinjau bersama manajemen.",
-  },
+export const specialistTitle =
+  "Training AI per Divisi: Executive, Sales, Marketing, HR, IT, Legal";
+export const specialistDescription =
+  "Training AI Ailene disesuaikan per divisi: pekerjaan yang dilatihkan, hasil yang dibawa pulang, dan cara mengeceknya untuk Executive, Sales, Marketing, HR, Finance, Operations, IT, Legal, dan Customer Service.";
+
+const order = [
+  "human-capital",
+  "finance",
+  "marketing",
+  "sales",
+  "operations",
+  "executive",
+  "legal",
+  "it",
+  "customer-service",
+];
+const divisions = order.map((slug) =>
+  solutionDivisions.find((d) => d.slug === slug)!,
+);
+
+const approach = {
+  title: "Pekerjaannya beda, cara latihannya sama",
+  copy: "AI bisa salah, di divisi mana pun. Jadi setiap latihan punya langkah mengecek, dan keputusan akhirnya tetap di orangnya.",
+  steps: [
+    [
+      "Cari yang paling menyita waktu",
+      "Kami bicara dengan tim dan atasannya, lalu memetakan pekerjaan yang paling sering berulang.",
+    ],
+    [
+      "Latihan pakai bahan sendiri",
+      "Peserta memakai dokumen dan file yang mereka pegang tiap minggu. Datanya disamarkan lebih dulu.",
+    ],
+    [
+      "Pulang membawa hasil kerja",
+      "Hasil latihan dipakai di pekerjaan berikutnya. Perkembangannya kami laporkan tiap kuartal lewat Rapor AI.",
+    ],
+  ] as [string, string][],
+};
+
+const shared = [
+  "Apakah peserta perlu bisa coding?",
+  "Berapa lama programnya?",
+  "Tools AI apa yang dipakai? Apakah perlu membeli lisensi baru?",
+  "Bagaimana keamanan data perusahaan kami?",
+];
+const faq = [
+  [
+    "Sebaiknya mulai dari divisi mana?",
+    "Dari divisi yang pekerjaannya paling sering berulang dan atasannya siap ikut mengawal. Di konsultasi 20 menit, kita pilih satu dulu. Divisi lain bisa menyusul.",
+  ],
+  [
+    "Bisa beberapa divisi ikut sekaligus?",
+    "Bisa. Contoh latihannya tetap mengikuti pekerjaan tiap divisi. Satu kohort, yaitu kelompok yang ikut bersamaan, dimulai dari 15 peserta.",
+  ],
+  ...v2Faqs
+    .filter(({ question }) => shared.includes(question))
+    .map(({ question, answer }) => [question, answer]),
+  [
+    "Kemampuan peserta diukur pakai apa?",
+    "Kemampuan peserta dipetakan dengan kerangka CFTE, dan dampak programnya ditinjau dengan model Kirkpatrick. Keduanya dijelaskan di halaman Framework.",
+  ],
 ];
 
 export default function SpecialistPageBIZ() {
   return (
-    <ShellV2BIZ page="specialist">
-      <SpecialistHeroBIZ />
-      <SpecialistSolutionsGridBIZ />
-
-      <section
-        id="divisi"
-        aria-labelledby="divisi-title"
-        className={`${V2_SECTION} bg-v2-paper`}
-      >
-        <div className={V2_WRAP}>
-          <SectionHeadingV2BIZ
-            id="divisi-title"
-            eyebrow="Jalur specialist"
-            title="Satu divisi. Konteks yang tepat."
-            copy="Pilih divisi untuk melihat titik kerja, latihan, hasil lab, dan ukuran yang ditinjau setelah kelas."
-          />
-          <SpecialistDivisionExplorerBIZ />
-          <div className="mt-8 flex flex-col items-start gap-5 border-t border-v2-rule pt-6 min-[900px]:flex-row min-[900px]:items-center min-[900px]:justify-between">
-            <p className="max-w-160 text-base text-v2-ink-2">
-              Divisi Anda belum ada? Jalur baru dapat disusun dari diagnostik
-              awal dan pekerjaan yang ingin diperbaiki.
-            </p>
-            <AppButton
-              href={`#${V2_FORM_ANCHOR}`}
-              variant="outlineV2"
-              size="cta"
-              className="shrink-0"
-            >
-              Bahas divisi lain
-            </AppButton>
-          </div>
-        </div>
-      </section>
-
-      <SpecialistSyllabusBIZ />
-
-      <section
-        aria-labelledby="specialist-approach"
-        className={`${V2_SECTION} border-t border-v2-rule bg-v2-paper-2`}
-      >
-        <div
-          className={`${V2_WRAP} grid items-start gap-10 min-[900px]:grid-cols-[4fr_6fr] min-[900px]:gap-18`}
-        >
-          <div>
-            <p className="mb-4 text-sm font-bold text-v2-green">
-              Cara program disusun
-            </p>
-            <h2 id="specialist-approach" className={V2_H2}>
-              Konteks berubah. Standarnya tetap.
-            </h2>
-            <p className={`${V2_LEAD} mt-5`}>
-              Kemampuan dipetakan dengan CFTE. Dampak program ditinjau dengan
-              Kirkpatrick.
-            </p>
-            <a
-              href="/framework"
-              className={`${V2_TEXT_LINK} mt-6 inline-flex min-h-11 items-center gap-2`}
-            >
-              Baca framework Ailene{" "}
-              <ArrowUpRight size={17} aria-hidden="true" />
-            </a>
-          </div>
-          <ol className="border-t border-v2-rule">
-            {approach.map((step, index) => (
-              <li
-                key={step.title}
-                className="grid grid-cols-[40px_1fr] gap-4 border-b border-v2-rule py-7 sm:gap-6 sm:py-8"
-              >
-                <span className="pt-1 text-sm font-bold text-v2-green tabular-nums">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <div>
-                  <h3 className="text-xl leading-tight font-extrabold tracking-[-0.025em] sm:text-2xl">
-                    {step.title}
-                  </h3>
-                  <p className="mt-3 max-w-[52ch] text-base text-v2-ink-2">
-                    {step.copy}
-                  </p>
+    <ShellV2BIZ
+      page="specialist"
+      className={`biz-theme-specialist ${hostGrotesk.variable}`}
+    >
+      <div className="biz-solutions">
+        <SolutionSchemaBIZ
+          data={solutionSchema(
+            "/specialist",
+            specialistTitle,
+            specialistDescription,
+            [["Per divisi", "/specialist"]],
+            [
+              {
+                "@type": "CollectionPage",
+                name: specialistTitle,
+                url: absoluteURL("/specialist"),
+                mainEntity: {
+                  "@type": "ItemList",
+                  itemListElement: divisions.map((d, i) => ({
+                    "@type": "ListItem",
+                    position: i + 1,
+                    name: d.name,
+                    url: absoluteURL(`/specialist/${d.slug}`),
+                  })),
+                },
+              },
+              {
+                "@type": "FAQPage",
+                mainEntity: faq.map(([q, a]) => ({
+                  "@type": "Question",
+                  name: q,
+                  acceptedAnswer: { "@type": "Answer", text: a },
+                })),
+              },
+            ],
+          )}
+        />
+        <section className="hero liquid">
+          <div className="grain" aria-hidden="true" />
+          <div className="wrap">
+            <SolutionCrumbsBIZ items={[["Per divisi", "/specialist"]]} />
+            <div className="hero-grid hub-hero">
+              <div>
+                <h1>
+                  <span className="h1-pre">Training AI per divisi</span>
+                  Beda tim,
+                  <br />
+                  beda latihannya.
+                </h1>
+                <p className="who">
+                  Finance berlatih dengan laporan bulanannya, HR dengan SOP
+                  kantor, Legal dengan kontraknya. Pilih divisi Anda dan lihat
+                  apa yang dikerjakan di kelas.
+                </p>
+                <div className="btns">
+                  <AppButton
+                    href="#konsultasi"
+                    variant="forestV2"
+                    size="cta"
+                    className="btn"
+                    trackPlacement="hero"
+                    ctaId="hub_specialist_hero_konsultasi"
+                  >
+                    Konsultasi gratis 20 menit
+                  </AppButton>
+                  <AppButton
+                    href="#divisi"
+                    variant="outlineV2"
+                    size="cta"
+                    className="btn ghost"
+                  >
+                    Pilih divisi Anda
+                  </AppButton>
                 </div>
+              </div>
+              <Image
+                className="hero-art float"
+                src="/biz/specialist/hub.webp"
+                alt=""
+                width={1400}
+                height={1200}
+                preload
+              />
+            </div>
+          </div>
+        </section>
+
+        <SolutionSectionBIZ
+          title="Mana yang mirip dengan tim Anda?"
+          copy="Sembilan divisi, dengan hari kerja yang mungkin Anda kenal."
+          id="divisi"
+        >
+          <ul className="hub-divs">
+            {divisions.map((d) => (
+              <li key={d.slug}>
+                <DivisionCardBIZ
+                  division={d}
+                  copy={getSpecialistContent(d.slug).story.title}
+                />
               </li>
             ))}
-          </ol>
-        </div>
-      </section>
-      <NextStepV2BIZ
-        id="specialist-next"
-        title="Pekerjaan mana yang ingin tim Anda perbaiki?"
-        body="Mulai dari satu divisi atau susun program lintas tim. Kita bahas konteks, target, dan format yang paling sesuai di konsultasi 20 menit."
-        preselect={{ interest: "train" }}
-        secondary={{ href: "/sprint", label: "Lihat Transformation Sprint" }}
-      />
-      <RelatedProgramsV2BIZ current="specialist" />
+          </ul>
+          <div className="hub-none">
+            <p>
+              <b>Divisi Anda belum ada?</b> Latihannya kami susun dari pekerjaan
+              yang ingin diperbaiki.
+            </p>
+            <ConsultButtonV2BIZ
+              preselect={{ interest: "train", program: "specialist_lain" }}
+              placement="programs"
+              variant="outlineV2"
+            >
+              Bahas divisi lain
+            </ConsultButtonV2BIZ>
+          </div>
+        </SolutionSectionBIZ>
+
+        <SpecialistSyllabusBIZ divisions={divisions} />
+        <SpecialistApproachBIZ slug="specialist" approach={approach} />
+
+        <SolutionSectionBIZ
+          title="Contohnya juga mengikuti industri Anda"
+          copy="Laporan finance di kontraktor tidak sama dengan di bank. Bahan latihannya kami sesuaikan."
+          id="ind-h"
+        >
+          <div className="ind-cards small hub-inds">
+            {solutionIndustries.map((i) => (
+              <IndustryCardBIZ key={i.slug} industry={i} />
+            ))}
+          </div>
+        </SolutionSectionBIZ>
+        <SolutionSectionBIZ
+          title="Mulai dari satu divisi dulu"
+          copy="Kalau di satu divisi sudah terbukti jalan, divisi berikutnya lebih mudah menyusul."
+          id="prog-h"
+          tone="alt"
+          split
+        >
+          <div>
+            <SolutionServicesBIZ
+              team="Anda"
+              copies={[
+                "Kita petakan pekerjaan tiap divisi, pilih mana yang dikerjakan dulu, dan susun aturan pemakaian AI-nya.",
+                "Tim berlatih dengan pekerjaannya sendiri. Bisa 1 sesi, 2 sesi, atau Transformation Sprint 10 minggu.",
+                "Yang sudah terbukti di kelas kami jadikan alur kerja otomatis di sistem Anda.",
+              ]}
+            />
+          </div>
+        </SolutionSectionBIZ>
+        <SolutionFAQBIZ faq={faq} tone="" />
+        <SolutionCTABIZ
+          title="Tim mana yang mau dibantu lebih dulu?"
+          body="Ceritakan ke kami. Dalam 20 menit, kita pilih satu divisi dan satu pekerjaan yang paling cepat terasa hasilnya."
+          ctaId="hub_specialist"
+        />
+      </div>
       <LeadFormV2BIZ />
     </ShellV2BIZ>
   );

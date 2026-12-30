@@ -408,6 +408,8 @@ export type LibraryCreative = Omit<GtmCreative, "kind"> & {
   slides: CreativeSlide[];
   first_date: string | null;
   last_date: string | null;
+  // Days with at least one impression; paused days in between are not counted.
+  delivery_days: number;
   landing_page_views: number;
   meta_leads: number;
   results: number;

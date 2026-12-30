@@ -619,7 +619,51 @@ def customer_service():
         ball(P(x, 0.5, h), r, m)
 
 
+def finance_small():
+    """Three bars and their coins; the glowing pillars only work at full size."""
+    for i, (h, m) in enumerate([(1.5, mint), (2.5, leaf), (3.6, forest)]):
+        x = -1.75 + i * 1.75
+        box(P(x, 0, h / 2), (1.5, 1.5, h), m, (0, 0, FACE), 0.09)
+        for n in range([5, 4, 3][i]):
+            tube(P(x, 0, h + 0.12 + n * 0.22), 0.56, 0.2, metal, bevel=0.04)
+
+
+def specialist():
+    """All nine divisions on one floating board, for the /specialist page."""
+    teams = [
+        [(executive, white), (marketing, leaf), (it, white)],
+        [(human_capital, mint), (finance_small, white), (sales, mint)],
+        [(customer_service, white), (operations, leaf), (legal, white)],
+    ]
+    step, turn = 3.3, FACE + math.pi / 4
+    ax, ay = Vector((math.cos(turn), math.sin(turn), 0)), Vector((-math.sin(turn), math.cos(turn), 0))
+    box(up(C, -0.52), (3 * step + 0.5, 3 * step + 0.5, 0.42), forest, (0, 0, turn), 0.16)
+    for i, row in enumerate(teams):
+        for j, (build, mat) in enumerate(row):
+            at = Vector(C) + ax * (j - 1) * step + ay * (1 - i) * step
+            box(tuple(at + Vector((0, 0, -0.18))), (step - 0.12, step - 0.12, 0.36), mat, (0, 0, turn), 0.1)
+            before = {o.name for o in scene.objects}
+            build()
+            bpy.context.view_layer.update()
+            parts = [o for o in scene.objects if o.name not in before]
+            graph = bpy.context.evaluated_depsgraph_get()
+            pts = []
+            for o in parts:
+                ev = o.evaluated_get(graph)
+                pts += [ev.matrix_world @ v.co for v in ev.to_mesh().vertices]
+                ev.to_mesh_clear()
+            right = Vector((math.cos(FACE), math.sin(FACE), 0))
+            near = Vector((math.sin(FACE), -math.cos(FACE), 0))
+            us, vs, zs = [p.dot(right) for p in pts], [p.dot(near) for p in pts], [p.z for p in pts]
+            k = min(2.9 / (max(us) - min(us)), 2.9 / (max(zs) - min(zs)))
+            mid = right * (max(us) + min(us)) / 2 + near * (max(vs) + min(vs)) / 2 + Vector((0, 0, min(zs)))
+            m = Matrix.Translation(at + near * 0.35) @ Matrix.Scale(k, 4) @ Matrix.Translation(-mid)
+            for o in parts:
+                o.matrix_world = m @ o.matrix_world
+
+
 SCENES = {
+    "specialist": specialist,
     "finance": finance,
     "executive": executive,
     "sales": sales,
@@ -632,7 +676,8 @@ SCENES = {
 }
 SCENES[slug]()
 
-cam_pos = Vector((-9.2, -14.6, 10.4))
+# The board is seen from higher up, so the back row stays visible.
+cam_pos = Vector((-13.6, -22.1, 23.5) if slug == "specialist" else (-9.2, -14.6, 10.4))
 target = Vector((0.72, 0.1, 1.45))
 
 def area(loc, look, size, color, power, sy=None):
@@ -691,6 +736,8 @@ def fit_camera(margin=0.96):
 if slug == "finance":
     r.resolution_x, r.resolution_y = 1200, 1360
 else:
+    if slug == "specialist":
+        r.resolution_x, r.resolution_y = 1400, 1200
     fit_camera()
 r.engine = "CYCLES"
 r.film_transparent = True
