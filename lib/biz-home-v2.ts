@@ -81,12 +81,6 @@ export const v2NavLinks: {
     page: "sprint",
   },
   { label: "LMS", hint: "Platform belajar", href: "/lms", page: "lms" },
-  {
-    label: "Keamanan data",
-    hint: "UU PDP",
-    href: "/governance",
-    page: "governance",
-  },
 ];
 
 // Additional BIZ pages reachable from the shared header's "Lainnya" menu.
@@ -96,6 +90,12 @@ export const v2Resources: {
   href: string;
   page?: V2Page;
 }[] = [
+  {
+    name: "Keamanan data",
+    hint: "NDA, DPA, dan kebijakan AI selaras UU PDP",
+    href: "/governance",
+    page: "governance",
+  },
   {
     name: "Demo Rapor AI",
     hint: "Telusuri assessment, bukti kerja, dan hasil per divisi",

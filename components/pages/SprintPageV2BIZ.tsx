@@ -1,103 +1,152 @@
-import ConsultButtonV2BIZ from "@/components/buttons/ConsultButtonV2BIZ";
+import "@/app/biz-solutions.css";
+import "@/app/biz-specialist.css";
+import "@/app/biz-industry.css";
+import "@/app/biz-sprint.css";
+import AppButton from "@/components/buttons/AppButton";
 import ShellV2BIZ from "@/components/elements/ShellV2BIZ";
-import { SprintPhaseListV2BIZ, SprintWeeksV2BIZ } from "@/components/elements/SprintTimelineV2BIZ";
-import PageHeroV2BIZ from "@/components/heroes/PageHeroV2BIZ";
-import RevealOnScroll from "@/components/motion/RevealOnScroll";
-import CompareProgramsV2BIZ from "@/components/static-sections/CompareProgramsV2BIZ";
-import FAQV2BIZ from "@/components/static-sections/FAQV2BIZ";
+import {
+  SolutionCrumbsBIZ,
+  SolutionFAQBIZ,
+} from "@/components/elements/SolutionContentBIZ";
+import SpecialistChatBIZ from "@/components/elements/SpecialistChatBIZ";
 import LeadFormV2BIZ from "@/components/static-sections/LeadFormV2BIZ";
-import RelatedProgramsV2BIZ from "@/components/static-sections/RelatedProgramsV2BIZ";
-import RaporDemoTeaserBIZ from "@/components/static-sections/RaporDemoTeaserBIZ";
-import { V2_H2, V2_SECTION, V2_TEXT_LINK, V2_WRAP } from "@/lib/biz-home-v2";
+import SolutionCTABIZ from "@/components/static-sections/SolutionCTABIZ";
+import SpecialistStoryBIZ from "@/components/static-sections/SpecialistStoryBIZ";
+import SprintBoardBIZ from "@/components/static-sections/SprintBoardBIZ";
+import SprintCompareBIZ from "@/components/static-sections/SprintCompareBIZ";
+import SprintOutputsBIZ from "@/components/static-sections/SprintOutputsBIZ";
+import SprintPhasesBIZ from "@/components/static-sections/SprintPhasesBIZ";
+import { hostGrotesk } from "@/lib/biz-fonts";
+import { v2Faqs } from "@/lib/biz-programs-v2";
+import type { SpecialistContent } from "@/lib/biz-specialist";
 import Image from "next/image";
 
-const phases = [
-  {
-    weeks: "Minggu 1–2",
-    title: "Ukur kondisi awal & sepakati target",
-    body: "Assessment kesiapan untuk setiap peserta. Sesi Direksi untuk menyepakati target per divisi. Champion dipilih: karyawan internal yang membimbing rekan di divisinya, satu untuk setiap 15 orang.",
-  },
-  {
-    weeks: "Minggu 3–9",
-    title: "Praktik di pekerjaan nyata",
-    body: "Delapan lab, yaitu sesi praktik memakai AI pada pekerjaan nyata setiap divisi. Peserta mengirim use case ke LMS perusahaan. Champion memverifikasi sebelum jamnya dihitung.",
-  },
-  {
-    weeks: "Minggu 10",
-    title: "Demo Day",
-    body: "Setiap tim mempresentasikan use case terbaiknya ke Direksi. Pemenang menerima penghargaan. Kesiapan diukur ulang dan masuk Rapor AI pertama.",
-  },
+const facts = [
+  ["10", "minggu, dari pengukuran awal sampai Demo Day"],
+  ["8", "lab praktik di pekerjaan peserta sendiri"],
+  ["15", "peserta, jumlah minimal satu kohort"],
+  ["1", "champion internal untuk setiap 15 peserta"],
 ];
 
-const outputs = [
-  { title: "Skor sebelum dan sesudah", body: "Untuk setiap peserta: band, tiga dimensi, dan enam pilar kompetensi." },
-  { title: "Use case terverifikasi", body: "Lengkap dengan bukti dan nama champion yang memeriksa." },
-  { title: "Jam dihemat per bulan", body: "Per divisi, siap dibawa ke rapat Direksi." },
-  { title: "Rapor AI pertama", body: "Dan rencana kuartal berikutnya." },
-];
+const story: SpecialistContent["story"] = {
+  title: "Training-nya ramai. Sebulan kemudian, siapa yang masih pakai?",
+  copy: [
+    "Pesertanya senang, sertifikatnya sudah dibagikan. Lalu Direksi bertanya hasilnya, dan yang ada cuma daftar hadir.",
+    "Sprint dibuat untuk pertanyaan itu. Tim memakai AI di pekerjaannya sendiri selama sepuluh minggu, dan setiap hasilnya dicatat.",
+  ],
+  group: "Direksi & HC",
+  when: "Senin pagi",
+  caption: "Ilustrasi obrolan setelah training",
+  chat: [
+    ["Direktur", "08.12", "Training AI bulan lalu hasilnya apa ya?"],
+    ["HC Manager", "08.20", "60 orang ikut, Pak. Feedback-nya bagus.", true],
+    ["Direktur", "08.21", "Yang sekarang dipakai buat kerja berapa orang?"],
+    ["HC Manager", "08.34", "Itu belum kami data.", true],
+    ["Direktur", "08.35", "Minggu depan bawa angkanya ke rapat ya."],
+  ],
+};
 
 export default function SprintPageV2BIZ() {
   return (
-    <ShellV2BIZ page="sprint">
-      <PageHeroV2BIZ
-        id="v2-sprint-hero"
-        crumb={{ href: "/#layanan-train", label: "Train", current: "Transformation Sprint" }}
-        title="10 minggu. Ditutup dengan angka."
-        lead="Program unggulan yang kami rekomendasikan, untuk perusahaan yang ingin perubahan cara kerja, bukan sekadar sertifikat. Mulai dari 15 peserta per kohort, yaitu kelompok peserta yang mengikuti program bersamaan. Waktu terbatas? Mulai dari workshop 1 atau 2 hari."
-      />
-      <section aria-labelledby="v2-sprint-timeline" className={`${V2_SECTION} bg-v2-paper pt-0`}>
-        <div className={V2_WRAP}>
-          <h2 id="v2-sprint-timeline" className="sr-only">
-            Jadwal Sprint
-          </h2>
-          <SprintWeeksV2BIZ />
-          <RevealOnScroll className="mt-[clamp(48px,6vw,80px)] grid items-start gap-[clamp(32px,5vw,72px)] min-[900px]:grid-cols-2">
-            <SprintPhaseListV2BIZ phases={phases} />
-            <figure className="min-[900px]:sticky min-[900px]:top-25">
-              <div className="aspect-4/3 overflow-hidden rounded-2xl bg-v2-paper-3">
-                <Image
-                  src="/biz/v2/demoday-present.webp"
-                  width={760}
-                  height={570}
-                  alt="Peserta Demo Day menyimak presentasi workflow di layar besar"
-                  className="size-full object-cover"
-                />
+    <ShellV2BIZ
+      page="sprint"
+      className={`biz-theme-specialist ${hostGrotesk.variable}`}
+    >
+      <div className="biz-solutions">
+        <section className="hero liquid">
+          <div className="grain" aria-hidden="true" />
+          <div className="wrap">
+            <SolutionCrumbsBIZ items={[["Transformation Sprint", "/sprint"]]} />
+            <div className="hero-grid sprint-hero">
+              <div>
+                <h1>
+                  <span className="h1-pre">Transformation Sprint</span>
+                  10 minggu, ditutup dengan angka.
+                </h1>
+                <p className="who">
+                  Tim Anda berlatih AI di pekerjaannya sendiri, didampingi rekan
+                  yang sudah dilatih. Di minggu 10, hasilnya dibawa ke Direksi.
+                </p>
+                <div className="btns">
+                  <AppButton
+                    href="#konsultasi"
+                    variant="forestV2"
+                    size="cta"
+                    className="btn"
+                    trackPlacement="hero"
+                    ctaId="sprint_hero_konsultasi"
+                  >
+                    Konsultasi gratis 20 menit
+                  </AppButton>
+                  <AppButton
+                    href="#jadwal"
+                    variant="outlineV2"
+                    size="cta"
+                    className="btn ghost"
+                  >
+                    Lihat jadwalnya
+                  </AppButton>
+                </div>
               </div>
-              <figcaption className="mt-2.5 text-[0.84rem] text-v2-ink-3">Demo Day: tim mempresentasikan workflow yang mereka bangun.</figcaption>
-            </figure>
-          </RevealOnScroll>
-        </div>
-      </section>
-      <section aria-labelledby="v2-sprint-outputs" className={`${V2_SECTION} border-t border-v2-rule bg-v2-paper`}>
-        <RevealOnScroll className={V2_WRAP}>
-          <h2 id="v2-sprint-outputs" className={`${V2_H2} max-w-190`}>
-            Yang dipegang HC di minggu 10.
-          </h2>
-          <div className="mt-[clamp(36px,5vw,64px)] grid grid-cols-2 border-t border-v2-rule min-[760px]:grid-cols-4">
-            {outputs.map((output, index) => (
-              <div
-                key={output.title}
-                className={`pt-5 pr-4.5 ${index % 2 === 1 ? "border-l border-v2-rule pl-4.5" : ""} ${
-                  index >= 2 ? "mt-4.5 border-t border-v2-rule min-[760px]:mt-0 min-[760px]:border-t-0" : ""
-                } ${index === 2 ? "min-[760px]:border-l min-[760px]:pl-4.5" : ""}`}
-              >
-                <b className="block text-[1.1rem]">{output.title}</b>
-                <p className="mt-1.5 text-[0.9rem] text-v2-ink-2">{output.body}</p>
-              </div>
+              <Image
+                className="hero-art float"
+                src="/biz/v2/sprint-hero.webp"
+                alt=""
+                width={1400}
+                height={1200}
+                preload
+              />
+            </div>
+          </div>
+        </section>
+        <section aria-label="Sprint dalam angka">
+          <ul className="wrap sprint-facts">
+            {facts.map(([value, text]) => (
+              <li key={value}>
+                <strong>{value}</strong>
+                {text}
+              </li>
             ))}
+          </ul>
+        </section>
+        <SpecialistStoryBIZ title={story.title} copy={story.copy}>
+          <SpecialistChatBIZ story={story} />
+        </SpecialistStoryBIZ>
+        <SprintBoardBIZ />
+        <SprintPhasesBIZ />
+        <SprintOutputsBIZ />
+        <SprintCompareBIZ />
+        <SolutionFAQBIZ
+          faq={v2Faqs.map(({ question, answer }) => [question, answer])}
+        />
+        <section className="band tight" aria-label="Lihat juga">
+          <div className="wrap">
+            <div className="tiles ind-more">
+              <a className="tile" href="/specialist">
+                <h3>Isi latihan per divisi</h3>
+                <p>
+                  Pekerjaan yang dilatihkan di sembilan divisi, dari Executive
+                  sampai Customer Service.
+                </p>
+                <span className="go">Lihat per divisi</span>
+              </a>
+              <a className="tile" href="/lms">
+                <h3>LMS yang dipakai selama Sprint</h3>
+                <p>
+                  Tempat peserta mengirim use case dan champion memeriksanya,
+                  dengan logo perusahaan Anda.
+                </p>
+                <span className="go">Lihat LMS</span>
+              </a>
+            </div>
           </div>
-          <div className="mt-12 flex flex-wrap items-center gap-3">
-            <ConsultButtonV2BIZ preselect={{ interest: "train", program: "sprint" }} placement="programs" />
-            <a href="#program" className={`${V2_TEXT_LINK} px-2`}>
-              Bandingkan dengan program lain
-            </a>
-          </div>
-        </RevealOnScroll>
-      </section>
-      <RaporDemoTeaserBIZ source="sprint" />
-      <CompareProgramsV2BIZ />
-      <FAQV2BIZ />
-      <RelatedProgramsV2BIZ current="sprint" />
+        </section>
+        <SolutionCTABIZ
+          title="Siapa 15 orang pertama Anda?"
+          body="Ceritakan ke kami. Dalam 20 menit, kita pilih divisi yang mulai duluan dan target yang mau dibawa ke Direksi."
+          ctaId="sprint"
+        />
+      </div>
       <LeadFormV2BIZ />
     </ShellV2BIZ>
   );

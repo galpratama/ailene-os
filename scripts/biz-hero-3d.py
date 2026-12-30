@@ -662,7 +662,39 @@ def specialist():
                 o.matrix_world = m @ o.matrix_world
 
 
+def trophy(at, k=1.0):
+    def cup():
+        spin([(0, 0), (0.5, 0), (0.5, 0.26), (0.42, 0.32), (0, 0.32)], ORIGIN, forest)
+        spin([(0, 0.32), (0.3, 0.32), (0.27, 0.4), (0.09, 0.52), (0.085, 0.76), (0.2, 0.86), (0.46, 1.08), (0.6, 1.46), (0.63, 1.86), (0.56, 1.86), (0.5, 1.46), (0.3, 1.1), (0, 1.0)], ORIGIN, metal)
+        for s in (-1, 1):
+            ring((s * 0.66, 0, 1.46), 0.25, 0.055, metal, (math.pi / 2, 0, 0))
+
+    moved(cup, k, 0, 0, at)
+
+
+def sprint():
+    """Ten weeks as ten steps, with the Demo Day trophy on the last one."""
+
+    def stairs():
+        for i in range(10):
+            h, last = 0.62 + i * 0.46, i == 9
+            w = 1.9 if last else 1.0
+            x = -4.5 + i + (0.45 if last else 0)
+            mat = lime if last else white if i < 2 else leaf if i % 2 else mint
+            box((x, 0, h / 2), (w - 0.05, 2.5, h), mat, bevel=0.07)
+            ink = forest if last or i < 2 else white
+            label(str(i + 1), (x, -1.262, h - 0.36), 0.62 if last else 0.44, ink, (math.pi / 2, 0, 0), 0.012)
+        for i, y, m, k in [(1, 0.1, forest, 0.95), (4, -0.35, white, 0.95), (4, 0.55, metal, 0.95), (7, 0.05, forest, 0.95)]:
+            person((-4.5 + i, y, 0.62 + i * 0.46), m, k)
+        trophy((4.95, 0, 4.76), 1.35)
+        for x, y, z, r, m in [(3.1, -0.3, 6.7, 0.14, leaf), (6.75, 0, 6.3, 0.16, mint), (3.7, 0, 7.9, 0.12, metal), (6.3, -0.2, 7.8, 0.13, lime)]:
+            ball((x, y, z), r, m)
+
+    moved(stairs, 1.0, FACE + 0.5, 0, C)
+
+
 SCENES = {
+    "sprint": sprint,
     "specialist": specialist,
     "finance": finance,
     "executive": executive,
@@ -736,7 +768,7 @@ def fit_camera(margin=0.96):
 if slug == "finance":
     r.resolution_x, r.resolution_y = 1200, 1360
 else:
-    if slug == "specialist":
+    if slug in {"specialist", "sprint"}:
         r.resolution_x, r.resolution_y = 1400, 1200
     fit_camera()
 r.engine = "CYCLES"

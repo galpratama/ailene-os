@@ -167,6 +167,14 @@ Photos come from Unsplash under its free license: no visible alcohol, no smoke o
 - Each thing is explained once. Rapor AI has its own section (`#rapor`); other sections only point to it.
 - Bands alternate white and `paper-2`.
 
+## Transformation Sprint
+
+`SprintPageV2BIZ` (`/sprint`) runs: hero, four facts, story, week board, phases, results, program comparison, FAQ, CTA, form. Sections are `Sprint…BIZ`, styles in `app/biz-sprint.css`.
+
+- **Hero**: ten steps with a trophy on the last one (`public/biz/v2/sprint-hero.webp`, scene `sprint`). Its step numbers are the only other text allowed on a 3D object.
+- **Week board**: one lane per role, one block per phase. Week 10 is always lime.
+- Program facts come from `lib/biz-programs-v2.ts`; never retype them in a section.
+
 ## Footer
 
 One compact green footer on every BIZ page, in the greens of the data protection panel (`forest` into `forest-mid`, halftone hills from `leaf` to `mint`): logo, "Make AI stick." in Plus Jakarta Sans 800 right under it, one line, the consultation button and two icons on the left, four link columns on the right, then a slim bottom bar. No other illustration. It uses only `v2` tokens, because it also sits on pages without the Specialist theme.
