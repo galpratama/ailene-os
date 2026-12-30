@@ -183,6 +183,15 @@ Photos come from Unsplash under its free license: no visible alcohol, no smoke o
 - **Screens** show only what the real LMS (`ailene-lms`) has, in its own words: check that repo before adding a feature here.
 - The story uses a messy spreadsheet in place of the chat.
 
+## Data security
+
+`GovernancePageV2BIZ` (`/governance`) runs: hero, story, one file's journey, the three-list policy, four things settled first, UU PDP next to our practice, FAQ, CTA, form. Sections are `Governance…BIZ`, styles in `app/biz-governance.css`.
+
+- **Hero**: shield, padlock and a masked file (`public/biz/v2/governance-hero.webp`, scene `governance`).
+- Write only commitments the team keeps. Retention, server location, certification and incident handling are not on the page until someone confirms them.
+- Law quotes are word for word from the official text, with the article number and a link.
+- Red is allowed here, for the "Tidak boleh" list only.
+
 ## Footer
 
 One compact green footer on every BIZ page, in the greens of the data protection panel (`forest` into `forest-mid`, halftone hills from `leaf` to `mint`): logo, "Make AI stick." in Plus Jakarta Sans 800 right under it, one line, the consultation button and two icons on the left, four link columns on the right, then a slim bottom bar. No other illustration. It uses only `v2` tokens, because it also sits on pages without the Specialist theme.

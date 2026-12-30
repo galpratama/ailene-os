@@ -736,7 +736,52 @@ def lms():
         ball(P(x, 0.8, h), rad, m)
 
 
+def governance():
+    """A shield with a padlock, and a customer file whose names are masked."""
+
+    def crest(k):
+        side_, half = [(2.1, 1.62), (2.1, 0.2), (1.92, -0.72), (1.45, -1.55), (0.8, -2.2), (0, -2.65), (-0.8, -2.2)], []
+        for a, b in [((0, 2.3), (1.1, 1.72)), ((1.1, 1.72), (2.1, 1.62))]:
+            half += [(a[0] + (b[0] - a[0]) * t / 8, a[1] + (b[1] - a[1]) * (1 - math.cos(math.pi * t / 8)) / 2) for t in range(8)]
+        for n in range(5):
+            q = [side_[max(n - 1, 0)], side_[n], side_[n + 1], side_[min(n + 2, 6)]]
+            for t in [t / 8 for t in range(8)]:
+                half.append(tuple(0.5 * (2 * q[1][c] + (q[2][c] - q[0][c]) * t + (2 * q[0][c] - 5 * q[1][c] + 4 * q[2][c] - q[3][c]) * t**2 + (3 * q[1][c] - q[0][c] - 3 * q[2][c] + q[3][c]) * t**3) for c in (0, 1)))
+        half.append((0, -2.65))
+        return [(x * k, z * k) for x, z in (half + [(-x, z) for x, z in half[-2:0:-1]])[::-1]]
+
+    def shield():
+        slab(crest(1.25), ORIGIN, 0.5, forest, 0.14)
+        slab(crest(1.05), (0, -0.34, 0), 0.16, mint, 0.06)
+        slab(crest(0.84), (0, -0.48, 0), 0.12, leaf, 0.05)
+
+    def padlock():
+        slab(rounded(2.1, 1.7, 0.34), ORIGIN, 0.7, metal, 0.12)
+        arc = [(0.66 * math.cos(math.pi * i / 40), 0, 0.85 + 0.75 * math.sin(math.pi * i / 40)) for i in range(41)]
+        wire([(0.66, 0, 0.5)] + arc + [(-0.66, 0, 0.5)], 0.17, white)
+        tube((0, -0.5, 0.12), 0.24, 0.12, forest, (math.pi / 2, 0, 0), 0.03)
+        slab([(-0.09, 0.05), (-0.15, -0.5), (0.15, -0.5), (0.09, 0.05)], (0, -0.5, 0), 0.1, forest, 0.01)
+
+    def file():
+        slab(rounded(2.5, 3.1, 0.24), ORIGIN, 0.18, white, 0.05)
+        slab(rounded(1.3, 0.22, 0.11), (-0.4, -0.16, 1.15), 0.06, leaf, 0.02)
+        for i, (w, m) in enumerate([(1.0, forest), (0.7, forest), (1.15, forest), (0.85, forest)]):
+            z = 0.5 - i * 0.5
+            tube((-0.92, -0.16, z), 0.13, 0.07, lime, (math.pi / 2, 0, 0), 0.02)
+            slab(rounded(w, 0.27, 0.05), (-0.64 + w / 2, -0.16, z), 0.08, m, 0.02)
+
+    turn = FACE + 0.36
+    moved(shield, 1.0, turn, 0, P(0.2, 0, 2.6))
+    moved(padlock, 1.08, turn, 0, P(0.35, 1.5, 2.25))
+    moved(file, 0.92, turn - 0.16, math.radians(-6), P(-2.5, 2.4, 0.6))
+    moved(lambda: tube(ORIGIN, 0.66, 0.26, lime, (math.pi / 2, 0, 0), 0.07), 1.0, turn, 0, P(2.7, 1.6, 4.45))
+    moved(lambda: slab([(-0.34, 0.02), (-0.11, -0.24), (0.36, 0.24), (0.24, 0.35), (-0.11, -0.02), (-0.23, 0.13)][::-1], ORIGIN, 0.08, forest, 0.03), 1.0, turn, 0, P(2.7, 1.84, 4.45))
+    for x, h, rad, m in [(-2.35, 4.9, 0.18, metal), (3.1, 1.2, 0.2, mint), (2.7, 0.1, 0.13, lime), (-2.9, 3.6, 0.13, leaf)]:
+        ball(P(x, 0.9, h), rad, m)
+
+
 SCENES = {
+    "governance": governance,
     "lms": lms,
     "sprint": sprint,
     "specialist": specialist,
@@ -812,7 +857,7 @@ def fit_camera(margin=0.96):
 if slug == "finance":
     r.resolution_x, r.resolution_y = 1200, 1360
 else:
-    if slug in {"specialist", "sprint", "lms"}:
+    if slug in {"specialist", "sprint", "lms", "governance"}:
         r.resolution_x, r.resolution_y = 1400, 1200
     fit_camera()
 r.engine = "CYCLES"
