@@ -1,112 +1,177 @@
+import "@/app/biz-solutions.css";
+import "@/app/biz-specialist.css";
+import "@/app/biz-industry.css";
+import "@/app/biz-lms.css";
 import AppButton from "@/components/buttons/AppButton";
 import ConsultButtonV2BIZ from "@/components/buttons/ConsultButtonV2BIZ";
-import { AcademyAssessmentMockV2BIZ } from "@/components/elements/AcademyMocksV2BIZ";
 import ShellV2BIZ from "@/components/elements/ShellV2BIZ";
-import LmsHeroVisualV2BIZ from "@/components/heroes/LmsHeroVisualV2BIZ";
-import PageHeroV2BIZ from "@/components/heroes/PageHeroV2BIZ";
-import RevealOnScroll from "@/components/motion/RevealOnScroll";
+import {
+  SolutionCrumbsBIZ,
+  SolutionFAQBIZ,
+} from "@/components/elements/SolutionContentBIZ";
 import LeadFormV2BIZ from "@/components/static-sections/LeadFormV2BIZ";
-import RelatedProgramsV2BIZ from "@/components/static-sections/RelatedProgramsV2BIZ";
-import RaporDemoTeaserBIZ from "@/components/static-sections/RaporDemoTeaserBIZ";
-import { V2_BODY, V2_H2, V2_H3, V2_LEAD, V2_SECTION, V2_WRAP } from "@/lib/biz-home-v2";
+import LmsFlowBIZ from "@/components/static-sections/LmsFlowBIZ";
+import LmsMeasureBIZ from "@/components/static-sections/LmsMeasureBIZ";
+import LmsRolesBIZ from "@/components/static-sections/LmsRolesBIZ";
+import SolutionCTABIZ from "@/components/static-sections/SolutionCTABIZ";
+import SpecialistStoryBIZ from "@/components/static-sections/SpecialistStoryBIZ";
+import { hostGrotesk } from "@/lib/biz-fonts";
+import Image from "next/image";
 
-const tracked = [
-  ["Band dan level", "Band 1 sampai 5, tingkat kemampuan AI dari baru mengenal sampai memimpin perubahan. Level 1 sampai 3 di jalur belajar."],
+const sheet: [name: string, attended: string, uses: string, proof: string][] = [
+  ["Rina, Finance", "Hadir", "Ya", "ada di chat"],
+  ["Dimas, Sales", "Hadir", "?", ""],
+  ["Andi, Operations", "Hadir", "Tanya Bu Sari", ""],
+  ["Putri, HR", "Izin", "Ya?", "file hilang"],
+  ["Bayu, Finance", "Hadir", "?", ""],
+];
+
+const faq = [
   [
-    "Tiga dimensi, enam pilar",
-    "Pengetahuan, keterampilan, dan kebiasaan. AI Foundation, Tool Fluency, AI Habit, Prompting Quality, Use Case Diversity, Agentic Capabilities, skor 0–5.",
+    "Apakah perlu memasang aplikasi?",
+    "Tidak. LMS dibuka lewat browser, di laptop atau HP. Karyawan masuk dengan akun Google atau email dan password.",
   ],
-  ["Kebiasaan mingguan", "Siapa yang memakai AI setiap minggu, di alat yang disetujui perusahaan."],
-  ["Tugas praktik per chapter", "Latihan pada pekerjaan peserta sendiri, dengan pre-test dan post-test di setiap chapter."],
-  ["Use case terverifikasi", "Sebelum dan sesudah, alat, bukti kerja, dan champion yang memeriksa. Jamnya baru dihitung setelah diverifikasi."],
-  ["XP dan leaderboard", "Dari use case, prompt, dan latihan. Per departemen, kohort, dan tim."],
   [
-    "Tampilan Direksi",
-    "Terlatih, aktif mingguan, Ailene Score, use case, dan jam per divisi. Status Sesuai target, Perlu pendampingan, atau Berisiko. Ekspor PDF.",
+    "Siapa yang bisa melihat skor karyawan?",
+    "Karyawan melihat skornya sendiri. Champion melihat anggota timnya saja. HC dan Direksi melihat semua departemen.",
+  ],
+  [
+    "Bagaimana kalau use case-nya ditolak champion?",
+    "Dikembalikan ke karyawan dengan catatan, lalu bisa diperbaiki dan dikirim ulang. Yang belum diterima tidak dihitung sebagai hasil.",
+  ],
+  [
+    "Apakah data perusahaan ikut masuk ke LMS?",
+    "Contoh pekerjaan harus disamarkan dulu. Sebelum mengirim, karyawan diminta memastikan tidak ada data sensitif di dalamnya.",
+  ],
+  [
+    "Apakah materinya bisa disesuaikan?",
+    "Bisa. Chapter, materi, tes, dan tugasnya disusun per program, mengikuti pekerjaan divisi yang ikut.",
+  ],
+  [
+    "Tools AI apa yang dipakai di latihan?",
+    "Yang sudah dipakai kantor Anda, seperti Copilot, Gemini, ChatGPT, atau Claude. LMS mencatat hasil kerjanya, apa pun tools-nya.",
   ],
 ];
 
-const cfteLevels = ["L1 AI Literacy", "L2 Applied AI Practitioner", "L3 Systems & Decision Leader"];
-
 export default function LmsPageV2BIZ() {
   return (
-    <ShellV2BIZ page="lms">
-      <PageHeroV2BIZ
-        id="v2-academy-hero"
-        tone="paper-2"
-        title="LMS perusahaan Anda. Pantau adopsi AI per karyawan dan per divisi."
-        lead="Perusahaan Anda, dengan akademi AI sendiri. Karyawan belajar dan naik level seperti di game. Direksi melihat siapa yang benar-benar memakai AI, dan berapa jam yang dihemat."
-        actions={
-          <ConsultButtonV2BIZ preselect={{ program: "lms" }} placement="lms">
-            Minta demo di konsultasi 20 menit
-          </ConsultButtonV2BIZ>
-        }
-        aside={<LmsHeroVisualV2BIZ />}
-      />
-      <section aria-labelledby="v2-academy-tracked" className={`${V2_SECTION} bg-v2-paper`}>
-        <RevealOnScroll className={V2_WRAP}>
-          <div className="max-w-190">
-            <h2 id="v2-academy-tracked" className={V2_H2}>
-              Yang dilacak, untuk setiap karyawan.
-            </h2>
-            <p className={`${V2_LEAD} mt-5`}>Logo Anda. Kurikulum Anda. Semua data AI Anda di satu tempat.</p>
+    <ShellV2BIZ
+      page="lms"
+      className={`biz-theme-specialist ${hostGrotesk.variable}`}
+    >
+      <div className="biz-solutions">
+        <section className="hero liquid">
+          <div className="grain" aria-hidden="true" />
+          <div className="wrap">
+            <SolutionCrumbsBIZ items={[["LMS", "/lms"]]} />
+            <div className="hero-grid lms-hero">
+              <div>
+                <h1>
+                  <span className="h1-pre">LMS perusahaan</span>
+                  Kelihatan siapa yang benar-benar pakai AI.
+                </h1>
+                <p className="who">
+                  Karyawan belajar dan mengirim hasil kerjanya di sini. Champion
+                  memeriksa. Direksi melihat perkembangannya per departemen.
+                </p>
+                <div className="btns">
+                  <ConsultButtonV2BIZ
+                    preselect={{ program: "lms" }}
+                    placement="lms"
+                    className="btn"
+                  >
+                    Minta demo LMS
+                  </ConsultButtonV2BIZ>
+                  <AppButton
+                    href="#peran"
+                    variant="outlineV2"
+                    size="cta"
+                    className="btn ghost"
+                  >
+                    Lihat isinya
+                  </AppButton>
+                </div>
+              </div>
+              <Image
+                className="hero-art float"
+                src="/biz/v2/lms-hero.webp"
+                alt=""
+                width={1400}
+                height={1200}
+                preload
+              />
+            </div>
           </div>
-          <ol className="mt-[clamp(36px,5vw,56px)] border-t border-v2-rule">
-            {tracked.map(([title, body]) => (
-              <li key={title} className="grid gap-1 border-b border-v2-rule py-5.5 min-[700px]:grid-cols-[4fr_7fr] min-[700px]:gap-5">
-                <b className="font-jakarta text-[1.15rem] tracking-[-0.02em]">{title}</b>
-                <span className="text-v2-ink-2">{body}</span>
-              </li>
-            ))}
-          </ol>
-        </RevealOnScroll>
-      </section>
-      <section aria-labelledby="v2-academy-measured" className={`${V2_SECTION} bg-v2-paper-2`}>
-        <RevealOnScroll className={`${V2_WRAP} grid items-center gap-[clamp(32px,5vw,72px)] min-[900px]:grid-cols-2`}>
-          <div>
-            <h2 id="v2-academy-measured" className={V2_H3}>
-              Setiap karyawan diukur. Bukan diperkirakan.
-            </h2>
-            <p className={`${V2_BODY} mt-3`}>
-              Kami menilai setiap karyawan dengan CFTE AI Proficiency Framework, standar terbuka untuk tenaga kerja profesional. Yang dinilai
-              pengetahuan, keterampilan, dan perilaku di pekerjaan nyata, bukan penguasaan satu alat. Jadi skornya tetap berlaku saat alatnya
-              berganti.
-            </p>
-            <ul aria-label="Tiga level CFTE" className="mt-5 flex flex-wrap gap-1.5">
-              {cfteLevels.map((level, index) => (
-                <li
-                  key={level}
-                  className={`rounded-md px-2.5 py-1.5 text-[0.78rem] font-bold ${
-                    index === cfteLevels.length - 1 ? "bg-v2-forest text-v2-on-forest" : "bg-v2-paper-3"
-                  }`}
-                >
-                  {level}
-                </li>
-              ))}
-            </ul>
+        </section>
+        <SpecialistStoryBIZ
+          title="“Yang sudah pakai AI berapa orang?” Sebentar, cek Excel dulu."
+          copy={[
+            "Daftar hadir ada di satu file, nilainya di file lain, hasil kerjanya di chat. Setiap kali Direksi bertanya, HC merekap lagi dari awal.",
+            "Di LMS, belajar, hasil kerja, dan pemeriksaannya ada di satu tempat. Kalau ditanya, tinggal dibuka.",
+          ]}
+        >
+          <figure className="chat lms-sheet">
+            <div className="chat-head">
+              <b>Rekap Training AI_FINAL_rev3</b>
+              <span>Diubah 3 minggu lalu</span>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Nama</th>
+                  <th scope="col">Training</th>
+                  <th scope="col">Masih pakai AI?</th>
+                  <th scope="col">Hasilnya</th>
+                </tr>
+              </thead>
+              <tbody>
+                {sheet.map(([name, attended, uses, proof]) => (
+                  <tr key={name}>
+                    <th scope="row">{name}</th>
+                    <td>{attended}</td>
+                    <td className={uses === "Ya" ? undefined : "warn"}>
+                      {uses}
+                    </td>
+                    <td>{proof}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <figcaption>Ilustrasi rekap yang dikerjakan manual</figcaption>
+          </figure>
+        </SpecialistStoryBIZ>
+        <LmsRolesBIZ />
+        <LmsFlowBIZ />
+        <LmsMeasureBIZ />
+        <SolutionFAQBIZ faq={faq} tone="" />
+        <section className="band tight lms-more" aria-label="Lihat juga">
+          <div className="wrap">
+            <div className="tiles ind-more">
+              <a className="tile" href="/sprint">
+                <h3>Transformation Sprint</h3>
+                <p>
+                  Program 10 minggu yang memakai LMS ini, dari pengukuran awal
+                  sampai Demo Day.
+                </p>
+                <span className="go">Lihat jadwalnya</span>
+              </a>
+              <a className="tile" href="/governance">
+                <h3>Keamanan data</h3>
+                <p>
+                  NDA, DPA, dan aturan pemakaian AI yang bisa dibaca tim IT dan
+                  Legal Anda.
+                </p>
+                <span className="go">Lihat aturannya</span>
+              </a>
+            </div>
           </div>
-          <AcademyAssessmentMockV2BIZ />
-        </RevealOnScroll>
-      </section>
-      <section aria-labelledby="v2-academy-tools" className="bg-v2-paper py-[clamp(56px,7vw,96px)]">
-        <div className={`${V2_WRAP} grid items-center gap-[clamp(32px,5vw,72px)] min-[900px]:grid-cols-2`}>
-          <div>
-            <h2 id="v2-academy-tools" className={V2_H3}>
-              Bekerja dengan AI yang sudah Anda bayar.
-            </h2>
-            <p className={`${V2_BODY} mt-3`}>
-              Copilot, Gemini, ChatGPT, atau Claude. LMS ini mengukur pemakaian dan hasilnya, apa pun alat yang dipilih perusahaan Anda.
-            </p>
-          </div>
-          <div>
-            <AppButton href="/governance" variant="outlineV2" size="cta">
-              Lihat kebijakan data kami
-            </AppButton>
-          </div>
-        </div>
-      </section>
-      <RaporDemoTeaserBIZ source="lms" />
-      <RelatedProgramsV2BIZ current="lms" />
+        </section>
+        <SolutionCTABIZ
+          title="Mau lihat langsung isinya?"
+          body="Dalam 20 menit, kami tunjukkan tampilan karyawan, champion, dan Direksi, lalu kita bahas yang cocok untuk tim Anda."
+          ctaId="lms"
+        />
+      </div>
       <LeadFormV2BIZ />
     </ShellV2BIZ>
   );

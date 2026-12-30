@@ -693,7 +693,51 @@ def sprint():
     moved(stairs, 1.0, FACE + 0.5, 0, C)
 
 
+def lms():
+    """An open laptop with the learning path on screen, a star and a check beside it."""
+
+    def screen():
+        slab(rounded(6.4, 4.3, 0.34), (0, 0, 2.2), 0.24, forest)
+        slab(rounded(6.0, 3.9, 0.22), (0, -0.15, 2.2), 0.05, white, 0.02)
+        slab(rounded(1.25, 3.5, 0.16), (-2.2, -0.21, 2.2), 0.06, leaf, 0.02)
+        for i in range(5):
+            slab(rounded(0.8, 0.16, 0.08), (-2.2, -0.27, 3.5 - i * 0.42), 0.04, lime if i == 1 else white, 0.01)
+        slab(rounded(3.5, 0.1, 0.05), (0.75, -0.21, 3.35), 0.05, mint, 0.01)
+        for x, m in [(-0.85, leaf), (0.75, lime), (2.35, white)]:
+            tube((x, -0.27, 3.35), 0.34, 0.12, m, (math.pi / 2, 0, 0), 0.03)
+            ring((x, -0.27, 3.35), 0.34, 0.04, leaf, (math.pi / 2, 0, 0))
+        for i, h in enumerate([0.55, 0.8, 0.7, 1.15, 1.5]):
+            slab(rounded(0.46, h, 0.1), (-0.65 + i * 0.7, -0.24, 0.72 + h / 2), 0.12, [mint, mint, mint, leaf, metal][i], 0.02)
+
+    def laptop():
+        box((0, 0, 0), (6.4, 4.3, 0.28), white, bevel=0.13)
+        for row in range(4):
+            for c in range(10):
+                box((-2.52 + c * 0.56, 1.35 - row * 0.54, 0.18), (0.46, 0.44, 0.12), lime if (row, c) == (1, 9) else forest if (row, c) == (3, 0) else leaf, bevel=0.05)
+        box((0, -1.4, 0.15), (2.0, 0.95, 0.04), mint, bevel=0.02)
+        moved(screen, 1.0, 0, math.radians(-13), (0, 2.05, 0.12))
+
+    def star():
+        pts = []
+        for i in range(10):
+            a, k = math.pi / 2 + i * math.pi / 5, 1.0 if i % 2 == 0 else 0.5
+            pts.append((k * math.cos(a), k * math.sin(a)))
+        slab(pts, ORIGIN, 0.34, metal, 0.12)
+
+    def check():
+        tube(ORIGIN, 0.82, 0.3, lime, (math.pi / 2, 0, 0), 0.08)
+        slab([(-0.42, 0.02), (-0.14, -0.3), (0.44, 0.3), (0.3, 0.44), (-0.14, -0.02), (-0.28, 0.16)][::-1], (0, -0.2, 0), 0.08, forest, 0.03)
+
+    turn = FACE + 0.42
+    moved(laptop, 1.0, turn, 0, C)
+    moved(star, 0.78, turn, 0, P(2.55, 1.2, 4.95))
+    moved(check, 0.95, turn, 0, P(-3.15, 1.6, 3.5))
+    for x, h, rad, m in [(1.45, 5.75, 0.16, mint), (3.3, 3.75, 0.2, leaf), (-3.6, 5.1, 0.15, metal), (-2.3, 5.9, 0.12, lime)]:
+        ball(P(x, 0.8, h), rad, m)
+
+
 SCENES = {
+    "lms": lms,
     "sprint": sprint,
     "specialist": specialist,
     "finance": finance,
@@ -768,7 +812,7 @@ def fit_camera(margin=0.96):
 if slug == "finance":
     r.resolution_x, r.resolution_y = 1200, 1360
 else:
-    if slug in {"specialist", "sprint"}:
+    if slug in {"specialist", "sprint", "lms"}:
         r.resolution_x, r.resolution_y = 1400, 1200
     fit_camera()
 r.engine = "CYCLES"

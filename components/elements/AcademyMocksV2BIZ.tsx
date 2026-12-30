@@ -9,9 +9,8 @@ import {
 } from "@tabler/icons-react";
 import Image from "next/image";
 import type { ReactNode } from "react";
-import LmsHeroClickDemoBIZ from "./LmsHeroClickDemoBIZ";
 
-// Sample LMS screens, shown on the home's LMS tabs and on /lms.
+// Sample LMS screens, shown on the home's LMS tabs.
 export function BrowserMock({
   url,
   label,
@@ -87,31 +86,7 @@ const sideItems = [
   "Progres saya",
 ];
 
-function HeroValueSwap({
-  before,
-  after,
-  afterClassName = "",
-}: {
-  before: string;
-  after: string;
-  afterClassName?: string;
-}) {
-  return (
-    <span className="inline-grid overflow-hidden leading-[1.15]">
-      <span className="lms-hero-val-before col-start-1 row-start-1">
-        {before}
-      </span>
-      <span
-        aria-hidden="true"
-        className={`lms-hero-val-after col-start-1 row-start-1 ${afterClassName}`}
-      >
-        {after}
-      </span>
-    </span>
-  );
-}
-
-export function AcademyProgressMockV2BIZ({ hero = false }: { hero?: boolean }) {
+export function AcademyProgressMockV2BIZ() {
   return (
     <BrowserMock
       url="belajar.perusahaananda.co.id"
@@ -142,64 +117,41 @@ export function AcademyProgressMockV2BIZ({ hero = false }: { hero?: boolean }) {
               </p>
             </div>
             <span className="relative inline-flex shrink-0">
-              <span
-                className={`inline-flex items-center gap-1.25 rounded-full border border-v2-rule px-2.75 py-1 text-[0.8rem] font-bold whitespace-nowrap ${hero ? "lms-hero-xp" : ""}`}
-              >
+              <span className="inline-flex items-center gap-1.25 rounded-full border border-v2-rule px-2.75 py-1 text-[0.8rem] font-bold whitespace-nowrap">
                 <IconStarFilled
                   size={15}
                   aria-hidden="true"
                   className="text-v2-gold"
                 />
-                <b className="inline-flex items-center tabular-nums">
-                  {hero ? (
-                    <HeroValueSwap
-                      before="1.240"
-                      after="1.360"
-                      afterClassName="text-v2-green"
-                    />
-                  ) : (
-                    "1.240"
-                  )}
-                </b>{" "}
+                <b className="inline-flex items-center tabular-nums">1.240</b>{" "}
                 XP
               </span>
-              {hero && (
-                <span
-                  aria-hidden="true"
-                  className="lms-hero-xp-gain pointer-events-none absolute top-full right-0.5 z-10 mt-0.5 rounded-full bg-v2-lime px-1.5 py-px text-[0.64rem] font-extrabold text-v2-forest tabular-nums shadow-[0_6px_14px_-6px_rgb(10_32_22/0.35)]"
-                >
-                  +120 XP
-                </span>
-              )}
             </span>
           </div>
           <div className="mt-4 flex items-center rounded-[10px] border border-v2-rule p-3.5">
             {[
-              { name: "Level 1", count: "8/8", nextCount: null, state: "done" },
+              { name: "Level 1", count: "8/8", state: "done" },
               {
                 name: "Level 2",
                 count: "5/8",
-                nextCount: "6/8",
                 state: "current",
               },
-              { name: "Level 3", count: "0/8", nextCount: null, state: "next" },
+              { name: "Level 3", count: "0/8", state: "next" },
             ].map((level, index) => (
               <div key={level.name} className="contents">
                 {index > 0 && (
                   <div
-                    className={`h-0.5 flex-1 ${index === 1 ? `bg-v2-green ${hero ? "lms-hero-progress-line" : ""}` : "bg-v2-rule"}`}
+                    className={`h-0.5 flex-1 ${index === 1 ? "bg-v2-green" : "bg-v2-rule"}`}
                   />
                 )}
                 <div className="flex-1 text-center text-[0.76rem] font-bold text-v2-ink-3">
-                  <div
-                    className={`relative mx-auto mb-1.5 size-6.5 ${hero && level.state === "current" ? "z-20" : ""}`}
-                  >
+                  <div className="relative mx-auto mb-1.5 size-6.5">
                     <div
                       className={`grid size-full place-items-center rounded-full border-2 text-[0.76rem] ${
                         level.state === "done"
                           ? "border-v2-green bg-v2-green text-white"
                           : level.state === "current"
-                            ? `border-v2-lime bg-v2-lime text-v2-forest shadow-[0_0_0_4px_color-mix(in_srgb,var(--v2-lime)_35%,transparent)] ${hero ? "lms-hero-current-level" : ""}`
+                            ? "border-v2-lime bg-v2-lime text-v2-forest shadow-[0_0_0_4px_color-mix(in_srgb,var(--v2-lime)_35%,transparent)]"
                             : "border-v2-rule bg-white"
                       }`}
                     >
@@ -209,9 +161,6 @@ export function AcademyProgressMockV2BIZ({ hero = false }: { hero?: boolean }) {
                         index + 1
                       )}
                     </div>
-                    {hero && level.state === "current" && (
-                      <LmsHeroClickDemoBIZ />
-                    )}
                   </div>
                   {level.name}
                   <small
@@ -221,15 +170,7 @@ export function AcademyProgressMockV2BIZ({ hero = false }: { hero?: boolean }) {
                         : "bg-v2-paper-2 text-v2-ink-2"
                     }`}
                   >
-                    {hero && level.nextCount ? (
-                      <HeroValueSwap
-                        before={level.count}
-                        after={level.nextCount}
-                        afterClassName="text-v2-lime"
-                      />
-                    ) : (
-                      level.count
-                    )}
+                    {level.count}
                   </small>
                 </div>
               </div>
@@ -279,15 +220,7 @@ export function AcademyProgressMockV2BIZ({ hero = false }: { hero?: boolean }) {
                       </em>
                     )}
                     <b className="ml-auto inline-flex items-center text-[0.74rem] text-v2-ink-3 tabular-nums">
-                      {hero && me ? (
-                        <HeroValueSwap
-                          before={String(xp)}
-                          after="1.360"
-                          afterClassName="text-v2-green"
-                        />
-                      ) : (
-                        xp
-                      )}
+                      {xp}
                     </b>
                   </li>
                 ))}
@@ -397,7 +330,7 @@ function radarPolygon(values: number[]) {
 
 function AssessmentSpiderChartV2BIZ() {
   const scorePoints = assessmentPillars.map((pillar, index) =>
-    radarPoint(index, pillar.score)
+    radarPoint(index, pillar.score),
   );
   const dataPolygon = scorePoints.map(({ x, y }) => `${x},${y}`).join(" ");
   const targetPolygon = radarPolygon([2.5, 2.5, 2.5, 2.5, 2.5, 2.5]);

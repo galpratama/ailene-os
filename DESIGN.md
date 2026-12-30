@@ -175,6 +175,14 @@ Photos come from Unsplash under its free license: no visible alcohol, no smoke o
 - **Week board**: one lane per role, one block per phase. Week 10 is always lime.
 - Program facts come from `lib/biz-programs-v2.ts`; never retype them in a section.
 
+## LMS
+
+`LmsPageV2BIZ` (`/lms`) runs: hero, story, one screen per role, a worked example, measurement, FAQ, CTA, form. Sections are `Lms…BIZ`, styles in `app/biz-lms.css`.
+
+- **Hero**: an open laptop with the learning path (`public/biz/v2/lms-hero.webp`, scene `lms`).
+- **Screens** show only what the real LMS (`ailene-lms`) has, in its own words: check that repo before adding a feature here.
+- The story uses a messy spreadsheet in place of the chat.
+
 ## Footer
 
 One compact green footer on every BIZ page, in the greens of the data protection panel (`forest` into `forest-mid`, halftone hills from `leaf` to `mint`): logo, "Make AI stick." in Plus Jakarta Sans 800 right under it, one line, the consultation button and two icons on the left, four link columns on the right, then a slim bottom bar. No other illustration. It uses only `v2` tokens, because it also sits on pages without the Specialist theme.

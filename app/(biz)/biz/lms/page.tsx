@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   openGraph: {
     url: "/lms",
     title: "LMS Pelacak Adopsi AI | Ailene",
-    description: "Karyawan naik level seperti di game. Direksi melihat siapa yang benar-benar memakai AI, dan berapa jam yang dihemat.",
+    description: "Karyawan belajar dan mengirim hasil kerjanya, champion memeriksa, Direksi melihat perkembangannya per departemen.",
   },
 };
 
